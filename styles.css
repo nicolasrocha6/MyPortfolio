@@ -15,6 +15,24 @@
   --icon-filter: none;
 }
 
+/* The wide band: the case grid and the Lately carousel both step out of the
+   800px text column to this same width, so the page has exactly two widths. */
+:root {
+  --band-w: min(1440px, 100vw - 112px);
+}
+
+@media (max-width: 1100px) {
+  :root {
+    --band-w: calc(100vw - 64px);
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --band-w: calc(100vw - 32px);
+  }
+}
+
 /* Dark theme, switched on by the moon button in the header */
 :root[data-theme="dark"] {
   --text: #eceeeb;
@@ -395,7 +413,7 @@ a {
 }
 
 /* Case grid: wide video tiles with the name and summary over the bottom-left.
-   It breaks out of the 800px column to use the full window width. */
+   It breaks out of the 800px column to the shared wide band (--band-w). */
 body {
   overflow-x: clip;
 }
@@ -403,7 +421,7 @@ body {
 .case-grid {
   position: relative;
   left: 50%;
-  width: min(1680px, 100vw - 32px);
+  width: var(--band-w);
   transform: translateX(-50%);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -479,11 +497,34 @@ body {
   object-fit: contain;
 }
 
+/* A portrait image in an inset tile fills the height, a little cropped top and bottom.
+   Centered with "translate" so the hover zoom (which uses "transform") still works. */
+.case--inset .case-media img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: 112%;
+  translate: -50% -50%;
+  object-fit: contain;
+  /* Fade the image's own background into the tile color at the sides */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+}
+
 /* Featured tile: spans two columns. The video sits whole in the middle, its edges
    fade out, and the tile behind it is painted in the video's own sky colors. */
 .case--featured {
   grid-column: span 2;
   aspect-ratio: auto;
+}
+
+/* Top row is square-ish and taller than the rest, so the featured pair leads.
+   The featured tile has no shape of its own and stretches to this row's height. */
+@media (min-width: 1101px) {
+  .case--tall {
+    aspect-ratio: 1 / 1;
+  }
 }
 
 /* Sky colors sampled from the ParlayPlay recording's left and right edges */
@@ -621,7 +662,7 @@ body {
    numbered index underneath picks which card comes to the middle. */
 .lately-head {
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   gap: 10px;
   margin-bottom: 28px;
 }
@@ -639,13 +680,60 @@ body {
   color: var(--muted);
 }
 
+/* The current card's number, title and date, at the right of the heading */
+.flow-caption {
+  margin: 0 0 0 auto;
+  text-align: right;
+}
+
+.flow-caption span {
+  display: block;
+}
+
+.flow-caption-num {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: #d9622b;
+}
+
+.flow-caption-title {
+  margin-top: 2px;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.flow-caption-meta {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.flow-caption.is-changing {
+  animation: flow-caption-in 0.45s cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+
+@keyframes flow-caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-caption.is-changing {
+    animation: none;
+  }
+}
+
 .flow {
-  --card-w: clamp(260px, 44vw, 700px);
-  --card-ratio: 0.45; /* height ÷ width: wide, film-still cards like the reference */
+  --card-w: clamp(180px, 23vw, 340px);
+  --card-ratio: 1.4; /* height ÷ width: portrait cards, for phone videos */
   --accent: #d9622b;
   position: relative;
   left: 50%;
-  width: min(1680px, 100vw - 32px);
+  width: var(--band-w);
   transform: translateX(-50%);
 }
 
@@ -660,7 +748,7 @@ body {
 .flow-stage {
   position: relative;
   height: calc(var(--card-w) * var(--card-ratio));
-  perspective: 1600px;
+  perspective: 1600px; /* lately.js sets this from the card width */
   user-select: none;
   touch-action: pan-y;
   cursor: grab;
@@ -725,8 +813,7 @@ body {
 .flow-index {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  max-width: 1100px;
-  margin: 28px auto 0;
+  margin: 28px 0 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid var(--border);
@@ -790,8 +877,7 @@ body {
 
 @media (max-width: 640px) {
   .flow {
-    --card-w: 72vw;
-    --card-ratio: 0.6;
+    --card-w: 50vw;
   }
 
   .flow-index {

@@ -1,7 +1,7 @@
 // Lately cover flow: cards sit around one continuous position, so while they
 // move every card slides, turns and overlaps its neighbours smoothly instead of
-// jumping between fixed slots. The middle card lies flat; the rest fan out to
-// the sides, angled and stacked.
+// jumping between fixed slots. The middle card lies flat; the rest curve away
+// to the sides like the inside of a wall, angled and stacked.
 //
 // Drag (or swipe sideways on a trackpad) to move it freely, with momentum; it
 // rests wherever it stops. Hovering or clicking a number in the index, clicking
@@ -13,6 +13,7 @@
 
   var stage = flow.querySelector("[data-flow-stage]");
   var index = flow.querySelector("[data-flow-index]");
+  var caption = document.querySelector("[data-flow-caption]");
   var cards = Array.prototype.slice.call(stage.querySelectorAll("[data-flow-card]"));
   var n = cards.length;
   if (!n) return;
@@ -72,7 +73,9 @@
 
   function measure() {
     cardW = cards[0].offsetWidth;
-    maxVisible = window.innerWidth <= 640 ? 2 : 3;
+    // The camera sits two card-widths away, so the curve looks the same at any size.
+    stage.style.perspective = Math.round(cardW * 2) + "px";
+    maxVisible = window.innerWidth <= 640 ? 2 : 5;
     dirty = true;
   }
 
@@ -87,14 +90,15 @@
       var near = Math.min(a, 1); // 0 in the middle, 1 at the first side slot
       var far = Math.max(a - 1, 0); // how far past the first side slot
 
-      // Numbers measured from the reference recording. Halfway out, a card bulges
-      // wide so the two cards around the middle part like pages opening; at the first
-      // side slot it is turned 60° and sits against the middle card; past that,
-      // cards stack tightly behind each other.
-      var x = side * w * (0.73 * near + 0.1 * Math.sin(Math.PI * near) + 0.2 * far);
-      var z = -(170 * Math.sin((Math.PI / 2) * near) + 100 * far);
-      var turn = side * 60 * Math.pow(near, 1.5);
-
+      // Shaped like the inside of a curved wall, measured from Motion's coverflow
+      // reference: a side card's outer edge comes toward you and its inner edge
+      // falls away. Halfway out a card is still nearly full size and only lightly
+      // turned, so the two cards around the middle part like pages; at the first
+      // side slot it is turned 58° and sits just clear of the middle card. Past
+      // that, cards stack behind, turning further so each shows a narrow strip.
+      var x = side * w * (1.0 * near + 0.34 * far);
+      var z = -w * (0.62 * near + 0.18 * far);
+      var turn = -side * (58 * Math.pow(near, 0.7) + 8 * Math.min(far, 1.5));
       card.style.transform =
         "translate3d(" + x.toFixed(1) + "px,0," + z.toFixed(1) + "px) rotateY(" + turn.toFixed(2) + "deg)";
       card.style.zIndex = String(1000 - Math.round(a * 100));
@@ -120,6 +124,24 @@
           video.pause();
         }
       });
+      // Caption above the carousel: "03 / 06", the title, and the date.
+      if (caption) {
+        var card = cards[active];
+        caption.textContent = "";
+        [
+          ["flow-caption-num", (active + 1 < 10 ? "0" : "") + (active + 1) + " / " + (n < 10 ? "0" : "") + n],
+          ["flow-caption-title", card.getAttribute("data-title") || ""],
+          ["flow-caption-meta", card.getAttribute("data-meta") || ""]
+        ].forEach(function (part) {
+          var span = document.createElement("span");
+          span.className = part[0];
+          span.textContent = part[1];
+          caption.appendChild(span);
+        });
+        caption.classList.remove("is-changing");
+        void caption.offsetWidth; // restart the fade-in
+        caption.classList.add("is-changing");
+      }
       tabs.forEach(function (tab, i) {
         tab.classList.toggle("is-active", i === active);
         if (i === active) tab.setAttribute("aria-current", "true");
@@ -259,9 +281,24 @@
   flow.addEventListener("focusin", function () { holding = true; });
   flow.addEventListener("focusout", function () { holding = false; });
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries) {
-      onScreen = entries[0].isIntersecting;
-    }).observe(flow);
+    // Videos only fetch their first frame until the carousel is near the screen,
+    // then load fully so the side cards show a picture and the middle one plays.
+    var loaded = false;
+    new IntersectionObserver(
+      function (entries) {
+        onScreen = entries[0].isIntersecting;
+        if (onScreen && !loaded) {
+          loaded = true;
+          cards.forEach(function (card) {
+            var video = card.querySelector("video");
+            if (video) video.preload = "auto";
+          });
+          active = -1; // re-run the play/pause pass now that videos are loading
+          dirty = true;
+        }
+      },
+      { rootMargin: "300px 0px" }
+    ).observe(flow);
   }
   if (!reduceMotion) {
     setInterval(function () {

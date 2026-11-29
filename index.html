@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=32">
+  <link rel="stylesheet" href="styles.css?v=43">
 </head>
 <body>
 
@@ -109,7 +109,7 @@
               <p class="case-desc">Spearheaded feature design that generates <strong>~$500k monthly revenue.</strong></p>
             </div>
           </a>
-          <a class="case case--inset" style="--case-bg: #000" href="#">
+          <a class="case case--inset case--tall" style="--case-bg: #000" href="#">
             <div class="case-media">
               <video src="videos/amazon.mp4?v=2" muted loop playsinline preload="auto" aria-hidden="true" data-play-times="2"></video>
             </div>
@@ -136,9 +136,9 @@
               <p class="case-desc">Founding Designer for a Point-of-Sale Startup</p>
             </div>
           </a>
-          <a class="case" href="#">
+          <a class="case case--inset" style="--case-bg: #f7f5ff" href="#">
             <div class="case-media">
-              <!-- TODO: replace with <video src="videos/oliviahealth.mp4" autoplay muted loop playsinline></video> -->
+              <img src="images/oliviahealth.avif" alt="" width="857" height="1024" loading="lazy" decoding="async">
             </div>
             <div class="case-caption">
               <h3 class="case-title">OliviaHealth</h3>
@@ -153,41 +153,41 @@
         <div class="lately-head">
           <h2 class="lately-title" id="lately-title">Lately</h2>
           <p class="lately-sub">Outside of work</p>
+          <p class="flow-caption" data-flow-caption aria-live="polite"></p>
         </div>
         <div class="flow" data-flow>
-          <!-- Each card is one moment. data-title and data-meta fill the numbered index below.
-               Replace the placeholder span with <img src="images/lately/…" alt="…">
-               or <video src="videos/lately/…" muted loop playsinline></video> (only the center card's video plays). -->
+          <!-- Each card is one moment. data-title and data-meta fill the numbered index and caption.
+               Videos live in videos/lately/ (portrait works best). Only the middle card's video plays. -->
           <div class="flow-viewport">
             <div class="flow-stage" data-flow-stage>
-              <figure class="flow-card" data-flow-card data-title="Drawing cartoons" data-meta="Nov 2026">
-                <div class="flow-media" style="--ph: #e9e2d3">
-                  <span class="lately-placeholder">Photo or video</span>
+              <figure class="flow-card" data-flow-card data-title="Orange march" data-meta="00:15">
+                <div class="flow-media">
+                  <video src="videos/lately/orange-march.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
                 </div>
               </figure>
-              <figure class="flow-card" data-flow-card data-title="Cooking" data-meta="Nov 2026">
-                <div class="flow-media" style="--ph: #e4d6c8">
-                  <span class="lately-placeholder">Photo or video</span>
+              <figure class="flow-card" data-flow-card data-title="Driving range" data-meta="00:15">
+                <div class="flow-media">
+                  <video src="videos/lately/driving-range.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
                 </div>
               </figure>
-              <figure class="flow-card" data-flow-card data-title="Climbing" data-meta="Nov 2026">
-                <div class="flow-media" style="--ph: #d6dccf">
-                  <span class="lately-placeholder">Photo or video</span>
+              <figure class="flow-card" data-flow-card data-title="Juggling" data-meta="00:15">
+                <div class="flow-media">
+                  <video src="videos/lately/juggling.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
                 </div>
               </figure>
-              <figure class="flow-card" data-flow-card data-title="Soccer" data-meta="Nov 2026">
-                <div class="flow-media" style="--ph: #d3dde0">
-                  <span class="lately-placeholder">Photo or video</span>
+              <figure class="flow-card" data-flow-card data-title="Canoe battle" data-meta="00:04">
+                <div class="flow-media">
+                  <video src="videos/lately/canoe-battle.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
                 </div>
               </figure>
-              <figure class="flow-card" data-flow-card data-title="Painting" data-meta="Nov 2026">
-                <div class="flow-media" style="--ph: #e2d7dd">
-                  <span class="lately-placeholder">Photo or video</span>
+              <figure class="flow-card" data-flow-card data-title="Rooftop" data-meta="00:15">
+                <div class="flow-media">
+                  <video src="videos/lately/rooftop.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
                 </div>
               </figure>
-              <figure class="flow-card" data-flow-card data-title="Sketchbook" data-meta="Nov 2026">
-                <div class="flow-media" style="--ph: #dedbd0">
-                  <span class="lately-placeholder">Photo or video</span>
+              <figure class="flow-card" data-flow-card data-title="Safari" data-meta="00:16">
+                <div class="flow-media">
+                  <video src="videos/lately/safari.mp4" muted loop playsinline preload="metadata" aria-hidden="true" style="object-position: 30% center"></video>
                 </div>
               </figure>
             </div>
@@ -206,7 +206,7 @@
 
   <script src="runner.js?v=8" defer></script>
   <script src="header.js?v=8" defer></script>
-  <script src="cases.js?v=6" defer></script>
-  <script src="lately.js?v=7" defer></script>
+  <script src="cases.js?v=9" defer></script>
+  <script src="lately.js?v=12" defer></script>
 </body>
 </html>
