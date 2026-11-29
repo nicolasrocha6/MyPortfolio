@@ -616,6 +616,189 @@ body {
   }
 }
 
+/* Lately: a cover-flow carousel. One card sits flat in the middle, the rest
+   fan out to the sides at an angle (positions are set in lately.js), and a
+   numbered index underneath picks which card comes to the middle. */
+.lately-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.lately-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.lately-sub {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.flow {
+  --card-w: clamp(260px, 44vw, 700px);
+  --card-ratio: 0.45; /* height ÷ width: wide, film-still cards like the reference */
+  --accent: #d9622b;
+  position: relative;
+  left: 50%;
+  width: min(1680px, 100vw - 32px);
+  transform: translateX(-50%);
+}
+
+/* Clips the outermost cards and fades them out at the edges */
+.flow-viewport {
+  overflow: hidden;
+  padding: 24px 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.flow-stage {
+  position: relative;
+  height: calc(var(--card-w) * var(--card-ratio));
+  perspective: 1600px;
+  user-select: none;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.flow-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.flow-card {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--card-w);
+  height: 100%;
+  margin: 0 0 0 calc(var(--card-w) / -2);
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 24px 40px -24px rgba(0, 0, 0, 0.35);
+  will-change: transform;
+  cursor: pointer;
+}
+
+/* Side cards fade toward the page color the farther out they sit. lately.js moves every
+   card each frame (position, angle, --fade), so there are no CSS transitions here. */
+.flow-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  opacity: var(--fade, 0);
+  pointer-events: none;
+}
+
+.flow-card.is-active {
+  cursor: default;
+}
+
+.flow-media {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--ph, #e5e5e0);
+}
+
+.flow-media img,
+.flow-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.lately-placeholder {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.35);
+}
+
+/* Numbered index: a grid of thin cells, like a contact sheet */
+.flow-index {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  max-width: 1100px;
+  margin: 28px auto 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.flow-index li {
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.flow-tab {
+  display: block;
+  width: 100%;
+  padding: 10px 12px 11px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.flow-tab:hover,
+.flow-tab.is-active {
+  background: rgba(127, 127, 127, 0.08);
+}
+
+.flow-num {
+  margin-right: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.flow-name {
+  color: var(--text);
+}
+
+.flow-tab.is-active .flow-num {
+  color: var(--accent);
+}
+
+.flow-meta {
+  display: block;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.flow-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+@media (max-width: 1100px) {
+  .flow-index {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .flow {
+    --card-w: 72vw;
+    --card-ratio: 0.6;
+  }
+
+  .flow-index {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 /* Footer */
 .site-footer {
   margin-top: 110px;
