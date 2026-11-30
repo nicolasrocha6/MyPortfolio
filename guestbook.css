@@ -1,0 +1,650 @@
+/* Guest book: a leather book that opens, pages that fold from wherever you grab
+   them, and a fresh page to draw a chicken on. Sizes (--bw, --bh, --pw, --ph,
+   --ins) are set by guestbook.js from the space available. */
+
+.gb {
+  --paper: #fbf7ee;
+  --paper-edge: #e7dfcd;
+  --ink: #2b2420;
+  --gb-accent: #c2412d;
+}
+
+.gb-stage {
+  position: relative;
+  left: 50%;
+  width: var(--band-w);
+  transform: translateX(-50%);
+  height: calc(var(--bh, 380px) + 90px);
+}
+
+/* Intro text on the left, beside the closed book */
+.gb-intro {
+  position: absolute;
+  top: calc(var(--bh, 380px) / 2);
+  left: max(0px, (100% - 1100px) / 2);
+  width: min(380px, 100% - var(--bw, 440px) - 80px);
+  transform: translateY(-55%);
+  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+
+.gb.is-open .gb-intro {
+  opacity: 0;
+  transform: translate(-24px, -55%);
+  pointer-events: none;
+}
+
+/* The intro reads like a note scribbled beside the book: handwriting, lowercase,
+   lines that don't quite sit straight, a scribbled underline and a drawn arrow. */
+.gb-note {
+  margin: 0 0 10px;
+  font-family: "Caveat", cursive;
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text);
+  transform: rotate(-1.2deg);
+  transform-origin: left center;
+}
+
+.gb-note--big {
+  margin-bottom: 14px;
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 1.1;
+  transform: rotate(-2.4deg);
+}
+
+p.gb-note:first-of-type {
+  transform: rotate(0.6deg);
+}
+
+.gb-note--small {
+  font-size: 20px;
+  color: var(--subtle);
+  transform: rotate(-0.4deg) translateX(10px);
+}
+
+.gb-note--count {
+  font-size: 18px;
+  color: var(--muted);
+  transform: rotate(1.4deg) translateX(4px);
+}
+
+/* A quick red pen line under "you draw a chicken" */
+.gb-scribble {
+  padding-bottom: 3px;
+  background: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7' fill='none' stroke='%23c2412d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 100% 9px no-repeat;
+}
+
+/* "open it" with an arrow drawn toward the book */
+.gb-open {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 6px;
+  margin: 14px 0 0 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gb-accent);
+  font-family: "Caveat", cursive;
+  font-size: 26px;
+  font-weight: 700;
+  cursor: pointer;
+  transform: rotate(-3deg);
+}
+
+.gb-arrow {
+  width: 150px;
+  height: 46px;
+  margin-bottom: 6px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+
+.gb-open:hover .gb-arrow {
+  transform: translateX(6px);
+}
+
+.gb-open:focus-visible {
+  outline: 2px solid var(--gb-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* The book. Its left edge moves so the closed book sits right, and the open
+   spread sits centred (the move is a transform, set in guestbook.js). */
+.gb-book {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--bw) * 2);
+  height: var(--bh);
+  transition: transform 1s cubic-bezier(0.65, 0, 0.25, 1);
+  outline: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.gb-book:focus-visible {
+  outline: 2px solid var(--gb-accent);
+  outline-offset: 8px;
+  border-radius: 6px;
+}
+
+/* Back board, under the right-hand pages */
+.gb-board {
+  position: absolute;
+  top: 0;
+  left: var(--bw);
+  width: var(--bw);
+  height: var(--bh);
+  border-radius: 2px 14px 14px 2px;
+  background: #5c321d url("images/guestbook-cover.jpg") center / cover;
+  box-shadow: 0 30px 50px -30px rgba(40, 20, 10, 0.6), 0 2px 6px rgba(40, 20, 10, 0.25);
+}
+
+/* Stacked page edges, peeking out past the pages on each side */
+.gb-thick {
+  position: absolute;
+  top: calc(var(--ins) + 2px);
+  height: calc(var(--ph) - 2px);
+  width: var(--pw);
+  border-radius: 0 3px 3px 0;
+  background: repeating-linear-gradient(to right, var(--paper-edge) 0 1px, var(--paper) 1px 2px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gb-thick--right {
+  left: calc(var(--bw) + 3px);
+}
+
+.gb-thick--left {
+  left: calc(var(--ins) - 3px);
+  border-radius: 3px 0 0 3px;
+}
+
+.gb.is-open .gb-thick--right,
+.gb.is-settled .gb-thick--left {
+  opacity: 1;
+}
+
+/* The page area. The spine is at x = --pw inside it. */
+.gb-pages {
+  position: absolute;
+  top: var(--ins);
+  left: var(--ins);
+  width: calc(var(--pw) * 2);
+  height: var(--ph);
+  z-index: 2;
+}
+
+/* An open hand over a page edge you can peel, a closed one while pulling */
+.gb-pages.is-grabbable {
+  cursor: grab;
+}
+
+.gb-pages.is-dragging {
+  cursor: grabbing;
+}
+
+.gb-slot {
+  position: absolute;
+  top: 0;
+  width: var(--pw);
+  height: var(--ph);
+}
+
+.gb-slot--left {
+  left: 0;
+}
+
+.gb-slot--right {
+  left: var(--pw);
+}
+
+.gb-pages .gb-slot--left {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* Left pages appear once the cover has landed on that side */
+.gb.is-settled .gb-pages .gb-slot--left {
+  opacity: 1;
+}
+
+/* The turning page's other side, laid over the page with a transform */
+.gb-flapwrap {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.gb-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--pw);
+  height: var(--ph);
+  transform-origin: 0 0;
+  visibility: hidden;
+}
+
+.gb-under {
+  z-index: 0;
+}
+
+.gb-static {
+  z-index: 2;
+}
+
+/* Soft shadows that follow the fold (positioned in guestbook.js) */
+.gb-shade {
+  position: absolute;
+  top: 0;
+  width: var(--pw);
+  height: var(--ph);
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gb-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 400%;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+/* A page */
+.gb-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+}
+
+/* Gutter shading toward the spine */
+.gb-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gb-face--left::after {
+  background:
+    linear-gradient(to left, rgba(60, 40, 20, 0.16), rgba(60, 40, 20, 0) 14%),
+    linear-gradient(to right, rgba(60, 40, 20, 0.05), rgba(60, 40, 20, 0) 6%);
+}
+
+.gb-face--right::after {
+  background:
+    linear-gradient(to right, rgba(60, 40, 20, 0.16), rgba(60, 40, 20, 0) 14%),
+    linear-gradient(to left, rgba(60, 40, 20, 0.05), rgba(60, 40, 20, 0) 6%);
+}
+
+.gb-num {
+  position: absolute;
+  bottom: 6%;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #a69c88;
+}
+
+.gb-face--left .gb-num {
+  left: 8%;
+}
+
+.gb-face--right .gb-num {
+  right: 8%;
+}
+
+/* A drawing page: the chicken, dated underneath */
+.gb-drawing {
+  position: absolute;
+  top: 9%;
+  left: 10%;
+  width: 80%;
+  height: 66%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.gb-sig {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 11%;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.gb-sig-date {
+  font-size: 11px;
+  color: #8c816d;
+}
+
+.gb-sig-thanks {
+  position: absolute;
+  top: 5%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  font-family: "Caveat", cursive;
+  font-size: 18px;
+  text-align: center;
+  color: var(--gb-accent);
+  transform: rotate(-2deg);
+}
+
+/* Title page, used first when the page count needs one */
+.gb-titlepage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.gb-titlepage-name {
+  margin: 0;
+  font-family: "Caveat", cursive;
+  font-size: clamp(30px, calc(var(--pw) * 0.12), 52px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.gb-titlepage-sub {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #8c816d;
+}
+
+/* Buttons along the bottom of the blank page */
+.gb-toolbar {
+  position: absolute;
+  left: 9%;
+  right: 7%;
+  bottom: 7%;
+}
+
+.gb-toolbar .gb-toolset {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.gb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.gb-tool {
+  padding: 5px 10px;
+  border: 1px solid #d8cfbc;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.gb-submit {
+  align-self: flex-start;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.gb-submit.is-nudging {
+  animation: gb-nudge 0.4s ease;
+}
+
+@keyframes gb-nudge {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.gb-canvas {
+  position: absolute;
+  inset: 6% 7% 22% 9%;
+  width: 84%;
+  height: 72%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.gb-canvas-hint {
+  position: absolute;
+  inset: 0 0 16%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-family: "Caveat", cursive;
+  font-size: 22px;
+  color: #c9bfa9;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.gb-canvas-hint small {
+  display: block;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+}
+
+.gb-canvas-hint.is-hidden {
+  opacity: 0;
+}
+
+/* Front cover: a board that swings open on the spine */
+.gb-cover {
+  position: absolute;
+  top: 0;
+  left: var(--bw);
+  z-index: 6;
+  width: var(--bw);
+  height: var(--bh);
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  transform: perspective(calc(var(--bw) * 4)) rotateY(0deg);
+  transition: transform 1.25s cubic-bezier(0.65, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.gb.is-open .gb-cover {
+  transform: perspective(calc(var(--bw) * 4)) rotateY(-180deg);
+  cursor: default;
+}
+
+.gb.is-settled .gb-cover {
+  z-index: 0;
+}
+
+.gb-cover-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px 14px 14px 2px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.gb-cover-front {
+  background: #5c321d url("images/guestbook-cover.jpg") center / cover;
+  box-shadow: 0 30px 50px -30px rgba(40, 20, 10, 0.6), 0 2px 6px rgba(40, 20, 10, 0.25);
+}
+
+.gb:not(.is-open) .gb-cover:hover .gb-cover-front {
+  filter: brightness(1.05);
+}
+
+/* Inside of the cover: leather turn-ins around an endpaper */
+.gb-cover-back {
+  transform: rotateY(180deg);
+  border-radius: 14px 2px 2px 14px;
+  background: #5c321d url("images/guestbook-cover.jpg") center / cover;
+}
+
+.gb-cover-back::after {
+  content: "";
+  position: absolute;
+  top: var(--ins);
+  right: 0;
+  bottom: var(--ins);
+  left: var(--ins);
+  background: var(--paper);
+}
+
+/* Controls under the open book */
+.gb-controls[hidden] {
+  display: none;
+}
+
+.gb-controls {
+  position: absolute;
+  top: calc(var(--bh) + 28px);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  transform: translateX(-50%);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.gb-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.gb-link:disabled {
+  color: var(--muted);
+  opacity: 0.5;
+  cursor: default;
+}
+
+.gb-where {
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.gb-close {
+  margin-left: 8px;
+  color: var(--muted);
+}
+
+.gb-toolset {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Tray for the drawing tools under the book, used on narrow screens */
+.gb-dock {
+  display: none;
+}
+
+.gb-dock.is-active {
+  display: block;
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--paper-edge) inset;
+}
+
+/* Narrow screens: the text sits above the book */
+@media (max-width: 859px) {
+  .gb-stage {
+    height: auto;
+  }
+
+  .gb-intro {
+    position: static;
+    width: auto;
+    margin-bottom: 28px;
+    transform: none;
+  }
+
+  .gb.is-open .gb-intro {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .gb.is-open .gb-open {
+    display: none;
+  }
+
+  /* The arrow points down at the book on narrow screens */
+  .gb-open {
+    align-items: center;
+  }
+
+  .gb-arrow {
+    width: 84px;
+    height: 30px;
+    margin: 0 0 -28px -8px;
+    transform: rotate(62deg);
+    transform-origin: left center;
+  }
+
+  .gb-open:hover .gb-arrow {
+    transform: rotate(62deg) translateX(6px);
+  }
+
+  .gb-num {
+    display: none;
+  }
+
+  .gb-book {
+    position: relative;
+  }
+
+  .gb-controls {
+    position: relative;
+    top: auto;
+    left: auto;
+    justify-content: center;
+    margin-top: 24px;
+    transform: none;
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gb-book,
+  .gb-cover {
+    transition: none;
+  }
+}

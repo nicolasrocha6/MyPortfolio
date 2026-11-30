@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AppCo | Nicolas Rocha</title>
+  <meta name="description" content="AppCo case study: designing a point-of-sale and mobile ordering system for food trucks.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Inter:wght@400;500&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=46">
+  <link rel="stylesheet" href="case.css?v=5">
+</head>
+<body class="case-page">
+
+  <!-- Section dial: a column of ticks down the left edge, built by case.js. Ticks
+       near where you're reading swell out; section names sit beside their ticks.
+       Hidden on narrow screens. -->
+  <nav class="rail" aria-label="Sections" data-rail></nav>
+
+  <div class="page">
+
+    <header class="site-header">
+      <a class="logo" href="../index.html" aria-label="Nicolas Rocha, home">
+        <img src="../images/cbi_chicken.png" alt="" width="29" height="29">
+      </a>
+
+      <div class="header-right">
+        <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" data-theme-toggle>
+          <img src="../images/icons/moon.svg" alt="" width="15" height="15">
+        </button>
+        <a class="case-close" href="../index.html#work" aria-label="Close case study, back to work">×</a>
+      </div>
+    </header>
+
+    <main class="study">
+
+      <!-- Hero: one big media card, wider than the text column -->
+      <figure class="case-hero">
+        <video src="../videos/appco.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      </figure>
+
+      <!-- Title block -->
+      <section class="case-intro">
+        <p class="case-kicker">AppCo, point of sale</p>
+        <h1 class="case-headline">Designing a point-of-sale system that lets food trucks run like restaurants.</h1>
+        <p class="case-lede">AppCo gives food trucks a point-of-sale system for payments and order-ahead, on the level you'd expect from a traditional restaurant. Each truck gets its own customizable app, which I designed the template for, plus a "command center" tablet that receives orders and handles the rest of the business.</p>
+
+        <dl class="case-facts">
+          <div><dt>Role</dt><dd>Lead UX Designer</dd></div>
+          <div><dt>Industry</dt><dd>Point of sale, food vending</dd></div>
+          <div><dt>Platforms</dt><dd>Tablet, mobile</dd></div>
+          <div><dt>Timeline</dt><dd>Jan to May 2025</dd></div>
+        </dl>
+      </section>
+
+      <!-- TL;DR -->
+      <section class="case-tldr">
+        <p class="case-eyebrow">&lt;TL;DR&gt;</p>
+        <p>Remote work for a point-of-sale startup. I got the UX side running while keeping the people who'd use it in mind.</p>
+        <p>Over 5 months, I built an entire design system and designed over 150 screens for tablet and mobile.</p>
+
+        <p class="case-eyebrow case-eyebrow--plain">What I did</p>
+        <ul class="case-did">
+          <li><strong>Talked to owners</strong><span>Focus groups with food truck owners about their busiest hours.</span></li>
+          <li><strong>Turned insights into ideas</strong><span>Feature ideation and greyboxing before any pixels.</span></li>
+          <li><strong>Built a design system</strong><span>Open Sans, a color system and 50+ custom components with variants.</span></li>
+          <li><strong>Shipped 150+ screens</strong><span>Consumer app, staff tablet and menu setup, all handed off dev-ready.</span></li>
+        </ul>
+      </section>
+
+      <!-- 01 Research -->
+      <section class="case-section" id="research" data-section="Research">
+        <p class="case-label">Research</p>
+        <h2 class="case-statement">I started with the people closest to the problem: food truck owners.</h2>
+        <p>I ran focus groups with three owners to understand what their busiest hours really look like, and whether one app for ordering, payments and customization would change how they work.</p>
+
+        <div class="case-qa">
+          <h3 class="case-question">Can you describe what happens during your busiest periods?</h3>
+          <div class="case-answers">
+            <blockquote><cite>Owner A</cite><p>During festivals, it's honestly chaos. It's loud, people are impatient, and you're trying to take orders and payments at the same time. We mess up orders sometimes just because we can't hear clearly.</p></blockquote>
+            <blockquote><cite>Owner B</cite><p>For me, it's overwhelming. When it's slow, everything's fine, but once there's a line, I feel like I'm juggling too many things at once.</p></blockquote>
+            <blockquote><cite>Owner C</cite><p>We get through it, but it's tiring. When things move fast, mistakes happen, and then you're fixing them while more customers are waiting.</p></blockquote>
+          </div>
+        </div>
+
+        <div class="case-qa">
+          <h3 class="case-question">Would an app that handles mobile ordering, payments and order customization change the way you operate?</h3>
+          <div class="case-answers">
+            <blockquote><cite>Owner A</cite><p>That would honestly make a huge difference. If people could order and pay on their phone, it would take a lot of pressure off the window.</p></blockquote>
+            <blockquote><cite>Owner B</cite><p>I think it would make things calmer. Customers wouldn't feel rushed, and we wouldn't be scrambling to keep up.</p></blockquote>
+            <blockquote><cite>Owner C</cite><p>That would be a lifesaver at events. If orders just came in clearly and were already paid for, we could move so much faster.</p></blockquote>
+          </div>
+        </div>
+
+        <div class="case-qa">
+          <h3 class="case-question">What happens if food trucks don't move toward a system like this?</h3>
+          <div class="case-answers">
+            <blockquote><cite>Owner A</cite><p>I think you just fall behind. Customers expect things to be fast and easy now.</p></blockquote>
+            <blockquote><cite>Owner B</cite><p>You kind of stay stuck. Busy times never really get easier, and you're always reacting instead of improving things.</p></blockquote>
+            <blockquote><cite>Owner C</cite><p>You miss out on sales. There are times we could be selling more food, but we're maxed out because of how orders are handled.</p></blockquote>
+          </div>
+        </div>
+
+        <figure class="case-pull">
+          <blockquote>"Customers expect things to be fast and easy now. If it's too slow or messy, they'll just go somewhere else."</blockquote>
+          <figcaption>Owner A, on how food trucks take orders and payments today</figcaption>
+        </figure>
+      </section>
+
+      <!-- 02 Ideation -->
+      <section class="case-section" id="ideation" data-section="Ideation">
+        <p class="case-label">Ideation</p>
+        <h2 class="case-statement">Converting what owners told us into features, then into rough layouts.</h2>
+
+        <div class="case-pair">
+          <div>
+            <h3 class="case-sub">Feature ideation</h3>
+            <!-- TODO: replace with a real description -->
+            <p>Description coming soon.</p>
+            <div class="case-ph" style="--ratio: 4 / 3">Image: feature ideation</div>
+          </div>
+          <div>
+            <h3 class="case-sub">Greyboxing</h3>
+            <!-- TODO: replace with a real description -->
+            <p>Description coming soon.</p>
+            <div class="case-ph" style="--ratio: 4 / 3">Image: greybox wireframes</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 Design system -->
+      <section class="case-section" id="system" data-section="Design system">
+        <p class="case-label">Design system</p>
+        <h2 class="case-statement">A comprehensive design system, built to be read at a glance in a busy truck.</h2>
+
+        <h3 class="case-sub">Color and typography</h3>
+        <p>For a point-of-sale and mobile ordering app, Open Sans is an excellent choice because it puts recognition speed and legibility first.</p>
+        <div class="case-type">
+          <span class="case-type-sample" aria-hidden="true">Aa</span>
+          <div>
+            <p class="case-type-name">Open Sans</p>
+            <p class="case-type-weights"><span>Regular</span><span style="font-weight: 600">Semibold</span><span style="font-weight: 700">Bold</span></p>
+            <p class="case-type-line">Margherita Pizza · Order ready · $12.50</p>
+          </div>
+        </div>
+        <!-- TODO: swap in AppCo's real palette -->
+        <div class="case-ph" style="--ratio: 16 / 5">Image: color palette</div>
+
+        <h3 class="case-sub">Components</h3>
+        <p>Over the course of the project, I created more than 50 custom components with variants to cover every situation.</p>
+        <div class="case-ph" style="--ratio: 16 / 9">Image: component library</div>
+        <p class="case-figcap">The component library, with every variant used across the consumer app and staff tablet.</p>
+      </section>
+
+      <!-- 04 Low-fi to hi-fi -->
+      <section class="case-section" id="hifi" data-section="Low-fi to hi-fi">
+        <p class="case-label">Low-fi to hi-fi</p>
+        <h2 class="case-statement">Rebuilding a previous designer's work around what the research told us.</h2>
+        <div class="case-pair">
+          <div>
+            <div class="case-ph" style="--ratio: 9 / 16">Image: before (low-fi)</div>
+            <p class="case-figcap">Before: the previous designer's screen.</p>
+          </div>
+          <div>
+            <div class="case-ph" style="--ratio: 9 / 16">Image: after (hi-fi, using components)</div>
+            <p class="case-figcap">After: rebuilt with the new components.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 Developer handoff -->
+      <section class="case-section" id="handoff" data-section="Handoff">
+        <p class="case-label">Developer handoff</p>
+        <h2 class="case-statement">The menu setup was the biggest job of all.</h2>
+        <p>Designs were needed for the consumer app and the staff tablet, plus the screens where food trucks upload their menu and get an app customized to them. That last part turned out to be the most time-consuming piece of the project.</p>
+        <p>With so many screen types, a clean working file matters, so developers can move quickly. Below is a dev-ready file with the pages food truck owners use to enter menu items when setting up their custom app.</p>
+        <div class="case-ph case-ph--wide" style="--ratio: 16 / 8">Image: dev-ready Figma file</div>
+        <p class="case-figcap">The dev-ready file for menu item setup.</p>
+      </section>
+
+      <!-- Next project -->
+      <section class="case-next" aria-label="Next case study">
+        <p class="case-label"><span>Next</span></p>
+        <a class="case-next-card" href="../index.html#work">
+          <video src="../videos/port.mp4?v=3" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <span class="case-next-text">
+            <span class="case-next-title">Port</span>
+            <span class="case-next-desc">Simplifying Google Analytics metrics for creative professionals</span>
+          </span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Chicken strip: drawings from the guest book (filled in by flock.js) -->
+    <section class="flock" aria-label="Chickens from the guest book">
+      <p class="flock-label"><a href="../index.html#guestbook">Draw yours &rarr;</a></p>
+      <div class="flock-strip" data-flock-strip></div>
+    </section>
+
+    <footer class="site-footer">
+      <p>© Nicolas Rocha</p>
+      <nav class="footer-links" aria-label="Contact and profiles">
+        <a href="mailto:nicolasrocha6@gmail.com">Email</a>
+        <!-- TODO: Replace # with your LinkedIn URL. -->
+        <a href="#">LinkedIn</a>
+        <!-- TODO: Replace # with your X profile URL. -->
+        <a href="#">X</a>
+        <a href="https://github.com/nicolasrocha6" target="_blank" rel="noopener">GitHub</a>
+        <!-- TODO: Replace # with a link to your resume PDF. -->
+        <a href="#">Resume</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script src="../header.js?v=8" defer></script>
+  <script src="case.js?v=3" defer></script>
+  <script src="../flock.js?v=3" defer></script>
+</body>
+</html>

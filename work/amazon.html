@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon | Nicolas Rocha</title>
+  <meta name="description" content="Amazon internship case study: security issue search for builders and an escalation dashboard for leaders.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Inter:wght@400;500&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=46">
+  <link rel="stylesheet" href="case.css?v=5">
+</head>
+<body class="case-page">
+
+  <nav class="rail" aria-label="Sections" data-rail></nav>
+
+  <div class="page">
+
+    <header class="site-header">
+      <a class="logo" href="../index.html" aria-label="Nicolas Rocha, home">
+        <img src="../images/cbi_chicken.png" alt="" width="29" height="29">
+      </a>
+
+      <div class="header-right">
+        <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" data-theme-toggle>
+          <img src="../images/icons/moon.svg" alt="" width="15" height="15">
+        </button>
+        <a class="case-close" href="../index.html#work" aria-label="Close case study, back to work">×</a>
+      </div>
+    </header>
+
+    <main class="study">
+
+      <!-- Hero -->
+      <figure class="case-hero case-hero--dark">
+        <video src="../videos/amazon.mp4?v=2" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      </figure>
+
+      <!-- Title block -->
+      <section class="case-intro">
+        <p class="case-kicker">Amazon, 2025 summer internship</p>
+        <h1 class="case-headline">Using strong UI to make security issue management faster, for builders and the leaders above them.</h1>
+        <p class="case-lede">My projects set out to address the increasing complexity of managing security issues at scale within Amazon. The work directly contributed to real-world solutions that are already in use, strengthening Amazon's security posture and operational efficiency.</p>
+
+        <dl class="case-facts">
+          <div><dt>Role</dt><dd>UX Design Intern</dd></div>
+          <div><dt>Industry</dt><dd>UX for cybersecurity</dd></div>
+          <div><dt>Platforms</dt><dd>Desktop, internal security systems</dd></div>
+          <div><dt>Timeline</dt><dd>May to Aug 2025</dd></div>
+        </dl>
+      </section>
+
+      <!-- TL;DR -->
+      <section class="case-tldr">
+        <p class="case-eyebrow">&lt;TL;DR&gt;</p>
+        <p>Security teams and leaders needed a faster, smarter way to identify, track and resolve incidents across multiple services. The goal: better team efficiency, shorter response times and better-informed decisions.</p>
+        <p>As a UX Design intern, I partnered with security builders and leaders to design tools that help them track, resolve and understand complex security issues faster.</p>
+
+        <p class="case-eyebrow case-eyebrow--plain">What I did</p>
+        <ul class="case-did">
+          <li><strong>Ran research</strong><span>Interviews and working sessions with builders and technical leaders.</span></li>
+          <li><strong>Audited the tools</strong><span>Found gaps in discoverability, efficiency and cross-team alignment.</span></li>
+          <li><strong>Designed two products</strong><span>A deep issue search for builders and an escalation dashboard for leaders.</span></li>
+          <li><strong>Tested and iterated</strong><span>Design reviews and feedback sessions with builders and stakeholders.</span></li>
+        </ul>
+      </section>
+
+      <!-- Users -->
+      <section class="case-section" id="users" data-section="Users">
+        <p class="case-label">Expected users</p>
+        <h2 class="case-statement">Two very different people, looking at the same issues.</h2>
+        <p>Builders fix the issues; leaders need to know which ones are slipping. One project was designed around each of them.</p>
+
+        <div class="case-personas">
+          <article class="case-persona">
+            <header>
+              <img src="../images/amazon/persona-teresa.jpg" alt="" width="390" height="280" loading="lazy">
+              <div>
+                <p class="case-persona-tag">Project 1</p>
+                <h3>Teresa Pedri</h3>
+                <p class="case-persona-role">L5 SWE · Austin, TX · High tech proficiency</p>
+              </div>
+            </header>
+            <p class="case-persona-quote">"I want more detailed access to my security issues as well as my team's."</p>
+            <div class="case-persona-cols">
+              <div>
+                <p class="case-persona-head">Goals</p>
+                <ul>
+                  <li>Efficiently resolve outstanding issues.</li>
+                  <li>Find patterns of negligence within own development.</li>
+                  <li>Understand which issues deserve the most attention.</li>
+                </ul>
+              </div>
+              <div>
+                <p class="case-persona-head">Frustrations</p>
+                <ul>
+                  <li>Hard to find a precise tally of issues.</li>
+                  <li>Difficulty finding relevant information for resolution.</li>
+                  <li>Manual issue forwarding process.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-persona">
+            <header>
+              <img src="../images/amazon/persona-john.jpg" alt="" width="1491" height="2048" loading="lazy">
+              <div>
+                <p class="case-persona-tag">Project 2</p>
+                <h3>John Roberts</h3>
+                <p class="case-persona-role">L7 SWE Manager · Austin, TX · High tech proficiency</p>
+              </div>
+            </header>
+            <p class="case-persona-quote">"I want to be aware of who on my team has outstanding escalated security issues."</p>
+            <div class="case-persona-cols">
+              <div>
+                <p class="case-persona-head">Goals</p>
+                <ul>
+                  <li>Quickly notify team members with security issues.</li>
+                  <li>Track team performance month over month.</li>
+                  <li>Understand which issues deserve the most attention.</li>
+                </ul>
+              </div>
+              <div>
+                <p class="case-persona-head">Frustrations</p>
+                <ul>
+                  <li>Uncoordinated warning emails and dashboards.</li>
+                  <li>Unable to attribute issues to the responsible party.</li>
+                  <li>Manual issue forwarding process.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Process -->
+      <section class="case-section" id="process" data-section="Process">
+        <p class="case-label">Process</p>
+        <h2 class="case-statement">From how issues were really being tracked, to tools people could trust.</h2>
+
+        <ol class="case-steps">
+          <li>
+            <p class="case-step-num">01</p>
+            <h3 class="case-sub">User research</h3>
+            <ul>
+              <li>Collaborated with builders and technical leaders to understand how issues were discovered, tracked and escalated across teams.</li>
+              <li>Ran interviews and working sessions with frequent users to find pain points in searching, filtering and prioritizing issues.</li>
+              <li>Audited current tooling for gaps in discoverability, efficiency and cross-team alignment.</li>
+            </ul>
+          </li>
+          <li>
+            <p class="case-step-num">02</p>
+            <h3 class="case-sub">Insights</h3>
+            <ul>
+              <li>Builders struggled to surface relevant issues because of limited filtering, a poor signal-to-noise ratio and inconsistent metadata.</li>
+              <li>Leaders lacked a clear, high-level view of unresolved or aging issues, making it hard to spot risk and allocate resources.</li>
+              <li>Trust in the system depended on accurate status indicators and clear ownership of issues.</li>
+            </ul>
+          </li>
+          <li>
+            <p class="case-step-num">03</p>
+            <h3 class="case-sub">Design solution</h3>
+            <ul>
+              <li>An advanced issue search table for builders, with multi-attribute filtering, sorting and scanning across large datasets.</li>
+              <li>Table layouts and filters structured for fast, repeatable workflows, for power users managing many issues at once.</li>
+              <li>An escalation dashboard for leaders, surfacing unresolved, aging and high-risk issues at a glance.</li>
+            </ul>
+          </li>
+          <li>
+            <p class="case-step-num">04</p>
+            <h3 class="case-sub">Testing and iteration</h3>
+            <ul>
+              <li>Validated table layouts, filtering logic and information hierarchy through design reviews and feedback sessions.</li>
+              <li>Iterated on dashboard metrics and visual emphasis so leaders could quickly read issue severity and trends.</li>
+              <li>Refined interaction patterns to balance flexibility for advanced users with clarity and ease of use.</li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Project 1 -->
+      <section class="case-section" id="search" data-section="Deep search">
+        <p class="case-label">Project 1</p>
+        <h2 class="case-statement">Security issue deep search, with filtration for builders.</h2>
+        <p>A table built for power users: filter on any combination of attributes, sort, and scan hundreds of issues without losing your place.</p>
+        <figure class="case-shot case-shot--wide">
+          <img src="../images/amazon/deep-search.png" alt="Approximation of the issue search: a dark-themed table with a filter bar, status column and pagination." width="1820" height="960" loading="lazy">
+        </figure>
+        <p class="case-note">Because these designs are used by security teams at Amazon, I can't share them in full. These are approximations built with the Cloudscape design library that communicate the work while keeping it confidential. They're a tiny fraction of what I made :)</p>
+      </section>
+
+      <!-- Project 2 -->
+      <section class="case-section" id="dashboard" data-section="Dashboard">
+        <p class="case-label">Project 2</p>
+        <h2 class="case-statement">An escalated issue dashboard for leaders.</h2>
+        <p>Unresolved, aging and high-risk issues surfaced at a glance, so leaders can see where to step in before something slips.</p>
+        <figure class="case-shot case-shot--wide">
+          <img src="../images/amazon/escalation-dashboard.png" alt="Approximation of the escalation dashboard for leaders." width="1820" height="960" loading="lazy">
+        </figure>
+      </section>
+
+      <!-- Outcome -->
+      <section class="case-section" id="outcome" data-section="Outcome">
+        <p class="case-label">Outcome</p>
+        <h2 class="case-statement">Less digging for builders, earlier warnings for leaders.</h2>
+        <ul class="case-did case-did--3">
+          <li><strong>Discoverability</strong><span>Less time and effort for builders to find the right issues across large datasets.</span></li>
+          <li><strong>Visibility</strong><span>Aging and unresolved issues in view for leaders, so they can step in earlier and prioritize clearly.</span></li>
+          <li><strong>Alignment</strong><span>A shared understanding of issue status, ownership and risk between builders and leadership.</span></li>
+        </ul>
+      </section>
+
+      <!-- Learnings -->
+      <section class="case-section" id="learnings" data-section="Learnings">
+        <p class="case-label">Key learnings</p>
+        <h2 class="case-statement">What a summer of enterprise security taught me.</h2>
+
+        <div class="case-learnings">
+          <div>
+            <h3 class="case-sub">Designing for distinct user roles</h3>
+            <p>Enterprise tools often serve fundamentally different audiences. Builders needed depth, flexibility and speed, while leaders needed clarity, prioritization and high-level signals.</p>
+          </div>
+          <div>
+            <h3 class="case-sub">Data density needs strong hierarchy</h3>
+            <p>With large tables and dashboards, visual hierarchy, grouping and progressive disclosure are what keep cognitive load down and decisions fast.</p>
+          </div>
+          <div>
+            <h3 class="case-sub">Constraints shape better design</h3>
+            <p>Designing within complex data and system constraints meant choosing prioritization over polish.</p>
+          </div>
+        </div>
+
+        <figure class="case-shot case-shot--photo">
+          <img src="../images/amazon/hero.jpg" alt="Nicolas in an Amazon Summer 2025 hoodie, looking out over the Austin office buildings." width="1536" height="2048" loading="lazy">
+          <figcaption class="case-figcap">Summer 2025, Austin.</figcaption>
+        </figure>
+      </section>
+
+      <!-- Next project -->
+      <section class="case-next" aria-label="Next case study">
+        <p class="case-label"><span>Next</span></p>
+        <a class="case-next-card case-next-card--image" href="oliviahealth.html">
+          <img src="../images/olivia/hero.png" alt="" width="2048" height="1288" loading="lazy">
+          <span class="case-next-text">
+            <span class="case-next-title">OliviaHealth</span>
+            <span class="case-next-desc">Design across two grant-funded educational products</span>
+          </span>
+        </a>
+      </section>
+
+    </main>
+
+    <section class="flock" aria-label="Chickens from the guest book">
+      <p class="flock-label"><a href="../index.html#guestbook">Draw yours &rarr;</a></p>
+      <div class="flock-strip" data-flock-strip></div>
+    </section>
+
+    <footer class="site-footer">
+      <p>© Nicolas Rocha</p>
+      <nav class="footer-links" aria-label="Contact and profiles">
+        <a href="mailto:nicolasrocha6@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/nicolas-rocha-9a773721a" target="_blank" rel="noopener">LinkedIn</a>
+        <!-- TODO: Replace # with your X profile URL. -->
+        <a href="#">X</a>
+        <a href="https://github.com/nicolasrocha6" target="_blank" rel="noopener">GitHub</a>
+        <!-- TODO: Replace # with a link to your resume PDF. -->
+        <a href="#">Resume</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script src="../header.js?v=8" defer></script>
+  <script src="case.js?v=3" defer></script>
+  <script src="../flock.js?v=3" defer></script>
+</body>
+</html>

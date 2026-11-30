@@ -1,0 +1,768 @@
+/* Case study pages. Builds on ../styles.css (colors, header, footer, dark mode).
+   Mixes two references: a quiet numbered layout with a section ruler down the
+   left edge, and compact facts, TL;DR and "what I did" cards up top. */
+
+.case-page {
+  --accent: #d9622b;
+  --mono: "DM Mono", ui-monospace, monospace;
+  --col: 680px; /* reading column */
+  --rail-room: 230px; /* space kept clear for the section dial on wide screens */
+}
+
+@media (max-width: 1100px) {
+  .case-page {
+    --rail-room: 16px; /* the dial is hidden here */
+  }
+}
+
+.case-close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-left: 12px;
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.case-close:hover {
+  opacity: 0.7;
+}
+
+.study {
+  max-width: var(--col);
+  margin: 0 auto;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.study p {
+  margin: 0 0 14px;
+}
+
+/* Hero: wider than the text column, but stops short of the section dial on the left */
+.case-hero {
+  position: relative;
+  left: 50%;
+  width: min(1040px, 100vw - 2 * var(--rail-room));
+  margin: 40px 0 56px;
+  transform: translateX(-50%);
+  aspect-ratio: 16 / 8;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.case-hero video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Title block */
+.case-kicker,
+.case-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.case-kicker {
+  margin-bottom: 10px !important;
+}
+
+.case-headline {
+  margin: 0 0 14px;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.case-lede {
+  color: var(--subtle);
+}
+
+/* Facts row: four columns, small labels above values */
+.case-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 28px 0 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.case-facts dt {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.case-facts dd {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* TL;DR and "what I did" */
+.case-tldr {
+  margin-top: 48px;
+}
+
+.case-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin-bottom: 8px !important;
+}
+
+.case-eyebrow--plain {
+  margin-top: 28px !important;
+  text-transform: uppercase;
+}
+
+.case-did {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-did li {
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--panel);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.case-did strong {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.case-did span {
+  color: var(--subtle);
+}
+
+/* Numbered sections */
+.case-section {
+  margin-top: 96px;
+  scroll-margin-top: 40px;
+}
+
+.case-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px !important;
+}
+
+.case-label span {
+  color: var(--text);
+}
+
+.case-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.case-statement {
+  margin: 0 0 14px;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.case-sub {
+  margin: 32px 0 8px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.case-section > p,
+.case-pair p {
+  color: var(--subtle);
+}
+
+/* Focus group questions, with three owners' answers side by side */
+.case-qa {
+  margin-top: 36px;
+}
+
+.case-question {
+  margin: 0 0 14px;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.case-answers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.case-answers blockquote {
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.case-answers cite {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-style: normal;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.case-answers p {
+  margin: 0;
+  color: var(--subtle);
+}
+
+/* Pull quote */
+.case-pull {
+  margin: 56px 0 0;
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.case-pull blockquote {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.case-pull figcaption {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Two figures side by side */
+.case-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.case-pair .case-sub {
+  margin-top: 16px;
+}
+
+/* Image placeholders: swap each for an <img> or <video> */
+.case-ph {
+  display: grid;
+  place-items: center;
+  aspect-ratio: var(--ratio, 16 / 9);
+  margin: 16px 0 0;
+  border-radius: 12px;
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 10px, rgba(127, 127, 127, 0.06) 10px 20px),
+    var(--panel);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.case-ph--wide {
+  position: relative;
+  left: 50%;
+  width: min(1000px, 100vw - 2 * var(--rail-room));
+  transform: translateX(-50%);
+}
+
+.case-figcap {
+  margin-top: 10px !important;
+  font-size: 13px;
+  color: var(--muted) !important;
+}
+
+/* Type specimen */
+.case-type {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 16px;
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-family: "Open Sans", sans-serif;
+}
+
+.case-type-sample {
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.case-type p {
+  margin: 0 !important;
+}
+
+.case-type-name {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.case-type-weights {
+  display: flex;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--subtle);
+}
+
+.case-type-line {
+  margin-top: 6px !important;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Next project */
+.case-next {
+  margin-top: 120px;
+}
+
+.case-next-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  color: #fff;
+  text-decoration: none;
+  background: var(--panel);
+}
+
+.case-next-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+
+.case-next-card:hover video {
+  transform: scale(1.03);
+}
+
+.case-next-card::after {
+  content: "";
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5));
+}
+
+.case-next-text {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 18px;
+  z-index: 1;
+}
+
+.case-next-title {
+  display: block;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.case-next-desc {
+  display: block;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Section dial down the left edge: a column of separate ticks. case.js sets each
+   tick's length every frame, so the ticks near where you're reading swell out in a
+   smooth wave that follows the scroll (or the pointer, while hovering the dial).
+   Section ticks sit a little longer and darker, with their names beside them. */
+.rail {
+  position: fixed;
+  top: 50%;
+  left: 20px;
+  z-index: 5;
+  width: 170px;
+  height: min(70vh, 560px);
+  transform: translateY(-50%);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.rail-tick {
+  position: absolute;
+  left: 0;
+  height: 1px;
+  width: 8px;
+  /* --k (0 to 1, set in case.js) blends the tick from light to dark as it swells */
+  background: color-mix(in srgb, var(--text) calc(var(--k, 0) * 100%), var(--border));
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.rail-tick.is-section {
+  background: color-mix(in srgb, var(--text) calc(var(--k, 0) * 100%), var(--muted));
+}
+
+.rail-tick.is-section.is-active {
+  background: var(--text);
+}
+
+.rail a {
+  position: absolute;
+  left: 0;
+  padding: 4px 0;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  transition: color 0.2s ease;
+}
+
+.rail a:hover,
+.rail a.is-active {
+  color: var(--text);
+}
+
+/* The ruler needs room beside the column; hide it when there isn't any */
+@media (max-width: 1100px) {
+  .rail {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .case-facts,
+  .case-did {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .case-answers {
+    grid-template-columns: 1fr;
+  }
+
+  .case-headline {
+    font-size: 24px;
+  }
+
+  .case-hero {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 480px) {
+  .case-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Chicken strip: stop short of the section dial, like the cover */
+.case-page .flock-strip {
+  width: calc(100vw - 2 * var(--rail-room));
+}
+
+/* ---- Shared pieces added for the Amazon and OliviaHealth studies ---- */
+
+.case-hero--dark { background: #000; }
+.case-hero--soft { background: #f7f3fb; }
+.case-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Real screenshots: same frame as the placeholders */
+.case-shot {
+  margin: 20px 0 0;
+}
+
+.case-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.case-shot--wide {
+  position: relative;
+  left: 50%;
+  width: min(1000px, 100vw - 2 * var(--rail-room));
+  transform: translateX(-50%);
+}
+
+.case-shot--photo {
+  max-width: 340px;
+  margin-top: 40px;
+}
+
+.case-shot--photo img {
+  border: 0;
+}
+
+/* Small aside, e.g. a confidentiality note */
+.case-note {
+  margin-top: 16px !important;
+  padding: 12px 14px;
+  border-left: 2px solid var(--accent);
+  background: var(--panel);
+  border-radius: 0 8px 8px 0;
+  font-size: 13px;
+  color: var(--subtle) !important;
+}
+
+.case-did--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Personas */
+.case-personas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.case-persona {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.case-persona header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.case-persona img {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.case-persona h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.case-persona p {
+  margin: 0 !important;
+}
+
+.case-persona-tag,
+.case-persona-head {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.case-persona-role {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.case-persona-quote {
+  margin: 14px 0 !important;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.case-persona-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.case-persona ul,
+.case-steps ul {
+  margin: 6px 0 0;
+  padding-left: 16px;
+  color: var(--subtle);
+}
+
+.case-persona li + li,
+.case-steps li li + li {
+  margin-top: 4px;
+}
+
+/* Numbered process steps */
+.case-steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 24px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-steps > li {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.case-steps .case-sub {
+  margin: 2px 0 0;
+}
+
+.case-step-num {
+  margin: 0 !important;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+}
+
+/* Learnings */
+.case-learnings {
+  display: grid;
+  gap: 4px;
+}
+
+.case-learnings .case-sub {
+  margin-top: 20px;
+}
+
+.case-learnings p {
+  color: var(--subtle);
+}
+
+/* Phone screens in a row, swipeable when they don't fit */
+.case-phones {
+  position: relative;
+  left: 50%;
+  display: flex;
+  gap: 14px;
+  width: min(1000px, 100vw - 2 * var(--rail-room));
+  margin-top: 24px;
+  padding: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  transform: translateX(-50%);
+  border-radius: 14px;
+  background: #f7f3fb;
+}
+
+.case-phones img {
+  flex: 0 0 calc((100% - 5 * 14px) / 6);
+  min-width: 130px;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(60, 30, 90, 0.12);
+  scroll-snap-align: center;
+}
+
+/* Tall full-page screenshot, scrollable inside a browser-style frame */
+.case-browser {
+  height: 560px;
+  margin-top: 20px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-top-width: 22px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.case-browser img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 16:9 video embed */
+.case-embed {
+  aspect-ratio: 16 / 9;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.case-embed iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Next card with a still image instead of a video */
+.case-next-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+
+.case-next-card:hover img {
+  transform: scale(1.03);
+}
+
+.case-next-card--image .case-next-text {
+  color: var(--text);
+}
+
+.case-next-card--image .case-next-desc {
+  color: var(--subtle);
+}
+
+.case-next-card--image::after {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .case-personas,
+  .case-steps,
+  .case-did--3 {
+    grid-template-columns: 1fr;
+  }
+
+  .case-browser {
+    height: 440px;
+  }
+}
+
+@media (max-width: 480px) {
+  .case-persona-cols {
+    grid-template-columns: 1fr;
+  }
+}

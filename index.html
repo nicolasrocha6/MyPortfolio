@@ -7,8 +7,9 @@
   <meta name="description" content="Nicolas Rocha, UX designer. AI-forward product design.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=43">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=46">
+  <link rel="stylesheet" href="guestbook.css?v=13">
 </head>
 <body>
 
@@ -109,7 +110,7 @@
               <p class="case-desc">Spearheaded feature design that generates <strong>~$500k monthly revenue.</strong></p>
             </div>
           </a>
-          <a class="case case--inset case--tall" style="--case-bg: #000" href="#">
+          <a class="case case--inset case--tall" style="--case-bg: #000" href="work/amazon.html">
             <div class="case-media">
               <video src="videos/amazon.mp4?v=2" muted loop playsinline preload="auto" aria-hidden="true" data-play-times="2"></video>
             </div>
@@ -136,7 +137,7 @@
               <p class="case-desc">Founding Designer for a Point-of-Sale Startup</p>
             </div>
           </a>
-          <a class="case case--inset" style="--case-bg: #f7f5ff" href="#">
+          <a class="case case--inset" style="--case-bg: #f7f5ff" href="work/oliviahealth.html">
             <div class="case-media">
               <img src="images/oliviahealth.avif" alt="" width="857" height="1024" loading="lazy" decoding="async">
             </div>
@@ -196,10 +197,53 @@
         </div>
       </section>
 
+      <!-- Guest book: visitors draw a chicken on a fresh page. guestbook.js builds the
+           book, the page folding and the drawing tools. Drawings are only saved in the
+           visitor's own browser for now (mockup). -->
+      <section class="section gb" id="guestbook" aria-labelledby="gb-title">
+        <div class="gb-stage" data-gb>
+          <div class="gb-intro" data-gb-intro>
+            <h2 class="gb-note gb-note--big" id="gb-title">hey, thanks for scrolling all the way down here!</h2>
+            <p class="gb-note">Leave a chicken to make your mark</p>
+            <p class="gb-note gb-note--count" data-gb-count></p>
+            <button class="gb-open" type="button" data-gb-open>
+              <span>open it</span>
+              <svg class="gb-arrow" viewBox="0 0 160 50" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M4 36 C 34 10, 96 2, 150 24" />
+                <path d="M136 12 C 142 16, 146 19, 151 24 C 145 27, 140 31, 134 36" />
+              </svg>
+            </button>
+          </div>
+          <div class="gb-book" data-gb-book tabindex="0" aria-label="Guest book"></div>
+          <div class="gb-controls" data-gb-controls hidden>
+            <button class="gb-link" type="button" data-gb-prev>&larr; Older</button>
+            <span class="gb-where" data-gb-where></span>
+            <button class="gb-link" type="button" data-gb-next>Newer &rarr;</button>
+            <button class="gb-link gb-close" type="button" data-gb-close>Close book</button>
+          </div>
+        </div>
+      </section>
+
     </main>
+
+    <!-- Chicken strip: drawings from the guest book (filled in by flock.js) -->
+    <section class="flock" aria-label="Chickens from the guest book">
+      <p class="flock-label"><a href="index.html#guestbook">Draw yours &rarr;</a></p>
+      <div class="flock-strip" data-flock-strip></div>
+    </section>
 
     <footer class="site-footer">
       <p>© Nicolas Rocha</p>
+      <nav class="footer-links" aria-label="Contact and profiles">
+        <a href="mailto:nicolasrocha6@gmail.com">Email</a>
+        <!-- TODO: Replace # with your LinkedIn URL. -->
+        <a href="#">LinkedIn</a>
+        <!-- TODO: Replace # with your X profile URL. -->
+        <a href="#">X</a>
+        <a href="https://github.com/nicolasrocha6" target="_blank" rel="noopener">GitHub</a>
+        <!-- TODO: Replace # with a link to your resume PDF. -->
+        <a href="#">Resume</a>
+      </nav>
     </footer>
 
   </div>
@@ -208,5 +252,7 @@
   <script src="header.js?v=8" defer></script>
   <script src="cases.js?v=9" defer></script>
   <script src="lately.js?v=12" defer></script>
+  <script src="flock.js?v=3" defer></script>
+  <script src="guestbook.js?v=13" defer></script>
 </body>
 </html>
