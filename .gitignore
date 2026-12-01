@@ -4,3 +4,6 @@ images/**/*.mov
 images/**/*.webm
 images/**/*.mp4
 !images/**/*.web.mp4
+
+# Full-size pack art (web copies live in images/parlayplay/packs).
+images/parlayplay/Card Packs/

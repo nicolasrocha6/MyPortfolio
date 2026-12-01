@@ -104,6 +104,11 @@
       card.style.zIndex = String(1000 - Math.round(a * 100));
       card.style.setProperty("--fade", Math.min(0.12 * near + 0.14 * far, 0.55).toFixed(3));
       var show = Math.max(0, Math.min(1, maxVisible + 0.6 - a));
+      // The card opposite the middle (n/2 away) is where the loop wraps: it would
+      // jump from one edge to the other in plain sight. Fade cards out as they
+      // near that seam so the jump happens while they're invisible.
+      var seam = Math.max(0, Math.min(1, (n / 2 - 0.15 - a) / 0.75));
+      show *= seam;
       card.style.opacity = show.toFixed(3);
       card.style.pointerEvents = show < 0.5 ? "none" : "";
     });

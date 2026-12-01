@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ParlayPlay | Nicolas Rocha</title>
-  <meta name="description" content="ParlayPlay case study: rebuilding the design system and designing pack rips, a feature that generates ~$500k in monthly revenue.">
+  <meta name="description" content="ParlayPlay case study: a rebuilt design system, and pack rips, earning ~$500k a month.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Inter:wght@400;500&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css?v=47">
-  <link rel="stylesheet" href="case.css?v=18">
+  <link rel="stylesheet" href="case.css?v=27">
 </head>
 <body class="case-page">
 
@@ -40,8 +40,8 @@
       <!-- Title block -->
       <section class="case-intro">
         <p class="case-kicker">ParlayPlay, current role</p>
-        <h1 class="case-headline">Bringing a competitive product's design up to industry standard, then designing the feature that earns ~$500k a month.</h1>
-        <p class="case-lede">I joined ParlayPlay at a company that was competitive in its market but lacking in design. The Figma was cluttered, unorganized, full of old and mismatched content, and well behind modern UX. My job was to bring the UI up to the industry standard I learned at Amazon.</p>
+        <h1 class="case-headline">Bringing ParlayPlay's design up to standard, then shipping a feature that earns ~$500k a month.</h1>
+        <p class="case-lede">ParlayPlay was competitive, but its design lagged: a cluttered Figma and UI behind modern UX. My job was to bring it up to the standard I learned at Amazon.</p>
 
         <!-- TODO: confirm role title, platforms and start date -->
         <dl class="case-facts">
@@ -55,13 +55,13 @@
       <!-- TL;DR -->
       <section class="case-tldr">
         <p class="case-eyebrow">&lt;TL;DR&gt;</p>
-        <p>I cleaned up the design files, turned the UI into a real component system, and led the design of pack rips, a feature that now generates ~$500k in monthly revenue.</p>
+        <p>I cleaned up the files, built a component system, and led pack rips, now ~$500k a month.</p>
 
         <p class="case-eyebrow case-eyebrow--plain">What I did</p>
         <ul class="case-did case-did--3">
-          <li><strong>Componentized everything</strong><span>Rebuilt the UI as a design system of reusable components.</span></li>
-          <li><strong>Brought file hygiene</strong><span>Cleared out old, mismatched content and organized Figma so anyone can find things.</span></li>
-          <li><strong>Designed pack rips</strong><span>The feature I spearheaded, now ~$500k in monthly revenue.</span></li>
+          <li><strong>Componentized everything</strong><span>A design system of reusable components.</span></li>
+          <li><strong>Brought file hygiene</strong><span>An organized Figma anyone can navigate.</span></li>
+          <li><strong>Designed pack rips</strong><span>Led it end to end. ~$500k a month.</span></li>
         </ul>
       </section>
 
@@ -69,21 +69,20 @@
       <section class="case-section" id="start" data-section="Starting point">
         <p class="case-label">Starting point</p>
         <h2 class="case-statement">Competitive in its market, but behind in design.</h2>
-        <p>When I arrived, the Figma was cluttered and unorganized, filled with old and mismatched content. Screens had drifted apart, the same element existed in several versions, and the UI was well behind modern UX patterns.</p>
-        <p>Having just come from Amazon, I knew what a well-run design practice looks like. The first job was to bring ParlayPlay up to that standard.</p>
+        <p>The Figma was a mess: duplicate elements, drifted screens, outdated patterns. Coming from Amazon, I knew what good looks like.</p>
         <figure class="case-shot case-shot--wide">
           <img src="../images/parlayplay/figma-day-one.webp" alt="The ParlayPlay Figma canvas on day one: scattered screen groups with duplicate names like Homepage and Selector, My Entries and Bet Flow repeated, loose frames and crossed-out screens." width="2000" height="1094" loading="lazy">
         </figure>
-        <p class="case-figcap">The design file on day one: duplicate sections, loose frames and old screens side by side.</p>
+        <p class="case-figcap">Day one.</p>
       </section>
 
       <!-- 02 UI upgrades and design system -->
       <section class="case-section" id="system" data-section="UI &amp; design system">
         <p class="case-label">UI upgrades and design system</p>
-        <h2 class="case-statement">Same product, brought up to modern UX, and rebuilt on a system of components.</h2>
+        <h2 class="case-statement">Modern UX, built on a system.</h2>
 
         <h3 class="case-sub">UI upgrades</h3>
-        <p>The home screen, before and after. The oversized sign-up banner gives way to promotions as compact cards, picks are grouped into rows like Promo Picks and Prebuilt Slips, and the player cards are calmer, with a clear Less or More choice on every pick. Drag the handle to compare.</p>
+        <p>Compact promos, grouped picks, and a clear Less or More on every card. The brand stayed the same, so returning users never felt lost. Drag to compare.</p>
 
         <div class="case-compare" data-compare style="--ratio: 402 / 836">
           <div class="case-compare-layer">
@@ -100,7 +99,7 @@
         <!-- TODO: add more before/after pairs here if you have them -->
 
         <h3 class="case-sub">Design system</h3>
-        <p>I rebuilt the UI as components on shared color, type and spacing tokens, each with variants for every state, in light and dark. Click one to step through its variants like in Figma.</p>
+        <p>Components on shared tokens, with variants for every state, light and dark. Click one to explore it like in Figma.</p>
 
         <!-- Component viewers. Each card is one line: data-component names a folder
              under images/ (exported from Figma with variant names, like
@@ -108,42 +107,104 @@
              after adding or changing images; case.js does the rest.
              data-shape="wide" spans the full row, for wide components. -->
         <div class="case-demos case-demos--bento">
-          <button class="case-demo" type="button" data-shape="wide" data-component="parlayplay/slip-bar" data-title="Slip bar" data-desc="Follows the user as they build an entry: pick count, boosts, and conflicting promos, all in one bar.">Slip bar</button>
-          <button class="case-demo" type="button" data-component="parlayplay/player-card" data-title="Player card" data-desc="The core of the app: one player, one line, and the pick. Covers regular, freebie, combo and live picks, in light and dark.">Player card</button>
-          <button class="case-demo" type="button" data-component="parlayplay/prebuilt-slip" data-title="Prebuilt slip" data-desc="Ready-made entries users can play in one tap, across sports and slip sizes.">Prebuilt slip</button>
+          <button class="case-demo" type="button" data-shape="wide" data-component="parlayplay/slip-bar" data-title="Slip bar" data-desc="Tracks the entry as it builds: picks, boosts and promo conflicts.">Slip bar</button>
+          <button class="case-demo" type="button" data-component="parlayplay/player-card" data-title="Player card" data-desc="One player, one line, one pick. Regular, freebie, combo and live.">Player card</button>
+          <button class="case-demo" type="button" data-component="parlayplay/prebuilt-slip" data-title="Prebuilt slip" data-desc="Ready-made entries, played in one tap.">Prebuilt slip</button>
         </div>
 
         <h3 class="case-sub">File hygiene</h3>
-        <p>Each feature now lives in its own section with a cover: what it does, where it's reached from, and a status. Flows are laid out left to right with connectors, and finished work is tagged ready for dev, so engineers know exactly what to build.</p>
-        <figure class="case-shot case-shot--wide">
-          <img src="../images/parlayplay/file-hygiene-responsible-play.png" alt="The Responsible Play section in Figma: a cover with a description and a Done status, then the self-exclusion and break-in-play flows from the account center, tagged Ready for dev." width="1798" height="1394" loading="lazy">
-        </figure>
-        <p class="case-figcap">The Responsible Play section: a cover explaining the feature, its status, and the full flow marked ready for dev.</p>
+        <div class="case-aside">
+          <p>One page per feature, tagged by status, so anyone can see what's live, next or on hold.</p>
+          <figure class="case-aside-shot">
+            <img src="../images/parlayplay/figma-pages.png" alt="The Figma pages list: Packs Nationwide, Design; Prebuilt Slip, Review; Slip Share, WIP; Referral Link, Review; App Download from Web, Parked; Social Media Missions, Parked; Loyalty Program, Parked; In-App Messaging." width="560" height="608" loading="lazy">
+          </figure>
+        </div>
       </section>
 
-      <!-- 03 Pack rips -->
-      <section class="case-section" id="packs" data-section="Pack rips">
+      <!-- 03 Pack rips: the hero of the study. A full-width dark band (case.css,
+           .case-feature) with its own story, a stats row, and a playable rip. -->
+      <section class="case-section case-feature" id="packs" data-section="Pack rips">
         <p class="case-label">Pack rips</p>
-        <h2 class="case-statement">The feature I spearheaded, now ~$500k in monthly revenue.</h2>
+        <h2 class="case-feature-title">Shipped in a month. Now ~$500k a month.</h2>
+        <p class="case-feature-lede">Users rip digital packs, from Pokémon to sports, then sell their pulls or ship them home. I designed the packs lobby and every flow around it.</p>
 
-        <figure class="case-stat">
-          <p class="case-stat-num">~$500k</p>
-          <figcaption>monthly revenue from pack rips</figcaption>
-        </figure>
+        <!-- Pack carousel: an endless, slowly drifting row of real pack art. case.js
+             duplicates the list so the loop is seamless; it holds still with
+             reduced motion. Art lives in images/parlayplay/packs/. -->
+        <div class="pack-reel" data-pack-reel>
+          <ul class="pack-reel-track" aria-label="Some of the packs on ParlayPlay">
+            <li><img src="../images/parlayplay/packs/pokemon.webp" alt="Pokémon $1000 pack" width="400" height="636" loading="lazy" decoding="async"></li>
+            <li><img src="../images/parlayplay/packs/basketball.webp" alt="Basketball premier pack" width="400" height="636" loading="lazy" decoding="async"></li>
+            <li><img src="../images/parlayplay/packs/one-piece.webp" alt="One Piece starter pack" width="400" height="636" loading="lazy" decoding="async"></li>
+            <li><img src="../images/parlayplay/packs/star-wars.webp" alt="Star Wars limited edition pack" width="400" height="636" loading="lazy" decoding="async"></li>
+            <li><img src="../images/parlayplay/packs/mma.webp" alt="MMA exclusive pack" width="400" height="636" loading="lazy" decoding="async"></li>
+            <li><img src="../images/parlayplay/packs/comic.webp" alt="Comic pro pack" width="400" height="636" loading="lazy" decoding="async"></li>
+            <li><img src="../images/parlayplay/packs/entertainment.webp" alt="Entertainment memorabilia elite pack" width="400" height="636" loading="lazy" decoding="async"></li>
+            <li><img src="../images/parlayplay/packs/sports.webp" alt="Sports $10 pack" width="400" height="636" loading="lazy" decoding="async"></li>
+            <li><img src="../images/parlayplay/packs/baseball.webp" alt="Baseball starter pack" width="400" height="636" loading="lazy" decoding="async"></li>
+            <li><img src="../images/parlayplay/packs/sports-memorabilia.webp" alt="Sports memorabilia pack" width="400" height="636" loading="lazy" decoding="async"></li>
+          </ul>
+        </div>
+
+        <!-- TODO: swap for a recording of the whole flow, from the Packs tab through the reveal -->
+        <div class="case-ph case-ph--wide case-feature-media" style="--ratio: 16 / 8">Video: the pack rip flow, from the lobby to the reveal</div>
+
+        <!-- The revenue figure lives here and in the intro, TL;DR and meta description at the top of this file. -->
+        <dl class="case-feature-stats">
+          <div><dt><span data-countup="500" data-prefix="~$" data-suffix="k">~$500k</span></dt><dd>monthly revenue</dd></div>
+          <div><dt>1 month</dt><dd>from kickoff to shipped</dd></div>
+          <div><dt>First</dt><dd>of the major pick'em apps to launch packs</dd></div>
+        </dl>
 
         <h3 class="case-sub">Approaching the space</h3>
-        <!-- TODO: how you researched pack rips: what's out there, what makes opening a pack exciting, what you borrowed and what you avoided -->
-        <p>Description coming soon.</p>
-        <div class="case-ph" style="--ratio: 16 / 9">Image: research and references</div>
+        <p>I studied Rips by Triumph and Collectibles.com. No major pick'em app, PrizePicks or Underdog included, had packs yet, so there was no playbook.</p>
+        <div class="case-ph" style="--ratio: 16 / 9">Image: competitor research</div>
 
-        <h3 class="case-sub">The design</h3>
-        <!-- TODO: walk through the flow and the key decisions -->
-        <p>Description coming soon.</p>
-        <div class="case-ph case-ph--wide" style="--ratio: 16 / 8">Video: the pack rip flow</div>
+        <h3 class="case-sub">The lobby</h3>
+        <p>Where packs are shown and bought: exciting, with price and contents easy to find.</p>
+        <div class="case-ph case-ph--wide" style="--ratio: 16 / 8">Image: the packs lobby</div>
 
-        <h3 class="case-sub">Results</h3>
-        <!-- TODO: any numbers beyond revenue: adoption, repeat opens, retention -->
-        <p>Description coming soon.</p>
+        <h3 class="case-sub">Buy, rip, then sell or ship</h3>
+        <p>Three steps, each decision obvious.</p>
+        <ol class="case-flow">
+          <li>
+            <div class="case-ph" style="--ratio: 9 / 16">Screen: buy</div>
+            <p class="case-figcap"><strong>Buy.</strong> Pick a pack.</p>
+          </li>
+          <li>
+            <div class="case-ph" style="--ratio: 9 / 16">Screen: rip</div>
+            <p class="case-figcap"><strong>Rip.</strong> Reveal the pulls.</p>
+          </li>
+          <li>
+            <div class="case-ph" style="--ratio: 9 / 16">Screen: sell or ship</div>
+            <p class="case-figcap"><strong>Sell or ship.</strong> Cash out or send it home.</p>
+          </li>
+        </ol>
+
+        <!-- Playable pack rip, built by case.js. Card fronts and pack art are
+             placeholders: put images in the .rip-card-front spans and .rip-pack. -->
+        <h3 class="case-sub">Rip one yourself</h3>
+        <div class="rip" data-rip>
+          <div class="rip-stage">
+            <div class="rip-cards" aria-live="polite">
+              <button class="rip-card" type="button" aria-label="Card 1, face down. Flip it."><span class="rip-card-back"></span><span class="rip-card-front">Card 1</span></button>
+              <button class="rip-card" type="button" aria-label="Card 2, face down. Flip it."><span class="rip-card-back"></span><span class="rip-card-front">Card 2</span></button>
+              <button class="rip-card" type="button" aria-label="Card 3, face down. Flip it."><span class="rip-card-back"></span><span class="rip-card-front">Card 3</span></button>
+              <button class="rip-card" type="button" aria-label="Card 4, face down. Flip it."><span class="rip-card-back"></span><span class="rip-card-front">Card 4</span></button>
+              <button class="rip-card rip-card--hit" type="button" aria-label="Card 5, face down. Flip it."><span class="rip-card-back"></span><span class="rip-card-front">Chase card</span></button>
+            </div>
+            <button class="rip-pack" type="button" aria-label="Rip open the pack" data-rip-pack>
+              <span class="rip-pack-top"></span>
+              <span class="rip-pack-body"><span class="rip-pack-label">Pack art</span></span>
+            </button>
+          </div>
+          <p class="rip-hint" data-rip-hint>Drag across the top of the pack to rip it open</p>
+          <button class="rip-reset" type="button" data-rip-reset hidden>Rip another</button>
+        </div>
+
+        <h3 class="case-sub">What's next: a 3D opening</h3>
+        <p>A fully 3D opening, showing where packs could go next.</p>
+        <div class="case-ph case-ph--wide" style="--ratio: 16 / 8">Video: 3D pack opening, in progress</div>
       </section>
 
       <!-- Next project -->
@@ -181,7 +242,7 @@
 
   <script src="../header.js?v=8" defer></script>
   <script src="../components.js?v=7" defer></script>
-  <script src="case.js?v=11" defer></script>
+  <script src="case.js?v=15" defer></script>
   <script src="../flock.js?v=3" defer></script>
 </body>
 </html>

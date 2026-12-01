@@ -639,3 +639,153 @@
     cardStates.forEach(sync);
   });
 })();
+
+// Playable pack rip. Drag across the pack's top strip (or click it, or press
+// Enter on it) to tear it off; the cards rise out and fan, face down. Click a
+// card to flip it. "Rip another" puts everything back.
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll("[data-rip]"), function (rip) {
+    var pack = rip.querySelector("[data-rip-pack]");
+    var hint = rip.querySelector("[data-rip-hint]");
+    var reset = rip.querySelector("[data-rip-reset]");
+    var cards = Array.prototype.slice.call(rip.querySelectorAll(".rip-card"));
+    var startX = null;
+    var dragged = false;
+
+    cards.forEach(function (card, n) {
+      card.tabIndex = -1;
+      card.addEventListener("click", function () {
+        if (!rip.classList.contains("is-ripped")) return;
+        var flipped = card.classList.toggle("is-flipped");
+        var label = card.querySelector(".rip-card-front").textContent.trim() || "Card " + (n + 1);
+        card.setAttribute("aria-label", flipped ? label + ", face up." : "Card " + (n + 1) + ", face down. Flip it.");
+        if (cards.every(function (c) { return c.classList.contains("is-flipped"); })) hint.textContent = "That's the pull. Sell it back, or ship it home.";
+      });
+    });
+
+    function open() {
+      if (rip.classList.contains("is-ripped")) return;
+      rip.classList.add("is-ripped");
+      pack.style.removeProperty("--tear");
+      hint.textContent = "Tap the cards to flip them";
+      reset.hidden = false;
+      cards.forEach(function (c) { c.tabIndex = 0; });
+      setTimeout(function () { cards[0].focus({ preventScroll: true }); }, 700);
+    }
+
+    // Dragging sideways across the pack tears the strip a little at a time;
+    // past 45% of the pack's width, it rips.
+    pack.addEventListener("pointerdown", function (e) {
+      startX = e.clientX;
+      dragged = false;
+      pack.setPointerCapture(e.pointerId);
+    });
+    pack.addEventListener("pointermove", function (e) {
+      if (startX === null) return;
+      var progress = Math.min(1, Math.abs(e.clientX - startX) / (pack.offsetWidth * 0.45));
+      if (progress > 0.05) dragged = true;
+      pack.querySelector(".rip-pack-top").style.setProperty("--tear", progress.toFixed(3));
+      if (progress >= 1) {
+        startX = null;
+        open();
+      }
+    });
+    var release = function () {
+      if (startX === null) return;
+      startX = null;
+      if (!rip.classList.contains("is-ripped")) pack.querySelector(".rip-pack-top").style.setProperty("--tear", "0");
+    };
+    pack.addEventListener("pointerup", release);
+    pack.addEventListener("pointercancel", release);
+    // A plain click (or Enter / Space) also rips it.
+    pack.addEventListener("click", function () {
+      if (!dragged) open();
+      dragged = false;
+    });
+
+    reset.addEventListener("click", function () {
+      rip.classList.remove("is-ripped");
+      cards.forEach(function (c, n) {
+        c.classList.remove("is-flipped");
+        c.tabIndex = -1;
+        c.setAttribute("aria-label", "Card " + (n + 1) + ", face down. Flip it.");
+      });
+      pack.querySelector(".rip-pack-top").style.setProperty("--tear", "0");
+      hint.textContent = "Drag across the top of the pack to rip it open";
+      reset.hidden = true;
+      pack.focus({ preventScroll: true });
+    });
+  });
+})();
+
+// Numbers that count up once when they scroll into view:
+//   <span data-countup="500" data-prefix="~$" data-suffix="k">~$500k</span>
+(function () {
+  var els = document.querySelectorAll("[data-countup]");
+  if (!els.length || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      io.unobserve(entry.target);
+      var el = entry.target;
+      var end = parseFloat(el.getAttribute("data-countup"));
+      var pre = el.getAttribute("data-prefix") || "";
+      var suf = el.getAttribute("data-suffix") || "";
+      var t0 = performance.now();
+      var DURATION = 1400;
+      (function tick(now) {
+        var t = Math.min(1, (now - t0) / DURATION);
+        var eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = pre + Math.round(end * eased) + suf;
+        if (t < 1) requestAnimationFrame(tick);
+      })(t0);
+    });
+  }, { threshold: 0.6 });
+
+  Array.prototype.forEach.call(els, function (el) { io.observe(el); });
+})();
+
+// While a dark feature band sits behind the middle of the screen, switch the
+// section dial to light colours so it stays readable.
+(function () {
+  var bands = document.querySelectorAll(".case-feature");
+  if (!bands.length || !("IntersectionObserver" in window)) return;
+  var over = new Set();
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) over.add(e.target);
+      else over.delete(e.target);
+    });
+    document.body.classList.toggle("rail-on-dark", over.size > 0);
+  }, { rootMargin: "-50% 0px -50% 0px" });
+  Array.prototype.forEach.call(bands, function (b) { io.observe(b); });
+})();
+
+// Pack carousel: copy the list once so the CSS drift can loop seamlessly. The
+// copy is hidden from screen readers, and pauses offscreen to save battery.
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pack-reel]"), function (reel) {
+    var track = reel.querySelector(".pack-reel-track");
+    if (!track) return;
+    var setScrollbar = function () {
+      document.documentElement.style.setProperty("--scrollbar", window.innerWidth - document.documentElement.clientWidth + "px");
+    };
+    setScrollbar();
+    window.addEventListener("resize", setScrollbar);
+    if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      Array.prototype.slice.call(track.children).forEach(function (li) {
+        var copy = li.cloneNode(true);
+        copy.setAttribute("aria-hidden", "true");
+        copy.querySelector("img").alt = "";
+        track.appendChild(copy);
+      });
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        track.style.animationPlayState = entries[0].isIntersecting ? "" : "paused";
+      }).observe(reel);
+    }
+  });
+})();
