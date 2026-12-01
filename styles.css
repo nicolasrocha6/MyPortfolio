@@ -10,6 +10,8 @@
   --card: #fdfdfb;
   --cell: #eceeeb;
   --cell-on: #216e39;
+  /* The one accent: the same green as the GitHub grid's filled squares */
+  --accent: #216e39;
   --button-bg: #313831;
   --button-text: #ffffff;
   --icon-filter: none;
@@ -44,6 +46,7 @@
   --card: #171a17;
   --cell: #262b26;
   --cell-on: #39d353;
+  --accent: #3fb950;
   --button-bg: #eceeeb;
   --button-text: #121512;
   --icon-filter: invert(1);
@@ -359,6 +362,7 @@ a {
 }
 
 .hero-links a:hover {
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -693,7 +697,7 @@ body {
 .flow-caption-num {
   font-size: 11px;
   font-variant-numeric: tabular-nums;
-  color: #d9622b;
+  color: var(--accent);
 }
 
 .flow-caption-title {
@@ -730,7 +734,6 @@ body {
 .flow {
   --card-w: clamp(180px, 23vw, 340px);
   --card-ratio: 1.4; /* height ÷ width: portrait cards, for phone videos */
-  --accent: #d9622b;
   position: relative;
   left: 50%;
   width: var(--band-w);
@@ -1091,6 +1094,7 @@ body {
 }
 
 .footer-links a:hover {
+  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -1107,7 +1111,8 @@ body {
 
 .peek:hover,
 .peek:focus-visible {
-  text-decoration-color: currentColor;
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 .peek-card {
@@ -1160,4 +1165,14 @@ body {
   .peek-card {
     display: none;
   }
+}
+
+/* "@ParlayPlay" under the name picks up the accent */
+.hero-subtitle-at {
+  color: var(--accent);
+}
+
+/* Keyboard focus everywhere uses the accent */
+:focus-visible {
+  outline-color: var(--accent);
 }
