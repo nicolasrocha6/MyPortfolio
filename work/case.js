@@ -137,3 +137,132 @@
   updateActive();
   requestAnimationFrame(frame);
 })();
+
+// Before/after compare sliders: the range input sets where the top layer is cut.
+(function () {
+  var sliders = document.querySelectorAll("[data-compare]");
+  Array.prototype.forEach.call(sliders, function (box) {
+    var input = box.querySelector("input[type=range]");
+    if (!input) return;
+    var set = function () { box.style.setProperty("--pos", input.value + "%"); };
+    input.addEventListener("input", set);
+    set();
+  });
+})();
+
+// Component detail view. Each .case-demo card names a <template> holding the
+// component's demo video ([data-demo-video]) and its variants ([data-variant]).
+// Clicking the card opens one shared dialog: the video on the left, and a variant
+// viewer on the right you can click through with the chips, the arrows, or the
+// left/right keys.
+(function () {
+  var cards = document.querySelectorAll("[data-demo]");
+  if (!cards.length) return;
+
+  var dialog = document.createElement("dialog");
+  dialog.className = "demo-dialog";
+  dialog.setAttribute("aria-labelledby", "demo-title");
+  dialog.innerHTML =
+    '<div class="demo-head">' +
+      '<div><h2 id="demo-title"></h2><p data-desc></p></div>' +
+      '<button class="demo-close" type="button" aria-label="Close">×</button>' +
+    "</div>" +
+    '<div class="demo-body">' +
+      '<div><p class="demo-col-label">In use</p><div class="demo-video" data-video></div></div>' +
+      "<div>" +
+        '<p class="demo-col-label">Variants</p>' +
+        '<div class="demo-stage" data-stage aria-live="polite"></div>' +
+        '<div class="demo-nav">' +
+          '<button type="button" data-prev aria-label="Previous variant">&larr;</button>' +
+          "<span data-count></span>" +
+          '<button type="button" data-next aria-label="Next variant">&rarr;</button>' +
+        "</div>" +
+        '<div class="demo-variants" role="tablist" aria-label="Variants" data-chips></div>' +
+      "</div>" +
+    "</div>";
+  document.body.appendChild(dialog);
+
+  var title = dialog.querySelector("#demo-title");
+  var desc = dialog.querySelector("[data-desc]");
+  var videoSlot = dialog.querySelector("[data-video]");
+  var stage = dialog.querySelector("[data-stage]");
+  var chipsBox = dialog.querySelector("[data-chips]");
+  var count = dialog.querySelector("[data-count]");
+
+  var variants = [];
+  var chips = [];
+  var index = 0;
+
+  function select(i, direction) {
+    if (!variants.length) return;
+    index = (i + variants.length) % variants.length;
+    var el = variants[index].cloneNode(true);
+    el.style.setProperty("--from", (direction || 0) * 12 + "px");
+    stage.replaceChildren(el);
+    if (el.tagName === "VIDEO") {
+      el.muted = true;
+      el.loop = true;
+      el.playsInline = true;
+      el.play().catch(function () {});
+    }
+    chips.forEach(function (chip, n) {
+      chip.setAttribute("aria-selected", n === index ? "true" : "false");
+      chip.tabIndex = n === index ? 0 : -1;
+    });
+    count.textContent = index + 1 + " / " + variants.length;
+  }
+
+  function open(card) {
+    var tpl = document.getElementById(card.getAttribute("data-demo"));
+    if (!tpl) return;
+    var content = tpl.content;
+    title.textContent = tpl.getAttribute("data-title") || "";
+    desc.textContent = tpl.getAttribute("data-desc") || "";
+
+    var video = content.querySelector("[data-demo-video]");
+    videoSlot.replaceChildren(video ? video.cloneNode(true) : "");
+    var v = videoSlot.querySelector("video");
+    if (v) {
+      v.muted = true;
+      v.loop = true;
+      v.playsInline = true;
+      v.play().catch(function () {});
+    }
+
+    variants = Array.prototype.slice.call(content.querySelectorAll("[data-variant]"));
+    chips = variants.map(function (variant, n) {
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "demo-chip";
+      chip.setAttribute("role", "tab");
+      chip.textContent = variant.getAttribute("data-variant");
+      chip.addEventListener("click", function () { select(n, n > index ? 1 : -1); });
+      return chip;
+    });
+    chipsBox.replaceChildren.apply(chipsBox, chips);
+    select(0, 0);
+    dialog.showModal();
+  }
+
+  Array.prototype.forEach.call(cards, function (card) {
+    card.addEventListener("click", function () { open(card); });
+  });
+
+  dialog.querySelector(".demo-close").addEventListener("click", function () { dialog.close(); });
+  dialog.querySelector("[data-prev]").addEventListener("click", function () { select(index - 1, -1); });
+  dialog.querySelector("[data-next]").addEventListener("click", function () { select(index + 1, 1); });
+
+  dialog.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { select(index + 1, 1); e.preventDefault(); }
+    if (e.key === "ArrowLeft") { select(index - 1, -1); e.preventDefault(); }
+  });
+
+  // Click on the dimmed backdrop (outside the panel) closes it.
+  dialog.addEventListener("click", function (e) {
+    if (e.target === dialog) dialog.close();
+  });
+
+  dialog.addEventListener("close", function () {
+    dialog.querySelectorAll("video").forEach(function (v) { v.pause(); });
+  });
+})();

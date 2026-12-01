@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ParlayPlay | Nicolas Rocha</title>
+  <meta name="description" content="ParlayPlay case study: rebuilding the design system, adding dark mode, and designing pack rips, a feature that generates ~$500k in monthly revenue.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Inter:wght@400;500&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=47">
+  <link rel="stylesheet" href="case.css?v=8">
+</head>
+<body class="case-page">
+
+  <nav class="rail" aria-label="Sections" data-rail></nav>
+
+  <div class="page">
+
+    <header class="site-header">
+      <a class="logo" href="../index.html" aria-label="Nicolas Rocha, home">
+        <img src="../images/cbi_chicken.png" alt="" width="29" height="29">
+      </a>
+
+      <div class="header-right">
+        <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" data-theme-toggle>
+          <img src="../images/icons/moon.svg" alt="" width="15" height="15">
+        </button>
+        <a class="case-close" href="../index.html#work" aria-label="Close case study, back to work">×</a>
+      </div>
+    </header>
+
+    <main class="study">
+
+      <!-- Hero -->
+      <figure class="case-hero">
+        <video src="../videos/parlayplay.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      </figure>
+
+      <!-- Title block -->
+      <section class="case-intro">
+        <p class="case-kicker">ParlayPlay, current role</p>
+        <h1 class="case-headline">Bringing a competitive product's design up to industry standard, then designing the feature that earns ~$500k a month.</h1>
+        <p class="case-lede">I joined ParlayPlay at a company that was competitive in its market but lacking in design. The Figma was cluttered, unorganized, full of old and mismatched content, and well behind modern UX. My job was to bring the UI up to the industry standard I learned at Amazon.</p>
+
+        <!-- TODO: confirm role title, platforms and start date -->
+        <dl class="case-facts">
+          <div><dt>Role</dt><dd>Design lead</dd></div>
+          <div><dt>Industry</dt><dd>Sports gaming</dd></div>
+          <div><dt>Platforms</dt><dd>iOS, Android</dd></div>
+          <div><dt>Timeline</dt><dd>2025 to present</dd></div>
+        </dl>
+      </section>
+
+      <!-- TL;DR -->
+      <section class="case-tldr">
+        <p class="case-eyebrow">&lt;TL;DR&gt;</p>
+        <p>I cleaned up the design files, turned the UI into a real component system, added dark mode, and led the design of pack rips, a feature that now generates ~$500k in monthly revenue.</p>
+
+        <p class="case-eyebrow case-eyebrow--plain">What I did</p>
+        <ul class="case-did">
+          <li><strong>Componentized everything</strong><span>Rebuilt the UI as a design system of reusable components.</span></li>
+          <li><strong>Brought file hygiene</strong><span>Cleared out old, mismatched content and organized Figma so anyone can find things.</span></li>
+          <li><strong>Added dark mode</strong><span>Light and dark themes built on the same tokens.</span></li>
+          <li><strong>Designed pack rips</strong><span>The feature I spearheaded, now ~$500k in monthly revenue.</span></li>
+        </ul>
+      </section>
+
+      <!-- 01 Starting point -->
+      <section class="case-section" id="start" data-section="Starting point">
+        <p class="case-label">Starting point</p>
+        <h2 class="case-statement">Competitive in its market, but behind in design.</h2>
+        <p>When I arrived, the Figma was cluttered and unorganized, filled with old and mismatched content. Screens had drifted apart, the same element existed in several versions, and the UI was well behind modern UX patterns.</p>
+        <p>Having just come from Amazon, I knew what a well-run design practice looks like. The first job was to bring ParlayPlay up to that standard.</p>
+        <div class="case-ph case-ph--wide" style="--ratio: 16 / 8">Image: the Figma file as I found it</div>
+        <p class="case-figcap">The design file on day one.</p>
+      </section>
+
+      <!-- 02 Design system -->
+      <section class="case-section" id="system" data-section="Design system">
+        <p class="case-label">Design system</p>
+        <h2 class="case-statement">Turning one-off screens into a system of components.</h2>
+        <p>I componentized the UI, from buttons and inputs up to full cards, and built them on shared color, type and spacing tokens, so a change in one place carries everywhere.</p>
+
+        <div class="case-pair">
+          <div>
+            <h3 class="case-sub">Components</h3>
+            <p>Every repeated element became one component with variants, replacing the scattered copies.</p>
+            <div class="case-ph" style="--ratio: 4 / 3">Image: component library</div>
+          </div>
+          <div>
+            <h3 class="case-sub">File hygiene</h3>
+            <p>Old content archived, pages named and ordered, and a clear home for work in progress versus what's shipped.</p>
+            <div class="case-ph" style="--ratio: 4 / 3">Image: organized Figma pages</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 UI upgrades -->
+      <section class="case-section" id="ui" data-section="UI upgrades">
+        <p class="case-label">UI upgrades</p>
+        <h2 class="case-statement">Same product, brought up to modern UX.</h2>
+        <p>Drag the handle to compare a screen before and after the rebuild.</p>
+
+        <div class="case-compare" data-compare style="--ratio: 9 / 16">
+          <div class="case-compare-layer">
+            <div class="case-ph">Image: before</div>
+          </div>
+          <div class="case-compare-layer case-compare-top">
+            <div class="case-ph">Image: after</div>
+          </div>
+          <span class="case-compare-tag">Before</span>
+          <span class="case-compare-tag case-compare-tag--right">After</span>
+          <span class="case-compare-handle" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+        </div>
+        <!-- TODO: add more before/after pairs here if you have them -->
+      </section>
+
+      <!-- 04 Dark mode -->
+      <section class="case-section" id="dark" data-section="Dark mode">
+        <p class="case-label">Dark mode</p>
+        <h2 class="case-statement">Adding dark mode, built on the same tokens.</h2>
+        <p>Because every component reads from shared color tokens, dark mode is a second set of values rather than a second set of screens.</p>
+
+        <div class="case-compare case-compare--dark" data-compare style="--ratio: 9 / 16">
+          <div class="case-compare-layer">
+            <div class="case-ph">Image: light mode</div>
+          </div>
+          <div class="case-compare-layer case-compare-top">
+            <div class="case-ph">Image: dark mode</div>
+          </div>
+          <span class="case-compare-tag">Light</span>
+          <span class="case-compare-tag case-compare-tag--right">Dark</span>
+          <span class="case-compare-handle" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare light and dark mode">
+        </div>
+      </section>
+
+      <!-- 05 Components -->
+      <section class="case-section" id="components" data-section="Components">
+        <p class="case-label">Versatile components</p>
+        <h2 class="case-statement">A few components, doing a lot of jobs.</h2>
+        <p>Each one flexes through its variants to cover situations that used to need separate designs.</p>
+
+        <!-- Each card opens a detail view (built by case.js from the <template> that
+             follows it): a demo video plus a variant viewer you can click through.
+             To fill one in:
+               - card: swap the .case-ph for an <img> or looping <video>
+               - template: data-title / data-desc, the [data-demo-video] slot, and one
+                 [data-variant="Name"] element per variant (an <img>, or a .case-ph for now) -->
+        <div class="case-demos">
+          <button class="case-demo" type="button" data-demo="demo-1">
+            <span class="case-ph" style="--ratio: 4 / 5">Image: component 1</span>
+            <span class="case-demo-meta">
+              <span class="case-demo-name">Component 1</span>
+              <span class="case-demo-hint">4 variants &rarr;</span>
+            </span>
+          </button>
+          <template id="demo-1" data-title="Component 1" data-desc="What this component does and the situations its variants cover.">
+            <div class="case-ph" data-demo-video>Video: component 1 in use</div>
+            <div class="case-ph" data-variant="Default">Variant: Default</div>
+            <div class="case-ph" data-variant="Selected">Variant: Selected</div>
+            <div class="case-ph" data-variant="Disabled">Variant: Disabled</div>
+            <div class="case-ph" data-variant="Dark mode">Variant: Dark mode</div>
+          </template>
+
+          <button class="case-demo" type="button" data-demo="demo-2">
+            <span class="case-ph" style="--ratio: 4 / 5">Image: component 2</span>
+            <span class="case-demo-meta">
+              <span class="case-demo-name">Component 2</span>
+              <span class="case-demo-hint">3 variants &rarr;</span>
+            </span>
+          </button>
+          <template id="demo-2" data-title="Component 2" data-desc="What this component does and the situations its variants cover.">
+            <div class="case-ph" data-demo-video>Video: component 2 in use</div>
+            <div class="case-ph" data-variant="Default">Variant: Default</div>
+            <div class="case-ph" data-variant="Expanded">Variant: Expanded</div>
+            <div class="case-ph" data-variant="Compact">Variant: Compact</div>
+          </template>
+
+          <button class="case-demo" type="button" data-demo="demo-3">
+            <span class="case-ph" style="--ratio: 4 / 5">Image: component 3</span>
+            <span class="case-demo-meta">
+              <span class="case-demo-name">Component 3</span>
+              <span class="case-demo-hint">3 variants &rarr;</span>
+            </span>
+          </button>
+          <template id="demo-3" data-title="Component 3" data-desc="What this component does and the situations its variants cover.">
+            <div class="case-ph" data-demo-video>Video: component 3 in use</div>
+            <div class="case-ph" data-variant="Default">Variant: Default</div>
+            <div class="case-ph" data-variant="Loading">Variant: Loading</div>
+            <div class="case-ph" data-variant="Empty">Variant: Empty</div>
+          </template>
+        </div>
+      </section>
+
+      <!-- 06 Pack rips -->
+      <section class="case-section" id="packs" data-section="Pack rips">
+        <p class="case-label">Pack rips</p>
+        <h2 class="case-statement">The feature I spearheaded, now ~$500k in monthly revenue.</h2>
+
+        <figure class="case-stat">
+          <p class="case-stat-num">~$500k</p>
+          <figcaption>monthly revenue from pack rips</figcaption>
+        </figure>
+
+        <h3 class="case-sub">Approaching the space</h3>
+        <!-- TODO: how you researched pack rips: what's out there, what makes opening a pack exciting, what you borrowed and what you avoided -->
+        <p>Description coming soon.</p>
+        <div class="case-ph" style="--ratio: 16 / 9">Image: research and references</div>
+
+        <h3 class="case-sub">The design</h3>
+        <!-- TODO: walk through the flow and the key decisions -->
+        <p>Description coming soon.</p>
+        <div class="case-ph case-ph--wide" style="--ratio: 16 / 8">Video: the pack rip flow</div>
+
+        <h3 class="case-sub">Results</h3>
+        <!-- TODO: any numbers beyond revenue: adoption, repeat opens, retention -->
+        <p>Description coming soon.</p>
+      </section>
+
+      <!-- Next project -->
+      <section class="case-next" aria-label="Next case study">
+        <p class="case-label"><span>Next</span></p>
+        <a class="case-next-card" href="amazon.html" style="background: #000">
+          <video src="../videos/amazon.mp4?v=2" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <span class="case-next-text">
+            <span class="case-next-title">Amazon</span>
+            <span class="case-next-desc">Security issue search and an escalation dashboard for leaders</span>
+          </span>
+        </a>
+      </section>
+
+    </main>
+
+    <section class="flock" aria-label="Chickens from the guest book">
+      <p class="flock-label"><a href="../index.html#guestbook">Draw yours &rarr;</a></p>
+      <div class="flock-strip" data-flock-strip></div>
+    </section>
+
+    <footer class="site-footer">
+      <p>© Nicolas Rocha</p>
+      <nav class="footer-links" aria-label="Contact and profiles">
+        <a href="mailto:nicolasrocha6@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/nicolas-rocha-9a773721a" target="_blank" rel="noopener">LinkedIn</a>
+        <!-- TODO: Replace # with your X profile URL. -->
+        <a href="#">X</a>
+        <a href="https://github.com/nicolasrocha6" target="_blank" rel="noopener">GitHub</a>
+        <!-- TODO: Replace # with a link to your resume PDF. -->
+        <a href="#">Resume</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script src="../header.js?v=8" defer></script>
+  <script src="case.js?v=5" defer></script>
+  <script src="../flock.js?v=3" defer></script>
+</body>
+</html>
