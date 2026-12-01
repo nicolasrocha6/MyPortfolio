@@ -966,189 +966,542 @@
   color: var(--accent);
 }
 
-/* Component detail view */
-.demo-dialog {
-  width: min(960px, 100vw - 32px);
-  max-height: calc(100vh - 32px);
-  padding: 0;
-  border: 0;
-  border-radius: 18px;
-  background: var(--bg);
-  color: var(--text);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
-  overflow: auto;
+/* A smaller image sitting on a panel, for single components */
+.case-shot--panel {
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  border-radius: 14px;
+  background: var(--panel);
 }
 
-.demo-dialog::backdrop {
-  background: rgba(20, 22, 20, 0.45);
+.case-shot--panel img {
+  max-width: 420px;
+  border: 0;
+}
+
+/* Component detail view: a small reconstruction of a Figma window (UI3, light).
+   It keeps Figma's own look in both site themes, on purpose. */
+.fig {
+  --fig-accent: #9747ff; /* Figma's component purple */
+  --fig-blue: #0d99ff;
+  --fig-border: #e6e6e6;
+  --fig-text: #1e1e1e;
+  --fig-muted: #8c8c8c;
+  --fig-max-h: 46vh;
+  width: min(1000px, 100vw - 32px);
+  height: min(640px, 100vh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--fig-text);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 12px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.fig[open] {
+  display: flex;
+  flex-direction: column;
+  animation: fig-in 0.32s cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+
+.fig::backdrop {
+  background: rgba(20, 22, 20, 0.5);
   backdrop-filter: blur(4px);
 }
 
-.demo-dialog[open] {
-  animation: demo-in 0.32s cubic-bezier(0.2, 0.7, 0.25, 1);
-}
-
-@keyframes demo-in {
+@keyframes fig-in {
   from {
     opacity: 0;
     transform: translateY(14px) scale(0.98);
   }
 }
 
-.demo-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 22px 24px 0;
-}
-
-.demo-head h2 {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-}
-
-.demo-head p {
-  margin: 4px 0 0;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--subtle);
-}
-
-.demo-body {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 20px;
-  padding: 20px 24px 24px;
-}
-
-.demo-col-label {
-  margin: 0 0 8px;
-  font-family: var(--mono, monospace);
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-/* Media fills its column but never gets taller than the screen allows */
-.demo-video > *,
-.demo-stage > * {
-  width: 100%;
-  height: min(56vh, 520px);
-  margin: 0;
-  border-radius: 12px;
-  aspect-ratio: auto;
-}
-
-.demo-video video,
-.demo-video img,
-.demo-stage img,
-.demo-stage video {
-  display: block;
-  object-fit: contain;
-  background: var(--panel);
-}
-
-@media (max-width: 700px) {
-  .demo-video > *,
-  .demo-stage > * {
-    height: min(46vh, 420px);
-  }
-}
-
-.demo-stage {
-  position: relative;
-}
-
-.demo-stage > * {
-  animation: demo-swap 0.28s ease;
-}
-
-@keyframes demo-swap {
-  from {
-    opacity: 0;
-    transform: translateX(var(--from, 10px));
-  }
-}
-
-.demo-variants {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 12px;
-}
-
-.demo-chip {
-  padding: 5px 11px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: none;
-  color: var(--subtle);
-  font: inherit;
-  font-size: 12.5px;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.demo-chip:hover {
-  border-color: var(--muted);
-  color: var(--text);
-}
-
-.demo-chip[aria-selected="true"] {
-  border-color: var(--text);
-  background: var(--text);
-  color: var(--bg);
-}
-
-.demo-nav {
+.fig-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 10px;
-  font-family: var(--mono, monospace);
-  font-size: 11px;
-  color: var(--muted);
+  height: 44px;
+  padding: 0 8px 0 16px;
+  border-bottom: 1px solid var(--fig-border);
+  flex: none;
 }
 
-.demo-nav button,
-.demo-close {
+.fig-crumbs {
+  color: var(--fig-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fig-crumbs span {
+  margin: 0 4px;
+  opacity: 0.6;
+}
+
+.fig-crumbs strong {
+  color: var(--fig-text);
+  font-weight: 500;
+}
+
+.fig-close {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border: 0;
-  border-radius: 50%;
-  background: var(--panel);
-  color: var(--text);
-  font: inherit;
-  font-size: 16px;
-  line-height: 1;
+  border-radius: 6px;
+  background: none;
+  color: var(--fig-text);
+  font-size: 18px;
   cursor: pointer;
 }
 
-.demo-close {
+.fig-close:hover {
+  background: #f0f0f0;
+}
+
+.fig-main {
+  display: grid;
+  grid-template-columns: 1fr 264px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Canvas */
+.fig-canvas {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 48px 32px;
+  background: #f5f5f5;
+  overflow: hidden;
+}
+
+.fig-instance {
+  position: relative;
+  max-width: 100%;
+}
+
+.fig-instance[hidden],
+.fig-video[hidden] {
+  display: none;
+}
+
+.fig-tag {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--fig-accent);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.fig-tag svg,
+.fig-instance-name svg {
+  width: 12px;
+  height: 12px;
   flex: none;
-  font-size: 18px;
 }
 
-.demo-nav button:hover,
-.demo-close:hover {
-  opacity: 0.7;
+/* The selection box, with Figma's square corner handles */
+.fig-select {
+  position: relative;
+  outline: 1px solid var(--fig-accent);
+  background:
+    linear-gradient(var(--fig-accent), var(--fig-accent)) 0 0 / 0 0 no-repeat;
 }
 
-@media (max-width: 700px) {
-  .demo-body {
+.fig-select::before,
+.fig-select::after,
+.fig-instance::before,
+.fig-instance::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--fig-accent);
+  background: #fff;
+  pointer-events: none;
+}
+
+.fig-select::before { top: -4px; left: -4px; }
+.fig-select::after { top: -4px; right: -4px; }
+.fig-instance::before { bottom: -4px; left: -4px; }
+.fig-instance::after { bottom: -4px; right: -4px; }
+
+
+.fig-select .case-ph {
+  width: 340px;
+  max-width: 100%;
+  margin: 0;
+  border-radius: 0;
+  aspect-ratio: 34 / 27;
+}
+
+
+.fig-size {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--fig-accent);
+  color: #fff;
+  font-size: 10.5px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.fig-size:empty {
+  display: none;
+}
+
+.fig-video {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.fig-video > * {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(480px, calc(100vh - 220px));
+  margin: 0;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.fig-video .case-ph {
+  display: grid;
+  aspect-ratio: 9 / 16;
+  max-height: 50vh;
+}
+
+/* Right panel */
+.fig-panel {
+  border-left: 1px solid var(--fig-border);
+  overflow-y: auto;
+}
+
+.fig-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 8px;
+  border-bottom: 1px solid var(--fig-border);
+}
+
+.fig-tabs button {
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--fig-muted);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.fig-tabs button[aria-selected="true"] {
+  background: #f0f0f0;
+  color: var(--fig-text);
+}
+
+.fig-section {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--fig-border);
+}
+
+.fig-section:empty {
+  display: none;
+}
+
+.fig-section p {
+  margin: 0;
+}
+
+.fig-instance-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fig-accent);
+  font-weight: 600;
+}
+
+.fig-desc {
+  margin-top: 6px !important;
+  color: var(--fig-muted);
+  line-height: 1.45;
+}
+
+.fig-head {
+  margin-bottom: 8px !important;
+  font-weight: 600;
+}
+
+.fig-head span {
+  margin-left: 4px;
+  color: var(--fig-muted);
+  font-weight: 400;
+}
+
+/* Property rows: name on the left, dropdown on the right */
+.fig-prop {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  align-items: center;
+  gap: 8px;
+  color: var(--fig-muted);
+}
+
+.fig-prop + .fig-prop {
+  margin-top: 8px;
+}
+
+.fig-dropdown {
+  position: relative;
+  display: block;
+}
+
+.fig-dropdown select {
+  width: 100%;
+  height: 28px;
+  padding: 0 26px 0 8px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: #f5f5f5;
+  color: var(--fig-text);
+  font: inherit;
+  appearance: none;
+  cursor: pointer;
+}
+
+.fig-dropdown select:hover {
+  border-color: var(--fig-border);
+}
+
+.fig-dropdown select:focus-visible {
+  outline: none;
+  border-color: var(--fig-blue);
+  box-shadow: 0 0 0 1px var(--fig-blue);
+}
+
+.fig-dropdown svg {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  width: 14px;
+  height: 14px;
+  color: var(--fig-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* Every variant by its Figma name */
+.fig-variants {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fig-variants button {
+  display: block;
+  width: 100%;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--fig-text);
+  font: inherit;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fig-variants button:hover {
+  background: #f5f5f5;
+}
+
+.fig-variants button[aria-current="true"] {
+  background: #f1e9ff;
+  color: #6a1fd1;
+}
+
+.fig-flow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fig-play {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--fig-blue);
+  color: #fff;
+  font-size: 9px;
+}
+
+@media (max-width: 720px) {
+  .fig {
+    height: min(760px, 100vh - 32px);
+  }
+
+  .fig-main {
     grid-template-columns: 1fr;
+    grid-template-rows: minmax(240px, 1fr) auto;
+  }
+
+  .fig-panel {
+    max-height: 46vh;
+    border-left: 0;
+    border-top: 1px solid var(--fig-border);
+  }
+
+  .fig {
+    --fig-max-h: 26vh;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .demo-dialog[open],
-  .demo-stage > * {
+  .fig[open] {
     animation: none;
   }
+}
+
+/* A real component on the card, centred on a soft panel */
+.case-demo-thumb {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: 8%;
+  border-radius: 12px;
+  background: var(--panel);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.25, 1), box-shadow 0.35s ease;
+}
+
+.case-demo:hover .case-demo-thumb,
+.case-demo:focus-visible .case-demo-thumb {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+}
+
+.case-demo:focus-visible .case-demo-thumb {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Component viewer stages: layers stack in one cell so a crossfade never
+   changes the size. The stage's aspect ratio and width are set from the
+   manifest in case.js. */
+.cv-stage {
+  display: grid;
+  max-width: 100%;
+}
+
+.cv-layer {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transition: opacity 0.32s ease;
+}
+
+.cv-layer.is-entering {
+  opacity: 0;
+}
+
+.cv-layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.case-demo-thumb .cv-stage {
+  max-height: 100%;
+}
+
+.case-demo-thumb .cv-layer img {
+  border-radius: 6px;
+}
+
+.case-demos--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+[data-tab][hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-layer {
+    transition: none;
+  }
+}
+
+/* Bento of component viewers: wide components take the whole row, the rest
+   pair up. Each thumbnail panel is shaped for what it holds. */
+.case-demos--bento {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.case-demos--bento .case-demo-thumb {
+  aspect-ratio: 1 / 1;
+}
+
+.case-demos--bento [data-shape="wide"] {
+  grid-column: 1 / -1;
+}
+
+.case-demos--bento [data-shape="wide"] .case-demo-thumb {
+  aspect-ratio: 3 / 1;
+  padding: 6%;
+}
+
+@media (max-width: 480px) {
+  .case-demos--bento {
+    grid-template-columns: 1fr;
+  }
+
+  .case-demos--bento [data-shape="wide"] .case-demo-thumb {
+    aspect-ratio: 2 / 1;
+  }
+}
+
+/* A component's recording, playing as its card thumbnail */
+.cv-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.case-demos--bento .case-demo-thumb.has-video {
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+.case-demo-thumb.has-video .cv-video {
+  border-radius: 0;
+  object-fit: cover;
 }

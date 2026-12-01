@@ -150,119 +150,492 @@
   });
 })();
 
-// Component detail view. Each .case-demo card names a <template> holding the
-// component's demo video ([data-demo-video]) and its variants ([data-variant]).
-// Clicking the card opens one shared dialog: the video on the left, and a variant
-// viewer on the right you can click through with the chips, the arrows, or the
-// left/right keys.
+
+// Component viewers, driven by components.js (built by tools/build-components.mjs).
+//
+// On the page, each card is one line:
+//   <button class="case-demo" type="button" data-component="parlayplay/player-card"
+//           data-title="Player card" data-desc="What it does."></button>
+// The card shows the component and quietly steps through its variants in the
+// site's current theme. It pauses while hovered or focused, while offscreen, and
+// never moves with reduced motion turned on.
+//
+// Clicking a card opens a small Figma window: the instance on a canvas, and a
+// Design panel with one dropdown per property (Theme first), plus every variant
+// by its Figma name. Picking a combination that doesn't exist lands on the
+// closest one, keeping the theme. The window also steps through variants until
+// you touch anything. A Prototype tab shows the folder's video, if it has one.
 (function () {
-  var cards = document.querySelectorAll("[data-demo]");
-  if (!cards.length) return;
+  var cards = Array.prototype.slice.call(document.querySelectorAll("[data-component]"));
+  var data = window.COMPONENTS;
+  if (!cards.length || !data) return;
+
+  var CYCLE_MS = 2500;
+  var FADE_MS = 320;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Manifest paths are relative to the site root, where components.js lives.
+  var manifestScript = document.querySelector('script[src*="components.js"]');
+  var base = manifestScript ? new URL(".", manifestScript.src) : new URL("../", location.href);
+  var resolve = function (path) { return new URL(path, base).href; };
+
+  var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 200); };
+
+  function siteTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "Dark" : "Light";
+  }
+
+  function values(comp, prop) {
+    var seen = [];
+    comp.variants.forEach(function (v) {
+      var val = v.properties[prop];
+      if (val !== undefined && seen.indexOf(val) < 0) seen.push(val);
+    });
+    return seen;
+  }
+
+  // The variants to cycle through: the ones in the given theme, or all of them
+  // if the component has no Theme property.
+  function themed(comp, theme) {
+    if (comp.props.indexOf("Theme") < 0) return comp.variants.slice();
+    var list = comp.variants.filter(function (v) { return v.properties.Theme === theme; });
+    return list.length ? list : comp.variants.slice();
+  }
+
+  function startTheme(comp) {
+    var themes = values(comp, "Theme");
+    var want = siteTheme();
+    return themes.indexOf(want) >= 0 ? want : themes.indexOf("Light") >= 0 ? "Light" : themes[0];
+  }
+
+  // "Player card, light theme, Regular, More"
+  function altText(title, v) {
+    var parts = [title];
+    Object.keys(v.properties).forEach(function (p) {
+      var val = v.properties[p];
+      parts.push(p === "Theme" ? val.toLowerCase() + " theme" : val.replace(/\s*·\s*/g, ", "));
+    });
+    return parts.join(", ");
+  }
+
+  function picture(comp, v, title, eager) {
+    var pic = document.createElement("picture");
+    if (v.webp) {
+      var source = document.createElement("source");
+      source.type = "image/webp";
+      source.srcset = resolve(v.webp);
+      pic.appendChild(source);
+    }
+    var img = document.createElement("img");
+    img.src = resolve(v.src);
+    img.width = comp.width;
+    img.height = comp.height;
+    img.alt = altText(title, v);
+    img.decoding = "async";
+    img.loading = eager ? "eager" : "lazy";
+    pic.appendChild(img);
+    return pic;
+  }
+
+  var preloaded = {};
+  function preload(comp) {
+    comp.variants.forEach(function (v) {
+      var src = resolve(v.webp || v.src);
+      if (preloaded[src]) return;
+      var img = new Image();
+      img.decoding = "async";
+      img.src = src;
+      preloaded[src] = img;
+    });
+  }
+
+  // Swap what a stage shows with a short crossfade. Layers stack in one grid cell,
+  // so the stage keeps its size while two images overlap.
+  function swap(stage, node, animate) {
+    node.classList.add("cv-layer");
+    var old = Array.prototype.slice.call(stage.children);
+    if (!animate || reduceMotion || !old.length) {
+      stage.replaceChildren(node);
+      return;
+    }
+    node.classList.add("is-entering");
+    stage.appendChild(node);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { node.classList.remove("is-entering"); });
+    });
+    setTimeout(function () {
+      old.forEach(function (el) { if (el.parentNode === stage) el.remove(); });
+    }, FADE_MS + 40);
+  }
+
+  // Keep the theme fixed and the property you changed, then match as many of the
+  // others as possible. Returns the variant's index, or -1.
+  function closest(comp, current, prop, value) {
+    var best = -1;
+    var bestScore = -1;
+    comp.variants.forEach(function (v, n) {
+      if (v.properties[prop] !== value) return;
+      var score = 0;
+      comp.props.forEach(function (p) {
+        if (p === prop || v.properties[p] !== current[p]) return;
+        score += p === "Theme" ? 1000 : 1;
+      });
+      if (score > bestScore) { best = n; bestScore = score; }
+    });
+    return best;
+  }
+
+  // ---- Cards on the page ----
+
+  var cardStates = [];
+
+  cards.forEach(function (card) {
+    var comp = data[card.getAttribute("data-component")];
+    if (!comp || !comp.variants.length) return;
+    var title = card.getAttribute("data-title") || "Component";
+
+    var thumb = document.createElement("span");
+    thumb.className = "case-demo-thumb";
+    var stage = document.createElement("span");
+    stage.className = "cv-stage";
+    stage.style.aspectRatio = comp.width + " / " + comp.height;
+    // Show it at its 1x size (the exports are 2x) when it fits.
+    stage.style.width = "min(100%, " + comp.width / 2 + "px)";
+    thumb.appendChild(stage);
+
+    var meta = document.createElement("span");
+    meta.className = "case-demo-meta";
+    meta.innerHTML = '<span class="case-demo-name"></span><span class="case-demo-hint"></span>';
+    meta.firstChild.textContent = title;
+    meta.lastChild.textContent = comp.variants.length + " variants →";
+
+    card.replaceChildren(thumb, meta);
+    card.setAttribute("aria-label", title + ", " + comp.variants.length + " variants. Open the component viewer.");
+
+    var state = {
+      card: card,
+      comp: comp,
+      title: title,
+      stage: stage,
+      list: themed(comp, startTheme(comp)),
+      i: 0,
+      visible: false,
+      paused: false,
+      timer: null,
+      warmed: false,
+    };
+    cardStates.push(state);
+
+    var first = picture(comp, state.list[0], title, false);
+    first.querySelector("img").alt = "";
+    swap(stage, first, false);
+
+    // A folder with a recording plays it as the thumbnail instead of cycling
+    // variants (except with reduced motion, which keeps the still image).
+    if (comp.video && !reduceMotion) {
+      var video = document.createElement("video");
+      video.className = "cv-video";
+      video.src = resolve(comp.video);
+      video.poster = resolve(state.list[0].webp || state.list[0].src);
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.preload = "none";
+      video.setAttribute("aria-hidden", "true");
+      thumb.replaceChildren(video);
+      // The panel takes the video's shape, so the recording fills it edge to edge.
+      thumb.classList.add("has-video");
+      if (comp.videoWidth && comp.videoHeight) thumb.style.aspectRatio = comp.videoWidth + " / " + comp.videoHeight;
+      state.video = video;
+    }
+
+    card.addEventListener("pointerenter", function () { state.paused = true; sync(state); });
+    card.addEventListener("pointerleave", function () { state.paused = false; sync(state); });
+    card.addEventListener("focus", function () { state.paused = true; sync(state); });
+    card.addEventListener("blur", function () { state.paused = false; sync(state); });
+    card.addEventListener("click", function () { openViewer(state); });
+  });
+
+  function step(state) {
+    state.i = (state.i + 1) % state.list.length;
+    var pic = picture(state.comp, state.list[state.i], state.title, true);
+    pic.querySelector("img").alt = "";
+    swap(state.stage, pic, true);
+  }
+
+  function sync(state) {
+    if (state.video) {
+      if (state.visible && !dialog.open) state.video.play().catch(function () {});
+      else state.video.pause();
+      return;
+    }
+    var run = state.visible && !state.paused && !reduceMotion && state.list.length > 1 && !dialog.open;
+    if (run && !state.timer) state.timer = setInterval(function () { step(state); }, CYCLE_MS);
+    if (!run && state.timer) {
+      clearInterval(state.timer);
+      state.timer = null;
+    }
+  }
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var state = cardStates.filter(function (s) { return s.card === entry.target; })[0];
+        if (!state) return;
+        state.visible = entry.isIntersecting;
+        if (state.visible && !state.warmed) {
+          state.warmed = true;
+          idle(function () { preload(state.comp); });
+        }
+        sync(state);
+      });
+    }, { threshold: 0.25 });
+    cardStates.forEach(function (s) { io.observe(s.card); });
+  }
+
+  // Follow the site's light/dark toggle.
+  new MutationObserver(function () {
+    cardStates.forEach(function (state) {
+      if (state.video) return;
+      var list = themed(state.comp, startTheme(state.comp));
+      if (list[0] === state.list[0]) return;
+      state.list = list;
+      state.i = -1;
+      step(state);
+    });
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  // ---- The Figma window ----
+
+  var ICON_INSTANCE =
+    '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 14.2 8 8 14.2 1.8 8Z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
+  var ICON_CHEVRON =
+    '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
 
   var dialog = document.createElement("dialog");
-  dialog.className = "demo-dialog";
-  dialog.setAttribute("aria-labelledby", "demo-title");
+  dialog.className = "fig";
+  dialog.setAttribute("aria-labelledby", "fig-title");
   dialog.innerHTML =
-    '<div class="demo-head">' +
-      '<div><h2 id="demo-title"></h2><p data-desc></p></div>' +
-      '<button class="demo-close" type="button" aria-label="Close">×</button>' +
+    '<div class="fig-top">' +
+      '<span class="fig-crumbs">ParlayPlay <span>/</span> Components <span>/</span> <strong id="fig-title"></strong></span>' +
+      '<button class="fig-close" type="button" aria-label="Close">×</button>' +
     "</div>" +
-    '<div class="demo-body">' +
-      '<div><p class="demo-col-label">In use</p><div class="demo-video" data-video></div></div>' +
-      "<div>" +
-        '<p class="demo-col-label">Variants</p>' +
-        '<div class="demo-stage" data-stage aria-live="polite"></div>' +
-        '<div class="demo-nav">' +
-          '<button type="button" data-prev aria-label="Previous variant">&larr;</button>' +
-          "<span data-count></span>" +
-          '<button type="button" data-next aria-label="Next variant">&rarr;</button>' +
+    '<div class="fig-main">' +
+      '<div class="fig-canvas" data-canvas>' +
+        '<div class="fig-instance" data-instance>' +
+          '<span class="fig-tag">' + ICON_INSTANCE + '<span data-tag></span></span>' +
+          '<div class="fig-select cv-stage" data-stage aria-live="polite"></div>' +
+          '<span class="fig-size" data-size></span>' +
         "</div>" +
-        '<div class="demo-variants" role="tablist" aria-label="Variants" data-chips></div>' +
+        '<div class="fig-video" data-video hidden></div>' +
       "</div>" +
+      '<aside class="fig-panel">' +
+        '<div class="fig-tabs" role="tablist">' +
+          '<button type="button" role="tab" aria-selected="true" data-tab="design">Design</button>' +
+          '<button type="button" role="tab" aria-selected="false" data-tab="prototype">Prototype</button>' +
+        "</div>" +
+        '<div data-pane="design">' +
+          '<div class="fig-section">' +
+            '<p class="fig-instance-name">' + ICON_INSTANCE + '<span data-name></span></p>' +
+            '<p class="fig-desc" data-desc></p>' +
+          "</div>" +
+          '<div class="fig-section" data-props></div>' +
+          '<div class="fig-section">' +
+            '<p class="fig-head">Variants <span data-count></span></p>' +
+            '<ul class="fig-variants" data-list></ul>' +
+          "</div>" +
+        "</div>" +
+        '<div data-pane="prototype" hidden>' +
+          '<div class="fig-section">' +
+            '<p class="fig-head">Flow</p>' +
+            '<p class="fig-flow"><span class="fig-play">▶</span> <span data-flow></span></p>' +
+            '<p class="fig-desc">The component in use in the app.</p>' +
+          "</div>" +
+        "</div>" +
+      "</aside>" +
     "</div>";
   document.body.appendChild(dialog);
 
-  var title = dialog.querySelector("#demo-title");
-  var desc = dialog.querySelector("[data-desc]");
-  var videoSlot = dialog.querySelector("[data-video]");
-  var stage = dialog.querySelector("[data-stage]");
-  var chipsBox = dialog.querySelector("[data-chips]");
-  var count = dialog.querySelector("[data-count]");
+  var $ = function (sel) { return dialog.querySelector(sel); };
+  var stage = $("[data-stage]");
+  var propsBox = $("[data-props]");
+  var list = $("[data-list]");
+  var instance = $("[data-instance]");
+  var videoSlot = $("[data-video]");
+  var canvas = $("[data-canvas]");
+  var protoTab = $('[data-tab="prototype"]');
 
-  var variants = [];
-  var chips = [];
-  var index = 0;
+  var view = { comp: null, title: "", index: 0, selects: {}, rows: [], timer: null, stopped: false, hovering: false, focused: false };
 
-  function select(i, direction) {
-    if (!variants.length) return;
-    index = (i + variants.length) % variants.length;
-    var el = variants[index].cloneNode(true);
-    el.style.setProperty("--from", (direction || 0) * 12 + "px");
-    stage.replaceChildren(el);
-    if (el.tagName === "VIDEO") {
-      el.muted = true;
-      el.loop = true;
-      el.playsInline = true;
-      el.play().catch(function () {});
-    }
-    chips.forEach(function (chip, n) {
-      chip.setAttribute("aria-selected", n === index ? "true" : "false");
-      chip.tabIndex = n === index ? 0 : -1;
+  function show(i, animate) {
+    var comp = view.comp;
+    view.index = (i + comp.variants.length) % comp.variants.length;
+    var v = comp.variants[view.index];
+    swap(stage, picture(comp, v, view.title, true), animate);
+    comp.props.forEach(function (p) {
+      if (view.selects[p]) view.selects[p].value = v.properties[p];
     });
-    count.textContent = index + 1 + " / " + variants.length;
+    view.rows.forEach(function (row, n) { row.setAttribute("aria-current", n === view.index ? "true" : "false"); });
   }
 
-  function open(card) {
-    var tpl = document.getElementById(card.getAttribute("data-demo"));
-    if (!tpl) return;
-    var content = tpl.content;
-    title.textContent = tpl.getAttribute("data-title") || "";
-    desc.textContent = tpl.getAttribute("data-desc") || "";
+  // Auto-cycle inside the window: the current theme's variants, until you touch
+  // anything. Hovering the canvas or focusing the panel pauses it.
+  function cycleNext() {
+    var comp = view.comp;
+    var theme = comp.variants[view.index].properties.Theme;
+    var order = themed(comp, theme);
+    var at = order.indexOf(comp.variants[view.index]);
+    show(comp.variants.indexOf(order[(at + 1) % order.length]), true);
+  }
 
-    var video = content.querySelector("[data-demo-video]");
-    videoSlot.replaceChildren(video ? video.cloneNode(true) : "");
-    var v = videoSlot.querySelector("video");
-    if (v) {
-      v.muted = true;
-      v.loop = true;
-      v.playsInline = true;
-      v.play().catch(function () {});
+  function syncView() {
+    var run = dialog.open && view.comp && !view.stopped && !view.hovering && !view.focused && !reduceMotion && !instance.hidden;
+    if (run && !view.timer) view.timer = setInterval(cycleNext, CYCLE_MS);
+    if (!run && view.timer) {
+      clearInterval(view.timer);
+      view.timer = null;
+    }
+  }
+
+  function stop() {
+    view.stopped = true;
+    syncView();
+  }
+
+  function setTab(name) {
+    dialog.querySelectorAll("[data-tab]").forEach(function (t) {
+      t.setAttribute("aria-selected", t.getAttribute("data-tab") === name ? "true" : "false");
+    });
+    dialog.querySelectorAll("[data-pane]").forEach(function (p) {
+      p.hidden = p.getAttribute("data-pane") !== name;
+    });
+    var proto = name === "prototype";
+    instance.hidden = proto;
+    videoSlot.hidden = !proto;
+    var vid = videoSlot.querySelector("video");
+    if (vid) {
+      if (proto) vid.play().catch(function () {});
+      else vid.pause();
+    }
+    syncView();
+  }
+
+  function openViewer(card) {
+    var comp = card.comp;
+    view.comp = comp;
+    view.title = card.title;
+    view.stopped = false;
+    view.hovering = false;
+    view.focused = false;
+
+    $("#fig-title").textContent = card.title;
+    $("[data-tag]").textContent = card.title;
+    $("[data-name]").textContent = card.title;
+    $("[data-flow]").textContent = card.title + " in use";
+    $("[data-desc]").textContent = card.card.getAttribute("data-desc") || "";
+    $("[data-size]").textContent = comp.width / 2 + " × " + comp.height / 2;
+    $("[data-count]").textContent = comp.variants.length;
+
+    // Reserve the component's shape so swapping variants never moves anything.
+    var w = comp.width / 2;
+    var h = comp.height / 2;
+    stage.style.aspectRatio = comp.width + " / " + comp.height;
+    stage.style.width = "100%";
+    instance.style.width = "min(" + w + "px, 100%, calc(var(--fig-max-h) * " + (w / h).toFixed(4) + "))";
+
+    // Prototype tab: only when the folder has a recording.
+    videoSlot.replaceChildren();
+    protoTab.hidden = !comp.video;
+    if (comp.video) {
+      var vid = document.createElement("video");
+      vid.src = resolve(comp.video);
+      vid.muted = true;
+      vid.loop = true;
+      vid.playsInline = true;
+      vid.preload = "metadata";
+      videoSlot.appendChild(vid);
     }
 
-    variants = Array.prototype.slice.call(content.querySelectorAll("[data-variant]"));
-    chips = variants.map(function (variant, n) {
-      var chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "demo-chip";
-      chip.setAttribute("role", "tab");
-      chip.textContent = variant.getAttribute("data-variant");
-      chip.addEventListener("click", function () { select(n, n > index ? 1 : -1); });
-      return chip;
+    view.selects = {};
+    propsBox.replaceChildren();
+    comp.props.forEach(function (p) {
+      var row = document.createElement("label");
+      row.className = "fig-prop";
+      var name = document.createElement("span");
+      name.textContent = p;
+      var wrap = document.createElement("span");
+      wrap.className = "fig-dropdown";
+      var select = document.createElement("select");
+      values(comp, p).forEach(function (val) {
+        var o = document.createElement("option");
+        o.value = o.textContent = val;
+        select.appendChild(o);
+      });
+      select.addEventListener("change", function () {
+        stop();
+        var n = closest(comp, comp.variants[view.index].properties, p, select.value);
+        if (n >= 0) show(n, true);
+      });
+      wrap.appendChild(select);
+      wrap.insertAdjacentHTML("beforeend", ICON_CHEVRON);
+      row.appendChild(name);
+      row.appendChild(wrap);
+      propsBox.appendChild(row);
+      view.selects[p] = select;
     });
-    chipsBox.replaceChildren.apply(chipsBox, chips);
-    select(0, 0);
+
+    view.rows = comp.variants.map(function (v, n) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = v.name;
+      b.addEventListener("click", function () {
+        stop();
+        show(n, true);
+      });
+      li.appendChild(b);
+      return b;
+    });
+    list.replaceChildren.apply(list, view.rows.map(function (b) { return b.parentNode; }));
+
+    preload(comp);
+    var startAt = comp.variants.indexOf(themed(comp, startTheme(comp))[0]);
+    show(Math.max(0, startAt), false);
+    setTab("design");
     dialog.showModal();
+    cardStates.forEach(sync); // pause the cards behind the window
+    syncView();
   }
 
-  Array.prototype.forEach.call(cards, function (card) {
-    card.addEventListener("click", function () { open(card); });
+  $(".fig-close").addEventListener("click", function () { dialog.close(); });
+  dialog.querySelectorAll("[data-tab]").forEach(function (t) {
+    t.addEventListener("click", function () {
+      stop();
+      setTab(t.getAttribute("data-tab"));
+    });
   });
 
-  dialog.querySelector(".demo-close").addEventListener("click", function () { dialog.close(); });
-  dialog.querySelector("[data-prev]").addEventListener("click", function () { select(index - 1, -1); });
-  dialog.querySelector("[data-next]").addEventListener("click", function () { select(index + 1, 1); });
+  canvas.addEventListener("pointerenter", function () { view.hovering = true; syncView(); });
+  canvas.addEventListener("pointerleave", function () { view.hovering = false; syncView(); });
+  $(".fig-panel").addEventListener("focusin", function () { view.focused = true; syncView(); });
+  $(".fig-panel").addEventListener("focusout", function () { view.focused = false; syncView(); });
 
   dialog.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowRight") { select(index + 1, 1); e.preventDefault(); }
-    if (e.key === "ArrowLeft") { select(index - 1, -1); e.preventDefault(); }
+    if (e.target.tagName === "SELECT" || !view.comp || instance.hidden) return;
+    var dir = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+    if (!dir) return;
+    e.preventDefault();
+    stop();
+    show(view.index + dir, true);
   });
 
-  // Click on the dimmed backdrop (outside the panel) closes it.
   dialog.addEventListener("click", function (e) {
     if (e.target === dialog) dialog.close();
   });
 
   dialog.addEventListener("close", function () {
+    syncView();
     dialog.querySelectorAll("video").forEach(function (v) { v.pause(); });
+    cardStates.forEach(sync);
   });
 })();

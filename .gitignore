@@ -1,0 +1,6 @@
+
+# Component recordings: only the compressed .web.mp4 versions go in git.
+images/**/*.mov
+images/**/*.webm
+images/**/*.mp4
+!images/**/*.web.mp4

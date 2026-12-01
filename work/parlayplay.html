@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ParlayPlay | Nicolas Rocha</title>
-  <meta name="description" content="ParlayPlay case study: rebuilding the design system, adding dark mode, and designing pack rips, a feature that generates ~$500k in monthly revenue.">
+  <meta name="description" content="ParlayPlay case study: rebuilding the design system and designing pack rips, a feature that generates ~$500k in monthly revenue.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Inter:wght@400;500&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css?v=47">
-  <link rel="stylesheet" href="case.css?v=8">
+  <link rel="stylesheet" href="case.css?v=18">
 </head>
 <body class="case-page">
 
@@ -55,13 +55,12 @@
       <!-- TL;DR -->
       <section class="case-tldr">
         <p class="case-eyebrow">&lt;TL;DR&gt;</p>
-        <p>I cleaned up the design files, turned the UI into a real component system, added dark mode, and led the design of pack rips, a feature that now generates ~$500k in monthly revenue.</p>
+        <p>I cleaned up the design files, turned the UI into a real component system, and led the design of pack rips, a feature that now generates ~$500k in monthly revenue.</p>
 
         <p class="case-eyebrow case-eyebrow--plain">What I did</p>
-        <ul class="case-did">
+        <ul class="case-did case-did--3">
           <li><strong>Componentized everything</strong><span>Rebuilt the UI as a design system of reusable components.</span></li>
           <li><strong>Brought file hygiene</strong><span>Cleared out old, mismatched content and organized Figma so anyone can find things.</span></li>
-          <li><strong>Added dark mode</strong><span>Light and dark themes built on the same tokens.</span></li>
           <li><strong>Designed pack rips</strong><span>The feature I spearheaded, now ~$500k in monthly revenue.</span></li>
         </ul>
       </section>
@@ -72,8 +71,10 @@
         <h2 class="case-statement">Competitive in its market, but behind in design.</h2>
         <p>When I arrived, the Figma was cluttered and unorganized, filled with old and mismatched content. Screens had drifted apart, the same element existed in several versions, and the UI was well behind modern UX patterns.</p>
         <p>Having just come from Amazon, I knew what a well-run design practice looks like. The first job was to bring ParlayPlay up to that standard.</p>
-        <div class="case-ph case-ph--wide" style="--ratio: 16 / 8">Image: the Figma file as I found it</div>
-        <p class="case-figcap">The design file on day one.</p>
+        <figure class="case-shot case-shot--wide">
+          <img src="../images/parlayplay/figma-day-one.webp" alt="The ParlayPlay Figma canvas on day one: scattered screen groups with duplicate names like Homepage and Selector, My Entries and Bet Flow repeated, loose frames and crossed-out screens." width="2000" height="1094" loading="lazy">
+        </figure>
+        <p class="case-figcap">The design file on day one: duplicate sections, loose frames and old screens side by side.</p>
       </section>
 
       <!-- 02 Design system -->
@@ -82,32 +83,40 @@
         <h2 class="case-statement">Turning one-off screens into a system of components.</h2>
         <p>I componentized the UI, from buttons and inputs up to full cards, and built them on shared color, type and spacing tokens, so a change in one place carries everywhere.</p>
 
-        <div class="case-pair">
-          <div>
-            <h3 class="case-sub">Components</h3>
-            <p>Every repeated element became one component with variants, replacing the scattered copies.</p>
-            <div class="case-ph" style="--ratio: 4 / 3">Image: component library</div>
-          </div>
-          <div>
-            <h3 class="case-sub">File hygiene</h3>
-            <p>Old content archived, pages named and ordered, and a clear home for work in progress versus what's shipped.</p>
-            <div class="case-ph" style="--ratio: 4 / 3">Image: organized Figma pages</div>
-          </div>
+        <h3 class="case-sub">Components</h3>
+        <p>Every repeated element became one component with variants, replacing the scattered copies. Here are three of them, each in light and dark. Click one to open it and step through its variants the way you would in Figma.</p>
+
+        <!-- Component viewers. Each card is one line: data-component names a folder
+             under images/ (exported from Figma with variant names, like
+             "Theme=Dark, Type=Regular.png"). Run  node tools/build-components.mjs
+             after adding or changing images; case.js does the rest.
+             data-shape="wide" spans the full row, for wide components. -->
+        <div class="case-demos case-demos--bento">
+          <button class="case-demo" type="button" data-shape="wide" data-component="parlayplay/slip-bar" data-title="Slip bar" data-desc="Follows the user as they build an entry: pick count, boosts, and conflicting promos, all in one bar.">Slip bar</button>
+          <button class="case-demo" type="button" data-component="parlayplay/player-card" data-title="Player card" data-desc="The core of the app: one player, one line, and the pick. Covers regular, freebie, combo and live picks, in light and dark.">Player card</button>
+          <button class="case-demo" type="button" data-component="parlayplay/prebuilt-slip" data-title="Prebuilt slip" data-desc="Ready-made entries users can play in one tap, across sports and slip sizes.">Prebuilt slip</button>
         </div>
+
+        <h3 class="case-sub">File hygiene</h3>
+        <p>Each feature now lives in its own section with a cover: what it does, where it's reached from, and a status. Flows are laid out left to right with connectors, and finished work is tagged ready for dev, so engineers know exactly what to build.</p>
+        <figure class="case-shot case-shot--wide">
+          <img src="../images/parlayplay/file-hygiene-responsible-play.png" alt="The Responsible Play section in Figma: a cover with a description and a Done status, then the self-exclusion and break-in-play flows from the account center, tagged Ready for dev." width="1798" height="1394" loading="lazy">
+        </figure>
+        <p class="case-figcap">The Responsible Play section: a cover explaining the feature, its status, and the full flow marked ready for dev.</p>
       </section>
 
       <!-- 03 UI upgrades -->
       <section class="case-section" id="ui" data-section="UI upgrades">
         <p class="case-label">UI upgrades</p>
         <h2 class="case-statement">Same product, brought up to modern UX.</h2>
-        <p>Drag the handle to compare a screen before and after the rebuild.</p>
+        <p>The home screen, before and after. The oversized sign-up banner gives way to promotions as compact cards, picks are grouped into rows like Promo Picks and Prebuilt Slips, and the player cards are calmer, with a clear Less or More choice on every pick. Drag the handle to compare.</p>
 
-        <div class="case-compare" data-compare style="--ratio: 9 / 16">
+        <div class="case-compare" data-compare style="--ratio: 402 / 836">
           <div class="case-compare-layer">
-            <div class="case-ph">Image: before</div>
+            <img src="../images/parlayplay/before-homepage-selector.png" alt="Before: the old homepage selector, with pill tabs, a large promo banner and player cards with multiplier buttons." width="402" height="836" loading="lazy">
           </div>
           <div class="case-compare-layer case-compare-top">
-            <div class="case-ph">Image: after</div>
+            <img src="../images/parlayplay/explore-light-v3.png" alt="After: the improved Explore home, with sport chips on the yellow header, a compact $5 free entry promo card, a Promo Picks row with Less and More buttons, and Prebuilt Slips." width="402" height="836" loading="lazy">
           </div>
           <span class="case-compare-tag">Before</span>
           <span class="case-compare-tag case-compare-tag--right">After</span>
@@ -117,85 +126,7 @@
         <!-- TODO: add more before/after pairs here if you have them -->
       </section>
 
-      <!-- 04 Dark mode -->
-      <section class="case-section" id="dark" data-section="Dark mode">
-        <p class="case-label">Dark mode</p>
-        <h2 class="case-statement">Adding dark mode, built on the same tokens.</h2>
-        <p>Because every component reads from shared color tokens, dark mode is a second set of values rather than a second set of screens.</p>
-
-        <div class="case-compare case-compare--dark" data-compare style="--ratio: 9 / 16">
-          <div class="case-compare-layer">
-            <div class="case-ph">Image: light mode</div>
-          </div>
-          <div class="case-compare-layer case-compare-top">
-            <div class="case-ph">Image: dark mode</div>
-          </div>
-          <span class="case-compare-tag">Light</span>
-          <span class="case-compare-tag case-compare-tag--right">Dark</span>
-          <span class="case-compare-handle" aria-hidden="true"></span>
-          <input type="range" min="0" max="100" value="50" aria-label="Compare light and dark mode">
-        </div>
-      </section>
-
-      <!-- 05 Components -->
-      <section class="case-section" id="components" data-section="Components">
-        <p class="case-label">Versatile components</p>
-        <h2 class="case-statement">A few components, doing a lot of jobs.</h2>
-        <p>Each one flexes through its variants to cover situations that used to need separate designs.</p>
-
-        <!-- Each card opens a detail view (built by case.js from the <template> that
-             follows it): a demo video plus a variant viewer you can click through.
-             To fill one in:
-               - card: swap the .case-ph for an <img> or looping <video>
-               - template: data-title / data-desc, the [data-demo-video] slot, and one
-                 [data-variant="Name"] element per variant (an <img>, or a .case-ph for now) -->
-        <div class="case-demos">
-          <button class="case-demo" type="button" data-demo="demo-1">
-            <span class="case-ph" style="--ratio: 4 / 5">Image: component 1</span>
-            <span class="case-demo-meta">
-              <span class="case-demo-name">Component 1</span>
-              <span class="case-demo-hint">4 variants &rarr;</span>
-            </span>
-          </button>
-          <template id="demo-1" data-title="Component 1" data-desc="What this component does and the situations its variants cover.">
-            <div class="case-ph" data-demo-video>Video: component 1 in use</div>
-            <div class="case-ph" data-variant="Default">Variant: Default</div>
-            <div class="case-ph" data-variant="Selected">Variant: Selected</div>
-            <div class="case-ph" data-variant="Disabled">Variant: Disabled</div>
-            <div class="case-ph" data-variant="Dark mode">Variant: Dark mode</div>
-          </template>
-
-          <button class="case-demo" type="button" data-demo="demo-2">
-            <span class="case-ph" style="--ratio: 4 / 5">Image: component 2</span>
-            <span class="case-demo-meta">
-              <span class="case-demo-name">Component 2</span>
-              <span class="case-demo-hint">3 variants &rarr;</span>
-            </span>
-          </button>
-          <template id="demo-2" data-title="Component 2" data-desc="What this component does and the situations its variants cover.">
-            <div class="case-ph" data-demo-video>Video: component 2 in use</div>
-            <div class="case-ph" data-variant="Default">Variant: Default</div>
-            <div class="case-ph" data-variant="Expanded">Variant: Expanded</div>
-            <div class="case-ph" data-variant="Compact">Variant: Compact</div>
-          </template>
-
-          <button class="case-demo" type="button" data-demo="demo-3">
-            <span class="case-ph" style="--ratio: 4 / 5">Image: component 3</span>
-            <span class="case-demo-meta">
-              <span class="case-demo-name">Component 3</span>
-              <span class="case-demo-hint">3 variants &rarr;</span>
-            </span>
-          </button>
-          <template id="demo-3" data-title="Component 3" data-desc="What this component does and the situations its variants cover.">
-            <div class="case-ph" data-demo-video>Video: component 3 in use</div>
-            <div class="case-ph" data-variant="Default">Variant: Default</div>
-            <div class="case-ph" data-variant="Loading">Variant: Loading</div>
-            <div class="case-ph" data-variant="Empty">Variant: Empty</div>
-          </template>
-        </div>
-      </section>
-
-      <!-- 06 Pack rips -->
+      <!-- 04 Pack rips -->
       <section class="case-section" id="packs" data-section="Pack rips">
         <p class="case-label">Pack rips</p>
         <h2 class="case-statement">The feature I spearheaded, now ~$500k in monthly revenue.</h2>
@@ -254,7 +185,8 @@
   </div>
 
   <script src="../header.js?v=8" defer></script>
-  <script src="case.js?v=5" defer></script>
+  <script src="../components.js?v=7" defer></script>
+  <script src="case.js?v=11" defer></script>
   <script src="../flock.js?v=3" defer></script>
 </body>
 </html>
