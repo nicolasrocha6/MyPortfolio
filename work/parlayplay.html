@@ -77,14 +77,30 @@
         <p class="case-figcap">The design file on day one: duplicate sections, loose frames and old screens side by side.</p>
       </section>
 
-      <!-- 02 Design system -->
-      <section class="case-section" id="system" data-section="Design system">
-        <p class="case-label">Design system</p>
-        <h2 class="case-statement">Turning one-off screens into a system of components.</h2>
-        <p>I componentized the UI, from buttons and inputs up to full cards, and built them on shared color, type and spacing tokens, so a change in one place carries everywhere.</p>
+      <!-- 02 UI upgrades and design system -->
+      <section class="case-section" id="system" data-section="UI &amp; design system">
+        <p class="case-label">UI upgrades and design system</p>
+        <h2 class="case-statement">Same product, brought up to modern UX, and rebuilt on a system of components.</h2>
 
-        <h3 class="case-sub">Components</h3>
-        <p>Every repeated element became one component with variants, replacing the scattered copies. Here are three of them, each in light and dark. Click one to open it and step through its variants the way you would in Figma.</p>
+        <h3 class="case-sub">UI upgrades</h3>
+        <p>The home screen, before and after. The oversized sign-up banner gives way to promotions as compact cards, picks are grouped into rows like Promo Picks and Prebuilt Slips, and the player cards are calmer, with a clear Less or More choice on every pick. Drag the handle to compare.</p>
+
+        <div class="case-compare" data-compare style="--ratio: 402 / 836">
+          <div class="case-compare-layer">
+            <img src="../images/parlayplay/before-homepage-selector.png" alt="Before: the old homepage selector, with pill tabs, a large promo banner and player cards with multiplier buttons." width="402" height="836" loading="lazy">
+          </div>
+          <div class="case-compare-layer case-compare-top">
+            <img src="../images/parlayplay/explore-light-v4.png" alt="After: the improved Explore home, with sport chips on the yellow header, a compact $5 free entry promo card, a Promo Picks row with Less and More buttons, and Prebuilt Slips." width="402" height="836" loading="lazy">
+          </div>
+          <span class="case-compare-tag">Before</span>
+          <span class="case-compare-tag case-compare-tag--right">After</span>
+          <span class="case-compare-handle" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+        </div>
+        <!-- TODO: add more before/after pairs here if you have them -->
+
+        <h3 class="case-sub">Design system</h3>
+        <p>I rebuilt the UI as components on shared color, type and spacing tokens, each with variants for every state, in light and dark. Click one to step through its variants like in Figma.</p>
 
         <!-- Component viewers. Each card is one line: data-component names a folder
              under images/ (exported from Figma with variant names, like
@@ -105,28 +121,7 @@
         <p class="case-figcap">The Responsible Play section: a cover explaining the feature, its status, and the full flow marked ready for dev.</p>
       </section>
 
-      <!-- 03 UI upgrades -->
-      <section class="case-section" id="ui" data-section="UI upgrades">
-        <p class="case-label">UI upgrades</p>
-        <h2 class="case-statement">Same product, brought up to modern UX.</h2>
-        <p>The home screen, before and after. The oversized sign-up banner gives way to promotions as compact cards, picks are grouped into rows like Promo Picks and Prebuilt Slips, and the player cards are calmer, with a clear Less or More choice on every pick. Drag the handle to compare.</p>
-
-        <div class="case-compare" data-compare style="--ratio: 402 / 836">
-          <div class="case-compare-layer">
-            <img src="../images/parlayplay/before-homepage-selector.png" alt="Before: the old homepage selector, with pill tabs, a large promo banner and player cards with multiplier buttons." width="402" height="836" loading="lazy">
-          </div>
-          <div class="case-compare-layer case-compare-top">
-            <img src="../images/parlayplay/explore-light-v3.png" alt="After: the improved Explore home, with sport chips on the yellow header, a compact $5 free entry promo card, a Promo Picks row with Less and More buttons, and Prebuilt Slips." width="402" height="836" loading="lazy">
-          </div>
-          <span class="case-compare-tag">Before</span>
-          <span class="case-compare-tag case-compare-tag--right">After</span>
-          <span class="case-compare-handle" aria-hidden="true"></span>
-          <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
-        </div>
-        <!-- TODO: add more before/after pairs here if you have them -->
-      </section>
-
-      <!-- 04 Pack rips -->
+      <!-- 03 Pack rips -->
       <section class="case-section" id="packs" data-section="Pack rips">
         <p class="case-label">Pack rips</p>
         <h2 class="case-statement">The feature I spearheaded, now ~$500k in monthly revenue.</h2>
