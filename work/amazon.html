@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Inter:wght@400;500&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=48">
-  <link rel="stylesheet" href="case.css?v=28">
+  <link rel="stylesheet" href="../styles.css?v=56">
+  <link rel="stylesheet" href="case.css?v=29">
 </head>
 <body class="case-page">
 
@@ -26,6 +26,20 @@
         <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" data-theme-toggle>
           <img src="../images/icons/moon.svg" alt="" width="15" height="15">
         </button>
+        <div class="menu">
+          <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-button>
+            Menu <span class="menu-lines" aria-hidden="true"></span>
+          </button>
+          <nav class="menu-panel" id="site-menu" hidden>
+            <a href="../index.html#work">Work</a>
+            <a href="../about.html">About</a>
+            <!-- TODO: Replace # with a link to your resume PDF. -->
+            <a href="#" target="_blank" rel="noopener">Resume</a>
+            <a href="mailto:nicolasrocha6@gmail.com">Contact</a>
+            <!-- TODO: Replace # with your booking link (Calendly, Cal.com…). -->
+            <a class="menu-cta" href="#" target="_blank" rel="noopener">Book a call</a>
+          </nav>
+        </div>
         <a class="case-close" href="../index.html#work" aria-label="Close case study, back to work">×</a>
       </div>
     </header>
@@ -271,7 +285,7 @@
     </footer>
   </div>
 
-  <script src="../header.js?v=8" defer></script>
+  <script src="../header.js?v=10" defer></script>
   <script src="case.js?v=15" defer></script>
   <script src="../flock.js?v=3" defer></script>
 </body>

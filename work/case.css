@@ -2141,3 +2141,8 @@
     transition: none;
   }
 }
+
+/* The site menu sits between the theme toggle and the close button */
+.case-page .site-header .menu {
+  margin-left: 12px;
+}

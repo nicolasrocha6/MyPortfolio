@@ -139,7 +139,13 @@ a {
   margin-left: 45px;
 }
 
+/* Menu: a dark pill that flips light on hover. Opening turns it back dark, its
+   two lines cross into an ×, and the links drop out from behind it as their own
+   pills, springing into place bottom first. Closing tucks them back up, top
+   first. State lives on .menu.is-open (header.js). */
 .menu-button {
+  position: relative;
+  z-index: 2; /* the links hide behind it while closed */
   display: flex;
   align-items: center;
   gap: 13px;
@@ -153,49 +159,159 @@ a {
   font-size: 14px;
   line-height: 19.6px;
   cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .menu-button:hover {
-  opacity: 0.85;
+  background: var(--menu-pill-bg);
+  color: var(--menu-pill-text);
+  box-shadow: inset 0 0 0 1px var(--border);
 }
 
-/* Two short bars, like the Figma "Menu top line" and "Menu bottom line" */
+.menu.is-open .menu-button {
+  background: var(--button-bg);
+  color: var(--button-text);
+  box-shadow: none;
+}
+
+.menu-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Two bars that cross into an × */
 .menu-lines {
   position: relative;
   width: 16px;
-  height: 7.5px;
-  border-top: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
+  height: 8.5px;
+}
+
+.menu-lines::before,
+.menu-lines::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 0.35s cubic-bezier(0.5, 1.6, 0.4, 0.85), top 0.2s ease;
+}
+
+.menu-lines::before {
+  top: 0;
+}
+
+/* A whole-pixel gap keeps both bars on the same sub-pixel offset, so they
+   render at the same weight. */
+.menu-lines::after {
+  top: 7px;
+}
+
+.menu.is-open .menu-lines::before,
+.menu.is-open .menu-lines::after {
+  top: 3.5px;
+}
+
+.menu.is-open .menu-lines::before {
+  transform: rotate(45deg);
+}
+
+.menu.is-open .menu-lines::after {
+  transform: rotate(-45deg);
+}
+
+/* The links: separate pills stacked under the button, right-aligned */
+.menu {
+  --menu-pill-bg: var(--panel);
+  --menu-pill-text: var(--text);
+  --menu-pill-h: 38.5px;
+  --menu-gap: 8px;
 }
 
 .menu-panel {
   position: absolute;
   right: 0;
-  top: calc(100% + 8px);
-  z-index: 10;
+  top: calc(100% + var(--menu-gap));
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  min-width: 160px;
-  padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: var(--card);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  align-items: flex-end;
+  gap: var(--menu-gap);
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 0.5s;
 }
 
-.menu-panel[hidden] {
-  display: none;
+.menu.is-open .menu-panel {
+  visibility: visible;
+  pointer-events: auto;
+  transition: none;
 }
 
 .menu-panel a {
-  padding: 8px 12px;
-  border-radius: 10px;
-  text-decoration: none;
+  --i: 0; /* position from the top, set in header.js */
+  --n: 1; /* how many links */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 112px;
+  height: var(--menu-pill-h);
+  padding: 0 26px;
+  border-radius: 22.5px;
+  background: var(--menu-pill-bg);
+  color: var(--menu-pill-text);
+  font-family: "Inter", sans-serif;
   font-size: 14px;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow:
+    inset 0 0 0 1px var(--border),
+    0 6px 16px -8px rgba(0, 0, 0, 0.18);
+  /* Closed: tucked up behind the button, small and see-through */
+  opacity: 0;
+  transform: translateY(calc((var(--i) + 1) * -1 * (var(--menu-pill-h) + var(--menu-gap)))) scale(0.86);
+  /* Closing order: top link first, bottom link last */
+  transition:
+    transform 0.32s cubic-bezier(0.55, 0, 0.75, 0.2) calc(var(--i) * 45ms),
+    opacity 0.22s ease calc(var(--i) * 45ms + 90ms),
+    background-color 0.2s ease;
+}
+
+.menu.is-open .menu-panel a {
+  opacity: 1;
+  transform: none;
+  /* Opening order: bottom link first, with a springy overshoot as it lands */
+  transition:
+    transform 0.55s cubic-bezier(0.34, 1.45, 0.5, 1) calc((var(--n) - 1 - var(--i)) * 60ms),
+    opacity 0.2s ease calc((var(--n) - 1 - var(--i)) * 60ms),
+    background-color 0.2s ease;
 }
 
 .menu-panel a:hover {
-  background: var(--panel);
+  background: var(--button-bg);
+  color: var(--button-text);
+}
+
+.menu-panel a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-lines::before,
+  .menu-lines::after,
+  .menu-panel a,
+  .menu.is-open .menu-panel a {
+    transition: opacity 0.15s ease;
+  }
+
+  .menu-panel a {
+    transform: none;
+  }
 }
 
 /* Hero */
@@ -995,7 +1111,7 @@ body {
 .flock-strip {
   position: relative;
   left: 50%;
-  width: 100vw;
+  width: calc(100vw - var(--scrollbar, 0px)); /* --scrollbar: set in header.js */
   transform: translateX(-50%);
   overflow: hidden;
   padding: 8px 0;
@@ -1167,12 +1283,34 @@ body {
   }
 }
 
-/* "@ParlayPlay" under the name picks up the accent */
-.hero-subtitle-at {
-  color: var(--accent);
-}
 
 /* Keyboard focus everywhere uses the accent */
 :focus-visible {
   outline-color: var(--accent);
+}
+
+/* ParlayPlay's app icon, sitting just before "@ParlayPlay" */
+.hero-subtitle-logo {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin: 0 0 0 5px;
+  border-radius: 4px;
+  vertical-align: -2px;
+}
+
+/* "Book a call": the menu's main action, in the accent */
+.menu-panel a.menu-cta {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.25);
+}
+
+.menu-panel a.menu-cta:hover {
+  background: var(--button-bg);
+  color: var(--button-text);
+}
+
+:root[data-theme="dark"] .menu-panel a.menu-cta {
+  color: #0d1a10;
 }

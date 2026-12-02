@@ -23,26 +23,47 @@
     });
   }
 
+  // 100vw includes the scrollbar, so full-width strips use
+  // calc(100vw - var(--scrollbar)) to never make the page scroll sideways.
+  var setScrollbar = function () {
+    root.style.setProperty("--scrollbar", window.innerWidth - root.clientWidth + "px");
+  };
+  setScrollbar();
+  window.addEventListener("resize", setScrollbar);
+  window.addEventListener("load", setScrollbar);
+
   // Menu dropdown
   var menuButton = document.querySelector("[data-menu-button]");
   var menuPanel = menuButton && document.getElementById(menuButton.getAttribute("aria-controls"));
   if (menuButton && menuPanel) {
+    // The animation is all CSS, keyed off .menu.is-open; each link gets its
+    // place in the stack (--i) so they spring out and tuck back in turn.
+    var menu = menuButton.closest(".menu") || menuButton.parentNode;
+    var links = Array.prototype.slice.call(menuPanel.querySelectorAll("a"));
+    links.forEach(function (link, i) {
+      link.style.setProperty("--i", i);
+      link.style.setProperty("--n", links.length);
+    });
+    menuPanel.hidden = false;
+    menuPanel.inert = true;
+    var isOpen = function () { return menu.classList.contains("is-open"); };
     var setOpen = function (open) {
+      menu.classList.toggle("is-open", open);
       menuButton.setAttribute("aria-expanded", String(open));
-      menuPanel.hidden = !open;
+      menuPanel.inert = !open;
     };
     menuButton.addEventListener("click", function (event) {
       event.stopPropagation();
-      setOpen(menuPanel.hidden);
+      setOpen(!isOpen());
     });
     menuPanel.addEventListener("click", function (event) {
       if (event.target.closest("a")) setOpen(false);
     });
     document.addEventListener("click", function (event) {
-      if (!menuPanel.hidden && !menuPanel.contains(event.target)) setOpen(false);
+      if (isOpen() && !menuPanel.contains(event.target)) setOpen(false);
     });
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && !menuPanel.hidden) {
+      if (event.key === "Escape" && isOpen()) {
         setOpen(false);
         menuButton.focus();
       }

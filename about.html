@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Nicolas Rocha</title>
+  <meta name="description" content="About Nicolas Rocha: product designer, what he does, where he's worked, and a few favorite things.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=56">
+  <link rel="stylesheet" href="about.css?v=10">
+</head>
+<body class="about-page">
+
+  <div class="page">
+
+    <header class="site-header">
+      <a class="logo" href="index.html" aria-label="Nicolas Rocha, home">
+        <img src="images/cbi_chicken.png" alt="" width="29" height="29">
+      </a>
+
+      <div class="header-right">
+        <button class="icon-button theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" data-theme-toggle>
+          <img src="images/icons/moon.svg" alt="" width="15" height="15">
+        </button>
+
+        <div class="menu">
+          <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-button>
+            Menu <span class="menu-lines" aria-hidden="true"></span>
+          </button>
+          <nav class="menu-panel" id="site-menu" hidden>
+            <a href="index.html#work">Work</a>
+            <a href="about.html" aria-current="page">About</a>
+            <!-- TODO: Replace # with a link to your resume PDF. -->
+            <a href="#" target="_blank" rel="noopener">Resume</a>
+            <a href="mailto:nicolasrocha6@gmail.com">Contact</a>
+            <!-- TODO: Replace # with your booking link (Calendly, Cal.com…). -->
+            <a class="menu-cta" href="#" target="_blank" rel="noopener">Book a call</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="about">
+
+      <h1 class="visually-hidden">About Nicolas Rocha</h1>
+
+      <!-- Photo reel: a row of photos, all one height and each as wide as its own
+           shape, drifting slowly. Drag or swipe to move it; it picks the drift back
+           up when you let go. Click a photo to open it large (data-full, if set, is
+           a sharper copy loaded only then). Set --ratio to the photo's width / height. Photos live
+           in images/about/ (800px WebP). about.js copies the row so it loops. -->
+      <div class="about-reel" data-about-reel>
+        <ul class="about-reel-track" aria-label="Photos and art">
+          <li style="--ratio: 600 / 800">
+            <img src="images/about/dinner.webp" alt="Nicolas smiling at a holiday dinner, in a green sweater." width="600" height="800" loading="lazy" decoding="async" draggable="false">
+            <p>Holiday dinner</p>
+          </li>
+          <li style="--ratio: 600 / 750">
+            <img src="images/about/cheetah.webp" alt="A cheetah standing on a grassy mound, with an acacia tree blurred behind it." width="600" height="750" loading="lazy" decoding="async" draggable="false">
+            <p>Cheetah, on safari</p>
+          </li>
+          <li style="--ratio: 800 / 600">
+            <img src="images/about/soccer.webp" alt="Nicolas with his intramural soccer team, all in champion shirts on the field." width="800" height="600" loading="lazy" decoding="async" draggable="false">
+            <p>Intramural soccer champions</p>
+          </li>
+          <li style="--ratio: 600 / 751">
+            <img src="images/about/painting-boot.webp" data-full="images/about/painting-boot-large.webp" alt="An oil painting of a cowboy boot holding yellow flowers, with a pear beside it on a blue table." width="600" height="751" loading="lazy" decoding="async" draggable="false">
+            <p>Oil painting: boot and flowers</p>
+          </li>
+          <li style="--ratio: 600 / 800">
+            <img src="images/about/armchair.webp" alt="Nicolas sitting back in a big leather armchair, wearing a cap." width="600" height="800" loading="lazy" decoding="async" draggable="false">
+          </li>
+          <li style="--ratio: 800 / 600">
+            <img src="images/about/lake.webp" alt="A selfie on a pedal boat on a lake, both in life jackets." width="800" height="600" loading="lazy" decoding="async" draggable="false">
+          </li>
+          <li style="--ratio: 640 / 712">
+            <img src="images/about/ink-rat.webp" data-full="images/about/ink-rat-large.webp" alt="An ink drawing of a wide-eyed rat hanging from parachute straps." width="640" height="712" loading="lazy" decoding="async" draggable="false">
+            <p>Ink: rat on a parachute</p>
+          </li>
+          <li style="--ratio: 1536 / 2048">
+            <img src="images/amazon/hero.jpg" alt="Nicolas in an Amazon Summer 2025 hoodie, looking out over Austin." width="1536" height="2048" loading="lazy" decoding="async" draggable="false">
+            <p>Summer at Amazon, Austin</p>
+          </li>
+          <li style="--ratio: 520 / 835">
+            <img src="images/about/banquet.webp" alt="Nicolas dressed up with two friends at a banquet." width="520" height="835" loading="lazy" decoding="async" draggable="false">
+          </li>
+          <li style="--ratio: 640 / 674">
+            <img src="images/about/painting-cups.webp" data-full="images/about/painting-cups-large.webp" alt="A loose oil study of a black mug and stacked white cups against a bright blue background." width="640" height="674" loading="lazy" decoding="async" draggable="false">
+            <p>Oil study: cups</p>
+          </li>
+          <li style="--ratio: 600 / 682">
+            <img src="images/about/safari.webp" alt="Nicolas giving a thumbs up with a group in front of a safari truck." width="600" height="682" loading="lazy" decoding="async" draggable="false">
+            <p>On safari</p>
+          </li>
+          <li style="--ratio: 600 / 750">
+            <img src="images/about/lioness.webp" alt="A lioness resting her head on the ground among purple wildflowers." width="600" height="750" loading="lazy" decoding="async" draggable="false">
+            <p>Lioness, mid-nap</p>
+          </li>
+          <li style="--ratio: 600 / 800">
+            <img src="images/about/team-lunch.webp" alt="A long lunch table with a group of coworkers smiling at the camera." width="600" height="800" loading="lazy" decoding="async" draggable="false">
+          </li>
+          <li style="--ratio: 800 / 601">
+            <img src="images/about/illustration-scifi.webp" data-full="images/about/illustration-scifi-large.webp" alt="A colorful digital illustration of aliens in a desert canyon, one aiming a ray gun, with creatures and a fallen astronaut around them." width="800" height="601" loading="lazy" decoding="async" draggable="false">
+          </li>
+          <li style="--ratio: 600 / 800">
+            <img src="images/about/dog.webp" alt="Logan, a small fluffy dog, sitting on a towel, looking up at the camera." width="600" height="800" loading="lazy" decoding="async" draggable="false">
+            <p>Logan</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="about-story">
+        <div class="about-story-text">
+          <p>I got into UX because it combined the two things I love: art and problem solving.</p>
+          <p>I've been in the field for four years, and it's changed a lot since I started. With AI tools, I can finally build what I imagine, faster than ever.</p>
+          <p>I can't wait to see what I make next.</p>
+          <p class="about-sign">Nicolas</p>
+        </div>
+        <img class="about-doodle" src="images/cbi_chicken.png" alt="" width="29" height="29">
+      </div>
+
+      <div class="about-outro-actions">
+        <!-- TODO: Replace # with your booking link (Calendly, Cal.com…). -->
+        <a class="about-btn about-btn--primary" href="#" target="_blank" rel="noopener">Book a call</a>
+        <a class="about-btn" href="mailto:nicolasrocha6@gmail.com">Email me</a>
+      </div>
+
+    </main>
+
+    <section class="flock" aria-label="Chickens from the guest book">
+      <p class="flock-label"><a href="index.html#guestbook">Draw yours &rarr;</a></p>
+      <div class="flock-strip" data-flock-strip></div>
+    </section>
+
+    <footer class="site-footer">
+      <p>© Nicolas Rocha</p>
+      <nav class="footer-links" aria-label="Contact and profiles">
+        <a href="mailto:nicolasrocha6@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/nicolas-rocha-9a773721a" target="_blank" rel="noopener">LinkedIn</a>
+        <!-- TODO: Replace # with your X profile URL. -->
+        <a href="#">X</a>
+        <a href="https://github.com/nicolasrocha6" target="_blank" rel="noopener">GitHub</a>
+        <!-- TODO: Replace # with a link to your resume PDF. -->
+        <a href="#">Resume</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script src="header.js?v=10" defer></script>
+  <script src="flock.js?v=3" defer></script>
+  <script src="about.js?v=8" defer></script>
+</body>
+</html>

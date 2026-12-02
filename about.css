@@ -1,0 +1,355 @@
+/* About page: a drifting reel of captioned photos, a few lines of
+   story with a signature, and two ways to get in touch. Builds on styles.css. */
+
+.about-page {
+  --mono: "DM Mono", ui-monospace, monospace;
+}
+
+.about {
+  max-width: 800px;
+  margin: 0 auto;
+  padding-top: 96px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.about p {
+  margin: 0;
+}
+
+.about-hello {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Story: a few short paragraphs, a signature, and a doodle off to the side */
+.about-story {
+  display: grid;
+  grid-template-columns: 1fr 160px;
+  align-items: center;
+  gap: 40px;
+  margin-top: 72px;
+}
+
+.about-story-text {
+  max-width: 600px;
+}
+
+.about-story-text p {
+  color: var(--subtle);
+}
+
+.about-story-text p + p {
+  margin-top: 14px;
+}
+
+.about-sign {
+  margin-top: 28px !important;
+  font-family: "Caveat", cursive;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--text) !important;
+}
+
+.about-doodle {
+  justify-self: center;
+  width: 96px;
+  height: auto;
+  opacity: 0.9;
+  image-rendering: pixelated;
+}
+
+:root[data-theme="dark"] .about-doodle {
+  filter: invert(1);
+}
+
+/* Two ways to get in touch */
+.about-outro-actions {
+  display: flex;
+  gap: 10px;
+  margin: 40px 0 72px;
+}
+
+.about-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 14px;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1px var(--border);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.about-btn:hover {
+  background: var(--button-bg);
+  color: var(--button-text);
+}
+
+.about-btn--primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .about-btn--primary {
+  color: #0d1a10;
+}
+
+@media (max-width: 760px) {
+  .about {
+    padding-top: 56px;
+  }
+
+  .about-story {
+    grid-template-columns: 1fr;
+    margin-top: 48px;
+  }
+
+  .about-doodle {
+    display: none;
+  }
+}
+
+
+/* Heading for screen readers only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Photo reel: full width, every photo the same height and as wide as its own
+   shape. about.js moves the track (drift, drag, fling); edges fade into the page. */
+.about-reel {
+  --reel-h: 300px;
+  --reel-gap: 14px;
+  position: relative;
+  left: 50%;
+  width: calc(100vw - var(--scrollbar, 0px)); /* --scrollbar: set in header.js */
+  padding: 16px 0 8px;
+  overflow: hidden;
+  transform: translateX(-50%);
+  cursor: grab;
+  touch-action: pan-y; /* vertical swipes still scroll the page */
+  user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.about-reel.is-dragging {
+  cursor: grabbing;
+}
+
+.about-reel-track {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--reel-gap);
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  will-change: transform;
+}
+
+.about-reel li {
+  flex: none;
+  width: calc(var(--reel-h) * (var(--ratio, 1)));
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+
+.about-reel img {
+  display: block;
+  width: 100%;
+  height: var(--reel-h);
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--panel);
+  box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+.about-reel li p {
+  margin-top: 10px !important;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* Hovering a photo lifts it a little (the reel keeps moving) */
+.about-reel:not(.is-dragging) li:hover {
+  transform: translateY(-6px);
+}
+
+@media (max-width: 760px) {
+  .about-reel {
+    --reel-h: 220px;
+    --reel-gap: 10px;
+  }
+}
+
+/* Photos open in a lightbox */
+.about-reel li:not([aria-hidden]) {
+  cursor: zoom-in;
+}
+
+.about-reel.is-dragging li {
+  cursor: grabbing;
+}
+
+.about-reel li:focus-visible {
+  outline: none;
+}
+
+.about-reel li:focus-visible img {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f3f2ee;
+  overflow: hidden;
+}
+
+.lightbox::backdrop {
+  background: rgba(12, 13, 12, 0.88);
+  backdrop-filter: blur(6px);
+}
+
+.lightbox[open] {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  animation: lightbox-in 0.25s ease;
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.lightbox-stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 56px 72px 0;
+  touch-action: pan-y;
+}
+
+.lightbox-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 140px);
+  border-radius: 6px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  user-select: none;
+  -webkit-user-drag: none;
+  animation: lightbox-swap 0.3s cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+
+@keyframes lightbox-swap {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+.lightbox-caption {
+  min-height: 52px;
+  margin: 0;
+  padding: 16px 16px 20px;
+  font-size: 14px;
+  text-align: center;
+  color: #c9ccc6;
+}
+
+.lightbox-count {
+  margin-left: 10px;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 11px;
+  color: #8d928b;
+}
+
+.lightbox-btn {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.lightbox-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.lightbox-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.lightbox-close {
+  top: 16px;
+  right: 16px;
+}
+
+.lightbox-prev,
+.lightbox-next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-prev {
+  left: 16px;
+}
+
+.lightbox-next {
+  right: 16px;
+}
+
+@media (max-width: 760px) {
+  .lightbox-stage {
+    padding: 64px 12px 0;
+  }
+
+  .lightbox-prev,
+  .lightbox-next {
+    top: auto;
+    bottom: 12px;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox[open],
+  .lightbox-stage img {
+    animation: none;
+  }
+}
