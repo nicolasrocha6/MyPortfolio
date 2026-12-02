@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=58">
+  <link rel="stylesheet" href="styles.css?v=59">
   <link rel="stylesheet" href="guestbook.css?v=13">
 </head>
 <body>
@@ -154,54 +154,6 @@
         </div>
       </section>
 
-      <!-- Lately: photos and videos from outside work, in a cover-flow carousel -->
-      <section class="section lately" id="about" aria-labelledby="lately-title">
-        <div class="lately-head">
-          <h2 class="lately-title" id="lately-title">Lately</h2>
-          <p class="lately-sub">Outside of work</p>
-          <p class="flow-caption" data-flow-caption aria-live="polite"></p>
-        </div>
-        <div class="flow" data-flow>
-          <!-- Each card is one moment. data-title and data-meta fill the numbered index and caption.
-               Videos live in videos/lately/ (portrait works best). Only the middle card's video plays. -->
-          <div class="flow-viewport">
-            <div class="flow-stage" data-flow-stage>
-              <figure class="flow-card" data-flow-card data-title="Orange march" data-meta="00:15">
-                <div class="flow-media">
-                  <video src="videos/lately/orange-march.mp4" muted loop playsinline preload="none" poster="videos/posters/lately-orange-march.webp" aria-hidden="true"></video>
-                </div>
-              </figure>
-              <figure class="flow-card" data-flow-card data-title="Driving range" data-meta="00:15">
-                <div class="flow-media">
-                  <video src="videos/lately/driving-range.mp4?v=2" muted loop playsinline preload="none" poster="videos/posters/lately-driving-range.webp" aria-hidden="true"></video>
-                </div>
-              </figure>
-              <figure class="flow-card" data-flow-card data-title="Juggling" data-meta="00:15">
-                <div class="flow-media">
-                  <video src="videos/lately/juggling.mp4?v=2" muted loop playsinline preload="none" poster="videos/posters/lately-juggling.webp" aria-hidden="true"></video>
-                </div>
-              </figure>
-              <figure class="flow-card" data-flow-card data-title="Canoe battle" data-meta="00:04">
-                <div class="flow-media">
-                  <video src="videos/lately/canoe-battle.mp4" muted loop playsinline preload="none" poster="videos/posters/lately-canoe-battle.webp" aria-hidden="true"></video>
-                </div>
-              </figure>
-              <figure class="flow-card" data-flow-card data-title="Rooftop" data-meta="00:15">
-                <div class="flow-media">
-                  <video src="videos/lately/rooftop.mp4?v=2" muted loop playsinline preload="none" poster="videos/posters/lately-rooftop.webp" aria-hidden="true"></video>
-                </div>
-              </figure>
-              <figure class="flow-card" data-flow-card data-title="Safari" data-meta="00:16">
-                <div class="flow-media">
-                  <video src="videos/lately/safari.mp4?v=2" muted loop playsinline preload="none" poster="videos/posters/lately-safari.webp" aria-hidden="true" style="object-position: 30% center"></video>
-                </div>
-              </figure>
-            </div>
-          </div>
-          <ol class="flow-index" data-flow-index aria-label="Lately moments"></ol>
-        </div>
-      </section>
-
       <!-- Guest book: visitors draw a chicken on a fresh page. guestbook.js builds the
            book, the page folding and the drawing tools. Drawings are only saved in the
            visitor's own browser for now (mockup). -->
@@ -255,7 +207,6 @@
   <script src="runner.js?v=8" defer></script>
   <script src="header.js?v=10" defer></script>
   <script src="cases.js?v=10" defer></script>
-  <script src="lately.js?v=15" defer></script>
   <script src="flock.js?v=3" defer></script>
   <script src="guestbook.js?v=13" defer></script>
   <script src="peek.js?v=1" defer></script>
