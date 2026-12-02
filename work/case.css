@@ -485,10 +485,6 @@
   }
 }
 
-/* Chicken strip: stop short of the section dial, like the cover */
-.case-page .flock-strip {
-  width: calc(100vw - 2 * var(--rail-room));
-}
 
 /* ---- Shared pieces added for the Amazon and OliviaHealth studies ---- */
 
@@ -2145,4 +2141,103 @@
 /* The site menu sits between the theme toggle and the close button */
 .case-page .site-header .menu {
   margin-left: 12px;
+}
+
+/* "Lights down" into the Pack rips band. As the band approaches, a dark layer
+   over the page fades in with your scroll (case.js sets its opacity), like a
+   theater dimming, until the whole screen matches the band. When the band
+   arrives it gets .is-lit: a spotlight glow turns on behind the heading and the
+   heading rises in. Past the band, the lights come back up. */
+.lights-down {
+  position: fixed;
+  inset: 0;
+  z-index: 3; /* over the page, under the band and the section dial */
+  background: var(--lights-bg, #0f100f);
+  opacity: 0;
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .lights-down {
+  --lights-bg: #050506;
+}
+
+.case-feature[data-spotlight] {
+  z-index: 4; /* stays above the dimming layer */
+}
+
+/* Dark mode: the page is already near-black, so the band goes deeper still;
+   the dimming then reads as the room going fully dark before the spotlight. */
+:root[data-theme="dark"] .case-feature {
+  --feature-bg: #050506;
+}
+
+/* The spotlight: a soft cone of light from above, plus the purple/gold glow,
+   both off until the band arrives. */
+.case-feature[data-spotlight]::before {
+  top: 0;
+  width: min(1300px, 100vw);
+  height: 680px;
+  /* Fade the glow's own box out so no edge ever shows */
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 30%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 30%, #000 45%, transparent 100%);
+  background:
+    radial-gradient(ellipse 26% 45% at 50% 0%, rgba(255, 244, 220, 0.16), transparent),
+    radial-gradient(ellipse 32% 32% at 46% 34%, rgba(151, 71, 255, 0.34), transparent),
+    radial-gradient(ellipse 24% 26% at 60% 40%, rgba(255, 196, 0, 0.2), transparent);
+  opacity: 0;
+  transform: translateX(-50%) scale(0.85);
+  transition: opacity 1.1s ease, transform 1.4s cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+
+.case-feature[data-spotlight].is-lit::before {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+:root[data-theme="dark"] .case-feature[data-spotlight]::before {
+  background:
+    radial-gradient(ellipse 26% 45% at 50% 0%, rgba(255, 244, 220, 0.22), transparent),
+    radial-gradient(ellipse 32% 32% at 46% 34%, rgba(151, 71, 255, 0.46), transparent),
+    radial-gradient(ellipse 24% 26% at 60% 40%, rgba(255, 196, 0, 0.28), transparent);
+}
+
+/* The heading waits in the dark, then rises in when the light comes on */
+.case-feature[data-spotlight] > .case-label,
+.case-feature[data-spotlight] > .case-feature-title,
+.case-feature[data-spotlight] > .case-feature-lede {
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.25, 1),
+    filter 0.9s ease;
+}
+
+.case-feature[data-spotlight].is-armed:not(.is-lit) > .case-label,
+.case-feature[data-spotlight].is-armed:not(.is-lit) > .case-feature-title,
+.case-feature[data-spotlight].is-armed:not(.is-lit) > .case-feature-lede {
+  opacity: 0;
+  transform: translateY(16px);
+  filter: blur(6px);
+}
+
+.case-feature[data-spotlight].is-lit > .case-feature-title {
+  transition-delay: 0.25s;
+}
+
+.case-feature[data-spotlight].is-lit > .case-feature-lede {
+  transition-delay: 0.4s;
+}
+
+.case-feature[data-spotlight].is-lit > .case-label {
+  transition-delay: 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lights-down {
+    display: none;
+  }
+
+  .case-feature[data-spotlight]::before,
+  .case-feature[data-spotlight] > * {
+    transition: none;
+  }
 }

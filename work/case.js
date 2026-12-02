@@ -789,3 +789,53 @@
     }
   });
 })();
+
+// "Lights down" into the Pack rips band (styles in case.css). A fixed dark layer
+// fades in as the band's top edge rises from the bottom of the screen to near
+// the top, so the page dims with your scroll. When the band arrives it's lit:
+// the spotlight turns on and the heading rises in. As the band's bottom edge
+// leaves, the layer fades back out. With reduced motion there's no dimming and
+// the band is simply lit.
+(function () {
+  var band = document.querySelector("[data-spotlight]");
+  if (!band) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    band.classList.add("is-lit");
+    return;
+  }
+  band.classList.add("is-armed"); // the heading waits for the light only when JS runs
+
+  var layer = document.createElement("div");
+  layer.className = "lights-down";
+  layer.setAttribute("aria-hidden", "true");
+  // Put it next to the band so both share a stacking context (a wrapper higher
+  // up starts its own), letting the band sit above it.
+  band.parentNode.insertBefore(layer, band);
+
+  var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
+  var ticking = false;
+
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight;
+    var r = band.getBoundingClientRect();
+    // In: 0 when the band's top is at the bottom of the screen, 1 at 25% from the top.
+    var down = clamp((vh - r.top) / (vh * 0.75));
+    // Out: the lights come back up as the band's bottom passes the middle.
+    var up = clamp((vh * 0.6 - r.bottom) / (vh * 0.4));
+    var dim = down * (1 - up);
+    // Ease it so the room darkens slowly at first, then settles.
+    layer.style.opacity = (dim * dim * (3 - 2 * dim)).toFixed(3);
+    band.classList.toggle("is-lit", r.top < vh * 0.35 && r.bottom > vh * 0.3);
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  update();
+})();

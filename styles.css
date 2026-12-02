@@ -855,99 +855,6 @@ body {
   }
 }
 
-/* Chicken strip: a thin row of guest book chickens drifting along near the
-   bottom of every page (built by flock.js). Just the drawings, at half
-   opacity, so they read as decoration. Hovering pauses the row. */
-.flock {
-  margin-top: 96px;
-}
-
-.flock-label {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin: 0 0 14px;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.flock-label a {
-  margin-left: auto;
-  color: var(--text);
-  text-decoration: none;
-}
-
-.flock-label a:hover {
-  text-decoration: underline;
-}
-
-.flock-strip {
-  position: relative;
-  left: 50%;
-  width: calc(100vw - var(--scrollbar, 0px)); /* --scrollbar: set in header.js */
-  transform: translateX(-50%);
-  overflow: hidden;
-  padding: 8px 0;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-}
-
-.flock-track {
-  display: flex;
-  gap: 16px;
-  width: max-content;
-  margin: 0;
-  padding: 0 0 0 16px;
-  list-style: none;
-}
-
-.flock-track.is-moving {
-  animation: flock-drift var(--flock-duration, 40s) linear infinite;
-}
-
-.flock-strip:hover .flock-track {
-  animation-play-state: paused;
-}
-
-@keyframes flock-drift {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.flock-chicken {
-  flex: none;
-  width: 96px;
-  opacity: 0.5;
-  transform: rotate(-3deg);
-  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.25, 1);
-}
-
-.flock-chicken:nth-child(even) {
-  transform: rotate(3deg) translateY(4px);
-}
-
-.flock-chicken:hover {
-  transform: translateY(-5px) rotate(0);
-}
-
-.flock-chicken img {
-  display: block;
-  width: 96px;
-  height: 76px;
-  object-fit: contain;
-}
-
-/* Drawings are dark gray ink, so flip them light in dark mode */
-:root[data-theme="dark"] .flock-chicken img {
-  filter: invert(1);
-}
-
-/* Reduced motion: a still row that scrolls sideways instead */
-.flock-strip.is-still {
-  overflow-x: auto;
-}
-
 /* Footer: copyright on the left, contact links on the right */
 .site-footer {
   display: flex;
@@ -1154,4 +1061,113 @@ body {
     font-weight: 500;
     vertical-align: 2px;
   }
+}
+
+/* About preview under the case studies: a photo and one line, linking to the
+   About page. The photo straightens and the arrow nudges on hover. */
+.about-teaser {
+  padding-top: 96px;
+}
+
+.about-teaser-link {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.about-teaser-photo {
+  flex: none;
+  width: 132px;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.45);
+  transform: rotate(-3deg);
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+
+.about-teaser-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-teaser-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 460px;
+}
+
+.about-teaser-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.about-teaser-line {
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.about-teaser-more {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.about-teaser-more span {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.about-teaser-link:hover .about-teaser-photo,
+.about-teaser-link:focus-visible .about-teaser-photo {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.about-teaser-link:hover .about-teaser-more span,
+.about-teaser-link:focus-visible .about-teaser-more span {
+  transform: translateX(4px);
+}
+
+.about-teaser-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 14px;
+}
+
+@media (max-width: 560px) {
+  .about-teaser-link {
+    gap: 18px;
+  }
+
+  .about-teaser-photo {
+    width: 96px;
+  }
+
+  .about-teaser-line {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-teaser-photo,
+  .about-teaser-more span {
+    transition: none;
+  }
+}
+
+/* A still logo in an inset tile (Amazon): sized like the video it replaced */
+.case--inset .case-media img.case-inset-logo {
+  position: static;
+  width: 62%;
+  height: auto;
+  translate: none;
+  -webkit-mask-image: none;
+  mask-image: none;
 }
