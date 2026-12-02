@@ -30,6 +30,7 @@
   var cardW = 0;
   var maxVisible = 3;
   var lastInteraction = 0;
+  var videosReady = false; // set once the videos are allowed to load (below)
 
   // Build the numbered index from each card's data-title and data-meta.
   var tabs = cards.map(function (card, i) {
@@ -122,7 +123,7 @@
         // Only the middle card's video plays.
         var video = card.querySelector("video");
         if (!video) return;
-        if (i === active && !reduceMotion) {
+        if (i === active && !reduceMotion && videosReady) {
           var attempt = video.play();
           if (attempt && attempt.catch) attempt.catch(function () {});
         } else {
@@ -285,25 +286,32 @@
   flow.addEventListener("pointerleave", function () { holding = false; });
   flow.addEventListener("focusin", function () { holding = true; });
   flow.addEventListener("focusout", function () { holding = false; });
+  // Videos show only their poster until the intro animation has finished AND the
+  // carousel is near the screen; then they load, and the middle one plays. That
+  // keeps the page's opening animation smooth on a first visit.
+  var INTRO_MS = reduceMotion ? 0 : 2300;
+  function loadVideos() {
+    if (videosReady) return;
+    videosReady = true;
+    cards.forEach(function (card) {
+      var video = card.querySelector("video");
+      if (video) video.preload = "auto";
+    });
+    active = -1; // re-run the play/pause pass now that videos are loading
+    dirty = true;
+  }
   if ("IntersectionObserver" in window) {
-    // Videos only fetch their first frame until the carousel is near the screen,
-    // then load fully so the side cards show a picture and the middle one plays.
-    var loaded = false;
     new IntersectionObserver(
       function (entries) {
         onScreen = entries[0].isIntersecting;
-        if (onScreen && !loaded) {
-          loaded = true;
-          cards.forEach(function (card) {
-            var video = card.querySelector("video");
-            if (video) video.preload = "auto";
-          });
-          active = -1; // re-run the play/pause pass now that videos are loading
-          dirty = true;
+        if (onScreen && !videosReady) {
+          setTimeout(loadVideos, Math.max(0, INTRO_MS - performance.now()));
         }
       },
       { rootMargin: "300px 0px" }
     ).observe(flow);
+  } else {
+    setTimeout(loadVideos, INTRO_MS);
   }
   if (!reduceMotion) {
     setInterval(function () {
