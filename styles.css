@@ -1314,3 +1314,71 @@ body {
 :root[data-theme="dark"] .menu-panel a.menu-cta {
   color: #0d1a10;
 }
+
+/* A case study that isn't ready: not a link; hovering dims it and shows a pill */
+.case--soon {
+  cursor: default;
+}
+
+.case--soon::before {
+  content: attr(data-soon);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(20, 22, 20, 0.78);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, calc(-50% + 6px));
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.25, 1);
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+}
+
+.case--soon:hover::before {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.case--soon .case-media video,
+.case--soon .case-media img {
+  transition: filter 0.3s ease;
+}
+
+.case--soon:hover .case-media video,
+.case--soon:hover .case-media img {
+  transform: none;
+  filter: saturate(0.6) brightness(0.85);
+}
+
+/* Screen readers (and touch screens, which can't hover) get the words in the title */
+.case-soon-tag {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (hover: none) {
+  .case-soon-tag {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 11px;
+    font-weight: 500;
+    vertical-align: 2px;
+  }
+}
