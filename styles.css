@@ -126,7 +126,8 @@ a {
 }
 
 .theme-toggle img,
-.tool-logos img[alt="GitHub"] {
+.tool-logos img[alt="GitHub"],
+.tool-logos img[alt="Vercel"] {
   filter: var(--icon-filter);
 }
 

@@ -24,12 +24,8 @@
   letter-spacing: -0.01em;
 }
 
-/* Story: a few short paragraphs, a signature, and a doodle off to the side */
+/* Story: a few short paragraphs and a signature */
 .about-story {
-  display: grid;
-  grid-template-columns: 1fr 160px;
-  align-items: center;
-  gap: 40px;
   margin-top: 72px;
 }
 
@@ -45,25 +41,6 @@
   margin-top: 14px;
 }
 
-.about-sign {
-  margin-top: 28px !important;
-  font-family: "Caveat", cursive;
-  font-size: 30px;
-  line-height: 1;
-  color: var(--text) !important;
-}
-
-.about-doodle {
-  justify-self: center;
-  width: 96px;
-  height: auto;
-  opacity: 0.9;
-  image-rendering: pixelated;
-}
-
-:root[data-theme="dark"] .about-doodle {
-  filter: invert(1);
-}
 
 /* Two ways to get in touch */
 .about-outro-actions {
@@ -107,12 +84,7 @@
   }
 
   .about-story {
-    grid-template-columns: 1fr;
     margin-top: 48px;
-  }
-
-  .about-doodle {
-    display: none;
   }
 }
 

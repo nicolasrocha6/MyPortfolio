@@ -56,7 +56,9 @@
   background: var(--panel);
 }
 
-.case-hero video {
+.case-hero video,
+.case-hero img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
