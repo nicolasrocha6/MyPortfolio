@@ -839,3 +839,77 @@
   window.addEventListener("resize", onScroll);
   update();
 })();
+
+// 3D pack reveal. Nothing loads until you press play: then the reveal (its own
+// WebGL page, in play/pack-reveal/) runs in an iframe in the poster's place.
+// Phones and touch screens get it full screen, so swipes rip the pack instead
+// of fighting the page's scroll. Inline, it's paused whenever it's scrolled out
+// of view, so it never costs anything while you read.
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll("[data-reveal3d]"), function (box) {
+    var start = box.querySelector("[data-reveal3d-start]");
+    var frame = null;
+    var overlay = null;
+    var visible = true;
+
+    function send(action) {
+      if (frame && frame.contentWindow) frame.contentWindow.postMessage({ packReveal: action }, "*");
+    }
+
+    function fullScreen() {
+      return window.matchMedia && window.matchMedia("(max-width: 700px), (pointer: coarse)").matches;
+    }
+
+    function play() {
+      if (frame) return;
+      frame = document.createElement("iframe");
+      frame.src = box.getAttribute("data-src");
+      frame.title = "3D pack opening: swipe across the top of the pack to rip it";
+      frame.allow = "autoplay; fullscreen";
+      frame.addEventListener("load", function () {
+        if (!overlay && !visible) send("pause");
+        frame.focus({ preventScroll: true }); // keys go to the reveal, the page stays put
+      });
+      if (fullScreen()) {
+        overlay = document.createElement("div");
+        overlay.className = "reveal3d-overlay";
+        overlay.setAttribute("role", "dialog");
+        overlay.setAttribute("aria-label", "3D pack opening");
+        var close = document.createElement("button");
+        close.className = "reveal3d-close";
+        close.type = "button";
+        close.setAttribute("aria-label", "Close the 3D pack opening");
+        close.textContent = "×";
+        close.addEventListener("click", stop);
+        overlay.appendChild(frame);
+        overlay.appendChild(close);
+        document.body.appendChild(overlay);
+        document.documentElement.classList.add("reveal3d-open");
+      } else {
+        box.appendChild(frame);
+        box.classList.add("is-playing");
+      }
+    }
+
+    function stop() {
+      if (overlay) overlay.remove(); // frees the WebGL context
+      else if (frame) frame.remove();
+      frame = overlay = null;
+      box.classList.remove("is-playing");
+      document.documentElement.classList.remove("reveal3d-open");
+      start.focus({ preventScroll: true });
+    }
+
+    start.addEventListener("click", play);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && overlay) stop();
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (!overlay) send(visible ? "resume" : "pause");
+      }, { threshold: 0.05 }).observe(box);
+    }
+  });
+})();
