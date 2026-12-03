@@ -648,18 +648,13 @@ body {
   }
 }
 
-/* Sky colors sampled from the ParlayPlay recording's left and right edges */
+/* Featured tile: a pack-rip recording on black, filling the tile */
 .case.case--featured {
-  background:
-    linear-gradient(to right, rgba(139, 201, 252, 0) 45%, #8bc9fc 60%),
-    linear-gradient(to bottom, #eef9fb, #c3e5fd 50%, #64b6fc);
+  background: #000;
 }
 
 .case--featured .case-media .case-main {
-  position: relative;
-  object-fit: contain;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  object-fit: cover;
 }
 
 .case--featured::after {
