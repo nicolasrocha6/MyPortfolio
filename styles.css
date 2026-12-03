@@ -648,7 +648,7 @@ body {
   }
 }
 
-/* Featured tile: a pack-rip recording on black, filling the tile */
+/* Featured tile: the case study's hero image on black, filling the tile */
 .case.case--featured {
   background: #000;
 }
@@ -657,9 +657,34 @@ body {
   object-fit: cover;
 }
 
-.case--featured::after {
-  inset: 50% 0 0;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.55));
+/* Pack Reveal tile: the square recording, pinned to the top so the card stays in
+   view and the value text under it (which the caption would cover) is cropped off */
+.case.case--pack {
+  background: #000;
+}
+
+.case--pack .case-media video {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  height: auto;
+  translate: -50% 0;
+}
+
+@media (min-width: 1101px) {
+  .case--pack .case-media video {
+    width: 155%;
+    top: -6%;
+  }
+}
+
+/* Darker in the bottom-left, where the caption sits over the light phone */
+.case.case--featured::after {
+  inset: 0;
+  background:
+    linear-gradient(to top right, rgba(0, 0, 0, 0.85) 8%, rgba(0, 0, 0, 0) 55%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.45));
 }
 
 .case--featured .case-caption {

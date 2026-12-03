@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=63">
+  <link rel="stylesheet" href="styles.css?v=67">
 </head>
 <body>
 
@@ -105,10 +105,7 @@
         <div class="case-grid" data-reveal style="--d:1550ms">
           <a class="case case--featured" href="work/parlayplay.html">
             <div class="case-media">
-              <video class="case-main" poster="videos/posters/pack-rip.webp?v=5" muted loop playsinline preload="none" aria-hidden="true">
-                <source src="videos/pack-rip.av1.mp4?v=5" type='video/mp4; codecs="av01.0.09M.10"'>
-                <source src="videos/pack-rip.mp4?v=7" type="video/mp4">
-              </video>
+              <img class="case-main" src="images/parlayplay/hero.webp?v=2" alt="" width="2080" height="1040" decoding="async">
             </div>
             <div class="case-caption">
               <p class="case-tag">Current</p>
@@ -116,7 +113,21 @@
               <p class="case-desc">Spearheaded feature design that generates <strong>~$500k monthly revenue.</strong></p>
             </div>
           </a>
-          <a class="case case--inset case--tall" style="--case-bg: #000" href="work/amazon.html">
+          <!-- A personal experiment, kept apart from the ParlayPlay work -->
+          <a class="case case--tall case--pack" href="play/pack-reveal/index.html?back=..%2F..%2Findex.html%23work">
+            <div class="case-media">
+              <video poster="videos/posters/pack-rip-square.webp" muted loop playsinline preload="none" aria-hidden="true">
+                <source src="videos/pack-rip-square.av1.mp4" type='video/mp4; codecs="av01.0.09M.10"'>
+                <source src="videos/pack-rip-square.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="case-caption">
+              <p class="case-tag">Experiment</p>
+              <h3 class="case-title">Pack Reveal</h3>
+              <p class="case-desc">A 3D pack opening built in three.js. Rip one yourself.</p>
+            </div>
+          </a>
+          <a class="case case--inset" style="--case-bg: #000" href="work/amazon.html">
             <div class="case-media">
               <img class="case-inset-logo" src="images/tiles/amazon.webp" alt="" width="800" height="590" decoding="async">
             </div>
@@ -125,16 +136,6 @@
               <p class="case-desc">Increased escalated critical issue visibility to L10 leaders through thoughtful design</p>
             </div>
           </a>
-          <!-- Port: not a link until its case study exists. Hovering shows "Coming soon". -->
-          <div class="case case--soon" data-soon="Coming soon" style="background: #111214">
-            <div class="case-media">
-              <img src="images/tiles/port.webp" alt="" width="984" height="624" decoding="async">
-            </div>
-            <div class="case-caption">
-              <h3 class="case-title">Port <span class="case-soon-tag">Coming soon</span></h3>
-              <p class="case-desc">Simplifying Google Analytics Metrics for Creative Professionals</p>
-            </div>
-          </div>
           <a class="case" href="work/appco.html">
             <div class="case-media">
               <video src="videos/appco.mp4?v=3" poster="videos/posters/appco.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
