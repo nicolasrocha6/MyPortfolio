@@ -97,15 +97,59 @@
     var r = hash(i, 3);
     return r < 0.32 ? 1 : r < 0.56 ? 2 : r < 0.7 ? 3 : r < 0.77 ? 4 : 0;
   };
+  // Dark mode: the sky over the fence is early night (styles.css), with a
+  // pixel crescent moon hanging over the right side.
+  var isDark = function () {
+    return document.documentElement.getAttribute("data-theme") === "dark";
+  };
+  var MOON = [
+    "....#####...",
+    "..####......",
+    ".####.......",
+    ".###........",
+    "####........",
+    "####........",
+    "####........",
+    "####........",
+    ".####......#",
+    ".#####....##",
+    "..#########.",
+    "....#####...",
+  ];
+  var drawMoon = function (w) {
+    var M = 3; // screen pixels per moon pixel
+    var mx = Math.round((w * 0.8) / M) * M, my = 24;
+    // A soft glow: round, in pixels, fading out in a few steps
+    var cx = 6, cy = 6;
+    for (var gy = -6; gy < 18; gy++) {
+      for (var gx = -6; gx < 18; gx++) {
+        var d = Math.hypot(gx + 0.5 - cx, gy + 0.5 - cy);
+        if (d < 6 || d > 12) continue;
+        var a = d < 8 ? 0.09 : d < 10 ? 0.05 : 0.025;
+        dctx.fillStyle = "rgba(236, 232, 200, " + a + ")";
+        dctx.fillRect(mx + gx * M, my + gy * M, M, M);
+      }
+    }
+    for (var r = 0; r < MOON.length; r++) {
+      for (var c = 0; c < MOON[r].length; c++) {
+        if (MOON[r][c] !== "#") continue;
+        // Lit edge bright, inner edge a touch dimmer, so it reads round
+        var inner = c > 0 && MOON[r][c - 1] === "#" && c + 1 < MOON[r].length && MOON[r][c + 1] !== "#";
+        dctx.fillStyle = inner ? "#cfc9a6" : "#f3eed3";
+        dctx.fillRect(mx + c * M, my + r * M, M, M);
+      }
+    }
+  };
   var drawDither = function (now) {
     var w = footer.clientWidth;
     var h = parseFloat(css.getPropertyValue("--dither")) || 72;
-    if (dither.width !== Math.round(w * dpr)) {
+    if (dither.width !== Math.round(w * dpr) || dither.height !== Math.round(h * dpr)) {
       dither.width = Math.round(w * dpr);
       dither.height = Math.round(h * dpr);
     }
     dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     dctx.clearRect(0, 0, w, h);
+    if (isDark()) drawMoon(w);
     dctx.fillStyle = BLACK;
     var grow = function (n) { return Math.round(n * reveal); };
 
@@ -570,6 +614,12 @@
   } else {
     start();
   }
+
+  // Switching themes changes the sky's height and whether the moon is out
+  new MutationObserver(function () {
+    size();
+    if (!running) render(performance.now());
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
   var resizeTimer;
   window.addEventListener("resize", function () {

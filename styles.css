@@ -891,6 +891,21 @@ body {
   cursor: pointer;
 }
 
+/* Dark mode: the strip over the fence is a sky just after sunset, darkest at
+   the top (where it meets the page) and glowing a little at the horizon, so the
+   black fence stands out against it. Taller, to leave room for the moon. */
+:root[data-theme="dark"] .site-footer {
+  --dither: 120px;
+  background: linear-gradient(
+    to bottom,
+    rgba(28, 33, 64, 0) 0,
+    #1c2140 calc(var(--dither) * 0.45),
+    #2a2f58 calc(var(--dither) * 0.8),
+    #3a3a66 var(--dither),
+    var(--bg) var(--dither)
+  );
+}
+
 /* Space for the chicken: its floor is the line under this */
 .footer-ground {
   flex-basis: 100%;

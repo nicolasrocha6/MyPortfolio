@@ -41,6 +41,12 @@
   margin-top: 14px;
 }
 
+/* The closing line reads a step brighter than the story */
+.about-story-text .about-story-close {
+  color: var(--text);
+  font-weight: 500;
+}
+
 
 /* Two ways to get in touch */
 .about-outro-actions {
