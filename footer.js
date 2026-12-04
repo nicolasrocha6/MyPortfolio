@@ -326,7 +326,7 @@
   var beakX = function () { return hen.dir > 0 ? hen.x + (COLS - 1) * P : hen.x; };
 
   var hop = function (now, times) {
-    if (hen.hop > 0 || now - hen.crouchAt < 120) return;
+    if (hen.riding || hen.hop > 0 || now - hen.crouchAt < 120) return;
     hen.hops = times;
     hen.crouchAt = now; // a quick crouch, then up
   };
@@ -334,6 +334,73 @@
     for (var k = 0; k < n; k++) {
       bits.push({ x: x + rand(-3, 3), y: floorY - P, vx: rand(-1, 1) * spread, vy: rand(-36, -12), life: rand(0.3, 0.5), kind: "dust" });
     }
+  };
+
+  // --- The car --------------------------------------------------------------
+  // Feed dropped way over on the other side is too far to walk. The chicken
+  // fumes (stomping, head shaking, steam), a little car pulls up, it hops in,
+  // drives over, hops out and eats. The car drives off on its own.
+  var CP = 2; // screen pixels per car pixel
+  var CCOLS = 44, CROWS = 20, CW = CCOLS * CP, CH = CROWS * CP;
+  var WHEELS = [10, 34], WR = 3.6, WROW = 16;
+  var CAR = { body: "#d6453d", shade: "#9e2f29", glass: "#7fb7d9", glint: "#c4e2f3", tire: "#3a3f3a", hub: "#a3a8a3", lamp: "#f5d76e", tail: "#ff6b5e" };
+  var car = null; // { x, dir, v, state: arrive | wait | drive | leave, spin }
+  var far = function () { return Math.max(300, W * 0.35); };
+  var carBusy = function () { return ["fume", "board", "ride", "alight"].indexOf(hen.mode) !== -1; };
+  var carCell = function (c, r) {
+    // What is at column c, row r of the car (facing right), or null
+    for (var n = 0; n < 2; n++) {
+      var d = Math.hypot(c + 0.5 - WHEELS[n], r + 0.5 - WROW);
+      if (d < WR) return d < 1.6 ? "hub" : "tire";
+      if (d < WR + 1 && r >= 8) return null; // the wheel arch
+    }
+    if (r < 8) {
+      var l = 14 - r, rt = 31 + r;
+      if (c < l || c > rt) return null;
+      if (r === 0 || c === l || c === rt || c === 22 || c === 23) return "body";
+      return c === l + 1 && r < 4 ? "glint" : "glass";
+    }
+    if (r > 15) return null;
+    if (c === 43 && (r === 9 || r === 10)) return "lamp";
+    if (c === 0 && (r === 9 || r === 10)) return "tail";
+    if (r === 15 || (c === 22 && r > 8 && r < 14)) return "shade";
+    if (r === 11 && (c === 25 || c === 26)) return "glint"; // door handle
+    return "body";
+  };
+  var drawCar = function (ctx, now) {
+    var X = Math.round(car.x / CP) * CP;
+    // The body bobs on its springs while driving; the wheels stay down
+    var top = floorY - CH - (car.state === "drive" && car.v > 60 && Math.floor(now / 110) % 2 ? CP : 0);
+    var gx = function (c) { return car.dir > 0 ? X + c * CP : X + (CCOLS - 1 - c) * CP; };
+    for (var r = 0; r < CROWS; r++) {
+      for (var c = 0; c < CCOLS; c++) {
+        var k = carCell(c, r);
+        if (!k) continue;
+        // Wheels stay on the floor while the body bounces
+        var y = r >= 12 && (k === "tire" || k === "hub") ? floorY - CH + r * CP : top + r * CP;
+        ctx.fillStyle = CAR[k];
+        if (k === "hub") {
+          var n = c < 22 ? 0 : 1;
+          // One dark spot on the hub turns with the wheel
+          var a = Math.atan2(r + 0.5 - WROW, c + 0.5 - WHEELS[n]) - car.spin;
+          a = ((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+          if (a < 1.2) ctx.fillStyle = CAR.tire;
+        }
+        ctx.fillRect(gx(c), y, CP, CP);
+        // The chicken's head in the front window
+        if (car.rider && k === "glass") {
+          var hc = c - 24 + 15, hr = r - 2;
+          if (hr >= 0 && hr <= 5 && hc >= 15 && hc < COLS && BODY[hr][hc] === "#") {
+            ctx.fillStyle = hr === EYE[0] && hc === EYE[1] ? BLACK : INK;
+            ctx.fillRect(gx(c), y, CP, CP);
+          }
+        }
+      }
+    }
+  };
+  var callCar = function (now) {
+    var dir = hen.dir;
+    car = { x: dir > 0 ? -CW - 10 : W + 10, dir: dir, v: 0, state: "arrive", spin: 0, rider: false, puffAt: 0 };
   };
 
   var chooseIdle = function (now) {
@@ -359,6 +426,92 @@
     return best;
   };
 
+  var stepCar = function (now, dt) {
+    var center = function () { return car.x + CW / 2; };
+    var driveTo = function (cx, top) {
+      var d = cx - center();
+      var brake = Math.sqrt(2 * 900 * Math.abs(d));
+      car.v = Math.min(top, brake, car.v + 700 * dt);
+      var move = Math.min(Math.abs(d), car.v * dt);
+      car.x += (d > 0 ? 1 : -1) * move;
+      return Math.abs(d) < 1;
+    };
+    // A sideways hop, x from a to b, arcing up h px; returns progress 0..1
+    var jump = function (a, b, ms, h) {
+      var t = Math.min(1, (now - hen.jumpAt) / ms);
+      var e = t * t * (3 - 2 * t);
+      hen.x = a + (b - a) * e;
+      hen.jump = Math.sin(Math.PI * t) * h;
+      hen.jumpUp = t < 0.5;
+      return t;
+    };
+    var clampC = function (cx) { return Math.max(CW / 2, Math.min(W - CW / 2, cx)); };
+    if (car.state === "arrive") {
+      // Pull up just behind the chicken, door level with it
+      if (driveTo(clampC(hen.x + SW / 2 - car.dir * (CW / 2 + SW / 2 - 6)), 420)) {
+        car.v = 0;
+        car.state = "wait";
+        car.waitAt = now;
+        bits.push({ x: center() - 22, y: floorY - CH - 16, vx: 0, vy: -14, life: 1.1, kind: "text", text: "beep beep" });
+      }
+    } else if (car.state === "wait") {
+      if (hen.mode === "fume" && now - car.waitAt > 300) {
+        hen.mode = "board";
+        hen.dir = -car.dir; // turn to the car
+        hen.jumpAt = now;
+        hen.jumpFrom = hen.x;
+      }
+      // Hop over and drop in through the window
+      if (hen.mode === "board" && jump(hen.jumpFrom, center() - SW / 2, 440, 34) >= 0.8) {
+        hen.jump = 0;
+        hen.riding = true;
+        car.rider = true;
+        hen.mode = "ride";
+        car.state = "drive";
+        car.goAt = now + 350; // door shuts, then off
+      }
+    } else if (car.state === "drive") {
+      if (now < car.goAt) return;
+      var food = pellets.indexOf(hen.target) !== -1 ? hen.target : nearestPellet();
+      // Stop so the chicken, hopping out the front, lands just short of the food
+      var goal = food ? food.x - car.dir * (CW / 2 + SW / 2 + 14) : center();
+      if (driveTo(clampC(goal), 560)) {
+        car.v = 0;
+        car.rider = false;
+        hen.riding = false;
+        hen.dir = car.dir;
+        hen.mode = "alight";
+        hen.jumpAt = now;
+        hen.jumpFrom = center() - SW / 2;
+        hen.jumpTo = Math.max(0, Math.min(W - SW, center() - SW / 2 + car.dir * (CW / 2 + SW / 2 - 6)));
+        car.state = "drop";
+      } else {
+        hen.x = center() - SW / 2;
+        if (car.v > 80 && now - car.puffAt > 70) {
+          car.puffAt = now;
+          dust(center() - car.dir * (CW / 2 + 2), 1, 30);
+        }
+      }
+    } else if (car.state === "drop") {
+      if (jump(hen.jumpFrom, hen.jumpTo, 480, 40) >= 1) {
+        hen.jump = 0;
+        hen.landAt = now; // a squash and a puff on landing
+        dust(hen.x + SW / 2, 4, 40);
+        hen.mode = "walk";
+        hen.until = now + 800;
+        car.state = "leave";
+        car.goAt = now + 250;
+      }
+    } else if (car.state === "leave") {
+      if (now < car.goAt) return;
+      // Backs out the way it came, so it never drives through the chicken
+      car.v = Math.min(420, car.v + 500 * dt);
+      car.x -= car.dir * car.v * dt;
+      if (car.x > W + 20 || car.x < -CW - 20) { car = null; return; }
+    }
+    if (car) car.spin += (Math.min(car.v, 150) * dt) / (WR * CP); // past this the hub just blurs
+  };
+
   var step = function (now, dt) {
     // Pellets fall, bounce once, and settle on the floor
     pellets.forEach(function (p) {
@@ -374,7 +527,7 @@
     bits = bits.filter(function (b) {
       b.life -= dt;
       b.x += b.vx * dt;
-      b.vy += (b.kind === "heart" ? -20 : b.kind === "dust" ? 30 : b.kind === "feather" ? 90 : GRAVITY * 0.6) * dt;
+      b.vy += (b.kind === "heart" || b.kind === "text" ? -20 : b.kind === "steam" ? -40 : b.kind === "dust" ? 30 : b.kind === "feather" ? 90 : GRAVITY * 0.6) * dt;
       if (b.kind === "feather") { b.vy = Math.min(b.vy, 40); b.vx *= 1 - dt * 1.5; b.x += Math.sin(b.life * 8 + b.seed) * 0.4; }
       b.y += b.vy * dt;
       if (b.kind === "crumb" && b.y > floorY - P) { b.y = floorY - P; b.vx *= 0.8; }
@@ -399,14 +552,28 @@
     }
 
     // Food beats everything else
-    if (hen.mode !== "eat") {
+    if (hen.mode !== "eat" && !carBusy()) {
       var food = nearestPellet();
-      if (food) { hen.mode = "seek"; hen.target = food; }
+      if (food && !car && hen.hop === 0 && Math.abs(food.x - beakX()) > far() && W > 640) {
+        // Way too far. Fume, then call the car.
+        hen.mode = "fume";
+        hen.fumeAt = now;
+        hen.target = food;
+        hen.dir = food.x > beakX() ? 1 : -1;
+      } else if (food) { hen.mode = "seek"; hen.target = food; }
       else if (hen.mode === "seek") { hen.mode = "walk"; hen.until = now + rand(1500, 3000); }
     }
 
     var speed = 0;
-    if (hen.mode === "seek") {
+    if (car) stepCar(now, dt);
+    if (hen.mode === "fume") {
+      if (Math.random() < dt * 9) {
+        bits.push({ x: hen.x + SW / 2 + hen.dir * rand(4, 18), y: floorY - SH - 4, vx: rand(-15, 15), vy: rand(-60, -30), life: rand(0.5, 0.8), kind: "steam" });
+      }
+      if (now - hen.fumeAt > 1300 && !car) callCar(now);
+    } else if (hen.mode === "board" || hen.mode === "ride" || hen.mode === "alight") {
+      // The car moves the chicken (stepCar)
+    } else if (hen.mode === "seek") {
       var dx = hen.target.x - beakX();
       if (Math.abs(dx) < 4) {
         hen.mode = "eat";
@@ -467,7 +634,7 @@
   var pose = function (now) {
     var moving = hen.speed > 0;
     var stand = [{ x: -1, y: 0, down: true }, { x: 1, y: 0, down: true }];
-    var o = { bob: 0, crouch: 0, hop: Math.round(hen.hop / P), tilt: 0, hx: 0, hy: 0, tail: 0, wing: 0, feet: stand, blink: false };
+    var o = { bob: 0, crouch: 0, hop: Math.round((hen.hop + (hen.jump || 0)) / P), tilt: 0, hx: 0, hy: 0, tail: 0, wing: 0, feet: stand, blink: false };
     if (moving) {
       var g = gait(hen.speed), ph = hen.phase;
       o.feet = [footAt(ph, g), footAt((ph + 0.5) % 1, g)];
@@ -490,6 +657,17 @@
       o.hx = Math.round(dip * 2);
       o.tilt = dip * 0.15;
     }
+    if (hen.mode === "fume") {
+      // Stomping from foot to foot, head shaking, leaning in toward the food
+      var beat = Math.floor((now - hen.fumeAt) / 110);
+      o.feet = beat % 2
+        ? [{ x: -1, y: -2, down: false }, { x: 1, y: 0, down: true }]
+        : [{ x: -1, y: 0, down: true }, { x: 1, y: -2, down: false }];
+      o.bob = beat % 2;
+      o.hx = Math.floor((now - hen.fumeAt) / 70) % 2 ? 1 : -1;
+      o.tilt = 0.06;
+      o.tail = beat % 2 ? -1 : 0;
+    }
     if (hen.mode === "look") {
       if (now > hen.look.next) {
         var spots = [[0, 0], [1, -1], [0, -1], [-1, 0], [1, 0]];
@@ -502,11 +680,12 @@
     var sinceCrouch = now - hen.crouchAt, sinceLand = now - hen.landAt;
     if (hen.hop === 0 && sinceCrouch >= 0 && sinceCrouch < 90) o.crouch = 2;
     if (sinceLand < 120) o.crouch = sinceLand < 60 ? 2 : 1;
-    if (hen.hop > 0) {
-      o.tilt = hen.hopV > 0 ? -0.08 : 0.04;
-      o.hy = hen.hopV > 0 ? -1 : 0;
+    if (hen.hop > 0 || hen.jump > 0) {
+      var up = hen.hop > 0 ? hen.hopV > 0 : hen.jumpUp;
+      o.tilt = up ? -0.08 : 0.04;
+      o.hy = up ? -1 : 0;
       // Feet tucked on the way up, reaching for the ground on the way down; wings beating
-      o.feet = hen.hopV > 0
+      o.feet = up
         ? [{ x: 1, y: -2, down: false }, { x: -1, y: -1, down: false }]
         : [{ x: 0, y: 0, down: false }, { x: 1, y: -1, down: false }];
       o.wing = Math.abs(Math.sin(now / 45));
@@ -533,6 +712,17 @@
           if (HEART[r][c] === "R") sctx.fillRect(bx + c * P, by + r * P, P, P);
         }
         sctx.globalAlpha = 1;
+      } else if (b.kind === "steam") {
+        sctx.globalAlpha = Math.min(1, b.life * 2) * 0.8;
+        sctx.fillStyle = "#cfd3cf";
+        sctx.fillRect(bx, by, 2 * P, P);
+        sctx.globalAlpha = 1;
+      } else if (b.kind === "text") {
+        sctx.globalAlpha = Math.min(1, b.life * 2);
+        sctx.fillStyle = INK;
+        sctx.font = "500 11px 'DM Mono', monospace";
+        sctx.fillText(b.text, bx, by);
+        sctx.globalAlpha = 1;
       } else if (b.kind === "dust") {
         sctx.globalAlpha = Math.min(1, b.life * 3) * 0.7;
         sctx.fillStyle = "#4a504a";
@@ -550,8 +740,22 @@
         sctx.fillRect(bx, by, P, P);
       }
     });
-    drawChicken(sctx, hen.x, hen.dir, pose(now));
+    // Climbing in or out, the chicken goes behind the car, so it rises out of
+    // (and drops into) the window instead of passing through the doors
+    var climbing = car && (hen.mode === "board" || hen.mode === "alight");
+    if (climbing) drawChicken(sctx, hen.x, hen.dir, pose(now));
+    if (car) drawCar(sctx, now);
+    if (!hen.riding && !climbing) drawChicken(sctx, hen.x, hen.dir, pose(now));
+    if (hen.mode === "fume" && Math.floor((now - hen.fumeAt) / 220) % 2 === 0) {
+      // An anger mark over the head
+      var ax = hen.dir > 0 ? hen.x + SW - 4 * P : hen.x - P, ay = floorY - SH - 9 * P;
+      sctx.fillStyle = "#e5484d";
+      ANGER.forEach(function (row, r) {
+        for (var c = 0; c < row.length; c++) if (row[c] === "#") sctx.fillRect(Math.round(ax / P) * P + c * P, Math.round(ay / P) * P + r * P, P, P);
+      });
+    }
   };
+  var ANGER = [".#.#.", "##.##", ".....", "##.##", ".#.#."];
 
   // --- Feeding --------------------------------------------------------------
   var hint = document.createElement("span");
