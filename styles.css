@@ -140,7 +140,7 @@ a {
   margin-left: 45px;
 }
 
-/* Menu: a dark pill that flips light on hover. Opening turns it back dark, its
+/* Menu: an outlined pill that fills in softly on hover and while open. Its
    two lines cross into an ×, and the links drop out from behind it as their own
    pills, springing into place bottom first. Closing tucks them back up, top
    first. State lives on .menu.is-open (header.js). */
@@ -154,8 +154,11 @@ a {
   padding: 0 24px 0 31.5px;
   border: 0;
   border-radius: 22.5px;
-  background: var(--button-bg);
-  color: var(--button-text);
+  /* An outline, not a fill. Painted in the page color (not see-through) so the
+     links stay hidden behind it while they tuck away. */
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--text);
   font-family: "Inter", sans-serif;
   font-size: 14px;
   line-height: 19.6px;
@@ -166,21 +169,51 @@ a {
     box-shadow 0.25s ease;
 }
 
-.menu-button:hover {
-  background: var(--menu-pill-bg);
-  color: var(--menu-pill-text);
-  box-shadow: inset 0 0 0 1px var(--border);
-}
-
+.menu-button:hover,
 .menu.is-open .menu-button {
-  background: var(--button-bg);
-  color: var(--button-text);
-  box-shadow: none;
+  background: var(--panel);
 }
 
 .menu-button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+/* Rolling label (built in header.js): both words share one slot, as wide as
+   the longer; each letter rolls up in turn, Menu out the top, Close in from below */
+.menu-label {
+  display: inline-grid;
+  overflow: hidden;
+  height: 19.6px;
+}
+
+.menu-word {
+  grid-area: 1 / 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.menu-word span {
+  display: inline-block;
+  transition: translate 0.45s cubic-bezier(0.5, 1.5, 0.45, 0.9) calc(var(--i) * 28ms);
+}
+
+.menu-word--open span {
+  translate: 0 110%;
+}
+
+.menu.is-open .menu-word--closed span {
+  translate: 0 -110%;
+}
+
+.menu.is-open .menu-word--open span {
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-word span {
+    transition: none;
+  }
 }
 
 /* Two bars that cross into an × */
@@ -437,6 +470,8 @@ a {
   z-index: 2;
   visibility: hidden;
   pointer-events: none;
+  /* Its own layer, so moving it never repaints the headline */
+  will-change: transform;
 }
 
 /* Hero statements */
@@ -561,7 +596,6 @@ body {
   from {
     opacity: 0;
     transform: translateX(-50%) translateY(10px);
-    filter: blur(4px);
   }
 }
 
@@ -799,12 +833,79 @@ body {
 }
 
 /* Footer */
+/* The footer is a black band, full width, that the page pixelates into: the
+   top 72px are see-through and footer.js paints a dither of black squares
+   there (thin at the top, solid at the bottom). It keeps its own dark colors in
+   both themes. The pixel chicken walks the floor line (footer.js). */
 .site-footer {
-  margin-top: 110px;
-  padding: 32px 0 48px;
-  border-top: 1px solid var(--border);
+  --text: #eceeeb;
+  --muted: #8d928d;
+  --subtle: #9a9f9a;
+  --bg: #0a0b0a;
+  --border: #262a26;
+  --panel: #1a1d1a;
+  --accent: #3fb950;
+  --icon-filter: invert(1);
+  --dither: 72px;
+  position: relative;
+  margin: 110px calc(50% - 50vw) 0;
+  padding: calc(var(--dither) + 40px) calc(50vw - 50%) 40px;
+  background: linear-gradient(to bottom, transparent var(--dither), var(--bg) var(--dither));
   color: var(--muted);
   font-size: 14px;
+}
+
+.site-footer > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* The two canvases: the dither edge, and the stage the chicken lives on */
+.site-footer > .footer-dither,
+.site-footer > .footer-stage {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.site-footer > .footer-dither {
+  top: 0;
+  height: var(--dither);
+}
+
+.site-footer > .footer-stage {
+  top: 0;
+  height: 100%;
+}
+
+/* Clicking the band (not a link) scatters feed */
+.site-footer.is-feedable {
+  cursor: pointer;
+}
+
+.site-footer.is-feedable a,
+.site-footer.is-feedable button {
+  cursor: pointer;
+}
+
+/* Space for the chicken: its floor is the line under this */
+.footer-ground {
+  flex-basis: 100%;
+  height: 64px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid transparent;
+}
+
+.footer-hint {
+  color: var(--muted);
+  transition: opacity 0.6s ease;
+}
+
+.footer-hint.is-done {
+  opacity: 0;
 }
 
 /* Medium screens: drop the extras in the header and move the tool logos into a row */
@@ -859,7 +960,6 @@ body {
   from {
     opacity: 0;
     transform: translateY(10px);
-    filter: blur(4px);
   }
 }
 
@@ -888,6 +988,93 @@ body {
 .site-footer p {
   margin: 0;
 }
+
+/* Sign-off: a line and the email, which copies when clicked (footer.js) */
+.footer-cta {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 24px;
+  padding-bottom: 4px;
+}
+
+.site-footer .footer-cta-title {
+  max-width: 22em;
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+/* Outlined like the Menu button; the address rolls to "Copied" and back */
+.footer-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--text);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.25s ease;
+}
+
+.footer-email:hover {
+  background: var(--panel);
+}
+
+.footer-email:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.footer-email-icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  opacity: 0.6;
+}
+
+.footer-email .roll {
+  display: inline-grid;
+  overflow: hidden;
+  height: 20px;
+}
+
+.footer-email .roll-word {
+  grid-area: 1 / 1;
+  display: flex;
+}
+
+.footer-email .roll-word span {
+  display: inline-block;
+  white-space: pre;
+  transition: translate 0.45s cubic-bezier(0.5, 1.5, 0.45, 0.9) calc(var(--i) * 12ms);
+}
+
+.footer-email .roll-word--alt span {
+  translate: 0 110%;
+}
+
+.footer-email.is-copied .roll-word--main span {
+  translate: 0 -110%;
+}
+
+.footer-email.is-copied .roll-word--alt span {
+  translate: 0 0;
+}
+
+
 
 .footer-links {
   display: flex;
@@ -1191,4 +1378,17 @@ body {
   translate: none;
   -webkit-mask-image: none;
   mask-image: none;
+}
+
+/* Text for screen readers only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }

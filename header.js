@@ -46,6 +46,32 @@
     });
     menuPanel.hidden = false;
     menuPanel.inert = true;
+
+    // Rolling label: "Menu" rolls up and "Close" rolls in from below, letter by
+    // letter, like the digits on a counter. Built here so the HTML stays plain.
+    var labelText = Array.prototype.find.call(menuButton.childNodes, function (n) {
+      return n.nodeType === 3 && n.textContent.trim();
+    });
+    if (labelText) {
+      var word = function (text, cls) {
+        var w = document.createElement("span");
+        w.className = "menu-word " + cls;
+        text.split("").forEach(function (ch, i) {
+          var c = document.createElement("span");
+          c.textContent = ch;
+          c.style.setProperty("--i", i);
+          w.appendChild(c);
+        });
+        return w;
+      };
+      var label = document.createElement("span");
+      label.className = "menu-label";
+      label.setAttribute("aria-hidden", "true");
+      label.appendChild(word(labelText.textContent.trim(), "menu-word--closed"));
+      label.appendChild(word("Close", "menu-word--open"));
+      menuButton.setAttribute("aria-label", labelText.textContent.trim());
+      menuButton.replaceChild(label, labelText);
+    }
     var isOpen = function () { return menu.classList.contains("is-open"); };
     var setOpen = function (open) {
       menu.classList.toggle("is-open", open);
