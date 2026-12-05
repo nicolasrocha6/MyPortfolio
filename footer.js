@@ -575,7 +575,11 @@
       // The car moves the chicken (stepCar)
     } else if (hen.mode === "seek") {
       var dx = hen.target.x - beakX();
-      if (Math.abs(dx) < 4) {
+      // A pellet already under the chicken gets pecked where it is. Turning
+      // toward it would swing the beak to the other end of the body and put
+      // it behind again, so it would flip back and forth (stuck at an edge).
+      var under = hen.target.x > hen.x + 2 * P && hen.target.x < hen.x + SW - 2 * P;
+      if (Math.abs(dx) < 4 || under) {
         hen.mode = "eat";
         hen.eatAt = now;
       } else {
